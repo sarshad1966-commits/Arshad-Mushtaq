@@ -153,5 +153,5 @@ tr:nth-child(even) td{background:#f4f1e9}
 img{border-color:var(--line)}
 img.portrait{border-color:#fbf9f3}
 html,body{overflow-x:clip}
-#home>h1,.home-page>h1{margin-bottom:50px}
-@media (max-width:700px){#home>h1,.home-page>h1{margin-bottom:40px}}
+#home>h1,.home-page>h1{margin-top:28px}
+@media (max-width:700px){#home>h1,.home-page>h1{margin-top:18px}}
