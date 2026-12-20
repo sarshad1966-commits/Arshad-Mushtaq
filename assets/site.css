@@ -155,3 +155,48 @@ img.portrait{border-color:#fbf9f3}
 html,body{overflow-x:clip}
 #home>h1,.home-page>h1{margin-top:28px}
 @media (max-width:700px){#home>h1,.home-page>h1{margin-top:18px}}
+
+/* ---------- mobile optimisation ---------- */
+html{-webkit-tap-highlight-color:rgba(15,107,115,.15)}
+.menu .top{white-space:nowrap}
+@media (max-width:700px){
+body{line-height:1.65}
+.site-header{padding:20px 0 40px}
+.site-header .wrap{flex-wrap:wrap;gap:10px 12px}
+.logo.tile{width:44px;height:48px;border-radius:10px}
+.logo.tile .sym{font-size:21px}
+.logo.tile .z{font-size:8px;top:3px;left:6px}
+.brand{font-size:21px;flex:1;min-width:0}
+.tagline{font-size:13.5px;margin-top:2px}
+.atom{opacity:.22;right:-60px;top:30%}
+.site-header:after{height:24px}
+.menu{justify-content:space-between;gap:0;padding:6px 0}
+.menu .top{padding:8px 9px;font-size:13.5px;gap:4px;min-height:40px}
+.menu summary:after{width:6px;height:6px}
+.panel{left:10px;right:10px;padding:16px 18px;border-radius:14px;max-height:calc(100vh - 140px)}
+.panel a{padding:10px 10px;font-size:15px}
+.group-title{margin-bottom:4px}
+main{padding:20px 0 44px}
+h1{font-size:26px;line-height:1.18}
+h2{font-size:19px;line-height:1.3;text-align:left!important}
+h3{font-size:16px}
+.hero,.paragraph{padding:16px 16px}
+.btn{font-size:14.5px;padding:12px 16px}
+img.portrait{width:220px}
+.note{font-size:13px}
+.ptable{gap:4px}
+.ptable .el{width:30px;height:34px;border-radius:6px}
+.ptable i{font-size:13px}
+.ptable b{font-size:7px;top:2px;left:3px}
+.site-footer{margin-top:36px;padding:22px 0}
+}
+@media (max-width:440px){
+.site-nav .wrap{padding:0 8px}
+.menu .top{padding:8px 7px;font-size:13px}
+}
+@media (max-width:370px){
+.menu .top{padding:8px 5px;font-size:12.5px}
+.brand{font-size:19px}
+h1{font-size:23px}
+}
+@media (hover:none){.btn:hover{transform:none}.btn:hover:before{left:-60%}.ptable .el:hover{transform:none}}
