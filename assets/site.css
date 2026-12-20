@@ -152,3 +152,4 @@ tr:nth-child(even) td{background:#f4f1e9}
 .site-nav{background:rgba(236,232,222,.86)}
 img{border-color:var(--line)}
 img.portrait{border-color:#fbf9f3}
+html,body{overflow-x:clip}
