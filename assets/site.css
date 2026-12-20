@@ -47,7 +47,7 @@ a:hover{color:var(--coral);text-decoration-color:var(--coral)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
 .col{min-width:0}
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 100%);color:#fff !important;text-decoration:none;padding:14px 20px;font:500 14.5px/1.35 var(--sans);margin:10px 0;border-radius:14px;box-shadow:0 8px 18px -8px rgba(11,79,86,.55);transition:transform .18s,box-shadow .18s}
-.btn:after{content:"92";font-size:17px;opacity:.85;transition:transform .18s}
+.btn:after{content:"\2192";font-size:17px;opacity:.85;transition:transform .18s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -10px rgba(11,79,86,.6)}
 .btn:hover:after{transform:translateX(3px)}
 .btn:active{transform:translateY(0)}
