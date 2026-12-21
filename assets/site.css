@@ -294,3 +294,16 @@ img.portrait{width:280px}
 .exam-levels li{margin:0;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);font:500 13px/1.2 var(--sans);color:#fff}
 .exam-levels b{color:var(--sun);margin-right:4px}
 @media (max-width:700px){.exams{padding:20px 18px;border-radius:18px}.exams h2{font-size:21px}.exams-days{grid-template-columns:1fr;gap:10px}.exam-date{width:66px}.exam-date .d{font-size:26px}.exam-paper{font-size:17px}}
+
+/* ---------- footer: IB InSPIRaTiON ---------- */
+.ptable{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:14px 22px;max-width:none;margin:0 auto 20px}
+.pword{display:flex;gap:5px}
+.ptable .el{width:62px;height:68px;border-radius:8px;justify-content:center;padding-top:6px}
+.ptable .el i{font:600 22px/1 var(--serif);font-style:normal}
+.ptable .el em{font:500 8.5px/1 var(--sans);font-style:normal;margin-top:5px;opacity:.85;letter-spacing:.2px}
+.ptable .el b{font-size:9px;top:4px;left:6px}
+.el.md{background:rgba(120,210,200,.18);border:1px solid rgba(120,210,200,.45)}
+.el.pt{background:rgba(170,190,205,.2);border:1px solid rgba(170,190,205,.45)}
+@media (max-width:700px){.ptable{gap:10px}.pword{gap:4px;flex-wrap:wrap;justify-content:center}.ptable .el{width:40px;height:46px;padding-top:4px;border-radius:6px}.ptable .el i{font-size:15px}.ptable .el em{font-size:5.5px;margin-top:3px}.ptable .el b{font-size:6.5px;top:2px;left:3px}}
+@media (max-width:370px){.ptable .el{width:36px;height:42px}.ptable .el em{display:none}}
+.ptable .el b{color:rgba(255,255,255,.8);opacity:1}
