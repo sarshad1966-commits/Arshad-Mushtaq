@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Proton transfer HL self-test</title>
+<meta name="claude:search" content="An online self-marking practice test for IB DP Chemistry HL, Reactivity 3.1 additional higher level content: pOH, Ka and Kb, salt hydrolysis, pH curves, indicators and buffers. Students answer 10 multiple-choice and 5 structured questions, sketch a pH curve on screen, then see their score out of 40, worked answers and which subtopics to revise. Shows a universal indicator pH colour scale across the top. Also called an HL acids and bases quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1320);--ink:light-dark(#221629,#f3edf5);--soft:light-dark(#655a6b,#b9adbf);--line:light-dark(#d9d2dc,#463a4d);--tint:light-dark(#f6f1f7,#261c2d);--acc:light-dark(#b0124f,#ff7fab);--on:light-dark(#fff,#2a0815);--ok:light-dark(#0b6488,#79cdee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:20px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:820px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:28px;line-height:1.1;margin:48px 0 6px}h3{font-size:19px;margin:0 0 4px}p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--acc);border-radius:6px;background:none;color:var(--acc);font-weight:600;cursor:pointer}
+button.m{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
+<style>
+.ph{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));height:clamp(96px,18vw,150px)}
+.ph i{font-style:normal;font-weight:700;font-size:clamp(13px,2.4vw,22px);display:grid;place-items:end center;padding-bottom:8px;color:#221629}
+.ph .d{color:#fff}
+.k{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding-block:8px 26px;color:var(--soft)}
+</style>
+<header><div class="ph" role="img" aria-label="Universal indicator colours from pH 0, red, through pH 7, green, to pH 14, violet" id="ph"></div>
+<div class="w"><div class="k"><span>Acidic</span><span>Neutral</span><span>Basic</span></div>
+<h1>Proton transfer HL self-test</h1>
+<p>IB DP Chemistry HL, Reactivity 3.1.9 to 3.1.17. 40 marks, about 60 minutes.</p>
+<p>Have a calculator and the chemistry data booklet ready. Assume 298 K unless told otherwise. The clock starts with your first answer. Your answers are saved in this browser, and nobody else sees them.</p>
+<p style="color:var(--soft);font-size:15px">Syed Arshad Mushtaq, Head of Assessments and Standards, Australian School of Abu Dhabi</p></div></header>
+<style>
+#res{background:var(--tint);margin-top:28px;padding-block:30px}
+.sc{font-size:clamp(56px,13vw,92px);font-weight:700;line-height:1;color:var(--acc)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.r small{display:block;color:var(--soft);font-size:14px}.r b{text-align:right}
+.b{height:14px;background:var(--line)}.b div{height:100%;background:var(--ok)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section id="res" hidden tabindex="-1"><div class="w"><h2 style="margin-top:0">Your result</h2><div class="sc" id="sc"></div><p id="sm"></p><div id="bars"></div><div class="go"><button class="m" id="miss">Retry only what I missed</button><button id="again">Start again</button></div></div></section>
+<style>
+.q{padding:22px 0;border-top:1px solid var(--line)}.p{margin-top:18px}.mk{color:var(--soft);font-size:15px;white-space:nowrap}
+.o{display:flex;gap:12px;align-items:center;min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;margin-top:7px;cursor:pointer}
+.o:has(:checked){border-color:var(--acc);background:var(--tint)}.o input{width:19px;height:19px;accent-color:var(--acc);flex:none;margin:0}
+.o.right{border:2px solid var(--ok)}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.eq label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select,textarea{font-size:17px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);padding:6px 10px;max-width:100%}
+input[type=text]{width:110px}input.n{width:58px;text-align:center}textarea{width:100%;min-height:84px;display:block;margin-top:8px}
+:disabled{opacity:1;cursor:default}
+.f{margin-top:12px;padding:12px 14px;background:var(--tint);border-radius:6px}.f b.y{color:var(--ok)}.f b.x{color:var(--acc)}.f p{margin:4px 0 0}
+svg{display:block;width:100%;max-width:560px;height:auto;margin-top:10px;background:#fff;border-radius:4px}
+#pad{touch-action:none;cursor:crosshair}.go2{display:flex;gap:8px;margin-top:8px}
+</style>
+<main class="w" id="t"></main>
+<style>
+#bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);margin-top:36px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+#bar .w{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}#bar button{margin-left:auto}#clk{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+#ask{flex-basis:100%}#ask button{margin:6px 8px 0 0;border-color:currentColor;color:inherit}
+</style>
+<div id="bar"><div class="w"><div id="ask" hidden role="alert"><span id="askt"></span><br><button id="yes">Mark it anyway</button><button id="no">Keep working</button></div><span id="clk">60:00</span><span id="cnt"></span><button class="m" id="sub">Mark my test</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='r31-hl-selftest-v1';
+const C=['#e3242b','#ea4a27','#f06f24','#f59322','#fab71f','#fdd835','#d3d63a','#5fb548','#2fa56d','#1c9a94','#2380b5','#3563ae','#4a4aa3','#5d3a96','#6a2a86'];
+$('ph').innerHTML=C.map((c,i)=>`<i class="${i<1||i>9?'d':''}" style="background:${c}">${i}</i>`).join('');
+const TOP={a:['pOH scale and Kw','R 3.1.9, slides 2 to 7 and 9 to 13'],b:['Ka, Kb, pKa and pKb','R 3.1.10 and 3.1.11, slides 8 and 14 to 32'],c:['Solutions of salts','R 3.1.12, slides 33 to 41'],d:['pH curves','R 3.1.13, slides 42 to 49'],e:['Indicators','R 3.1.14 and 3.1.15, slides 50 to 61'],f:['Buffer solutions','R 3.1.16 and 3.1.17, slides 62 to 78']};
+let S={a:{},self:{},ink:[],done:false,t0:0,t1:0};
+const v=i=>(S.a[i]??'').trim(), num=i=>{const s=v(i).replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:Number(s)};
+const near=(x,y,e)=>Math.abs(x-y)<=e+1e-9, rel=(x,y,e)=>x>0&&y>0&&Math.abs(x/y-1)<=e;
+const same=(ids,ans)=>ids.map(v).sort().join('|')===[...ans].sort().join('|');
+const mc=(id,top,ans,q,o,why)=>({id,top,m:1,f:[id],mc:o,ans,q,mark:()=>+(v(id)===ans),why});
+const sel=(id,l,o)=>`<select id="${id}" aria-label="${l}"><option value="">Choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const inp=(id,l,c='')=>`<input type="text" id="${id}" class="${c}" aria-label="${l}" autocomplete="off">`;
+const eq=h=>`<div class="eq">${h}</div>`, lab=(t,h)=>`<div class="eq"><label for="${/id="(\w+)"/.exec(h)[1]}">${t}</label>${h}</div>`;
+const area=(id,l)=>`<textarea id="${id}" aria-label="${l}"></textarea>`;
+const ph=(d,V)=>{const x=d/V;return -Math.log10((x+Math.sqrt(x*x+4e-14))/2)};
+const X=x=>48+x*7.6, X4=x=>48+x*9.5, Y=y=>300-y*20;
+const axes=(max,fx,t)=>{let s='';for(let y=0;y<15;y++)s+=`<path d="M48 ${Y(y)}H428" stroke="${y%2?'#ececec':'#c9c9c9'}"/>`+(y%2?'':`<text x="40" y="${Y(y)+5}" text-anchor="end">${y}</text>`);for(let x=0;x<=max;x+=5)s+=`<path d="M${fx(x)} 20V300" stroke="${x%10?'#ececec':'#c9c9c9'}"/>`+(x%10?'':`<text x="${fx(x)}" y="319" text-anchor="middle">${x}</text>`);return s+`<path d="M48 20V300H428" fill="none" stroke="#221629" stroke-width="1.5"/><text x="238" y="341" text-anchor="middle">${t}</text><text x="14" y="160" text-anchor="middle" transform="rotate(-90 14 160)">pH</text>`};
+const line=(max,fx,fn)=>{let d='';for(let i=0;i<=max*20;i++)d+=(i?'L':'M')+fx(i/20).toFixed(1)+' '+Y(fn(i/20)).toFixed(1);return d};
+const svg=(id,l,b)=>`<svg ${id} viewBox="0 0 440 350" role="img" aria-label="${l}" font-size="15" fill="#221629" font-family="Source Sans 3,sans-serif">${b}</svg>`;
+const own=(id,top,m,q,h,pts)=>({id,top,m,f:id==='q15b'?[]:[id],q,h,own:pts});
+const pw=(a,b)=>num(a)*10**num(b),sci=(t,a,b)=>eq(`<span>${t} =</span> ${inp(a,'Number','n')} × 10 to the power ${inp(b,'Power of ten','n')}`);
+const root=f=>{let a=0,b=14;for(let i=0;i<45;i++){const m=(a+b)/2;f(10**-m)>0?a=m:b=m}return a};
+const wa=(x,K)=>{const V=25+x,c=2.5/V,n=.1*x/V;return root(h=>h+n-1e-14/h-c*K/(K+h))},wb=(x,K)=>{const V=25+x,c=2.5/V,a=.1*x/V;return root(h=>h+c*h/(K+h)-1e-14/h-a)};
+const NA=['NH₃','NH₂⁻','H₃O⁺','OH⁻','HCO₃⁻','H₂CO₃','H₂'],AB=['Acidic','Neutral','Basic'],HA=['HA','H₂A⁺','H₃O⁺','OH⁻'],BU=['CH₃COOH','CH₃COO⁻','H₂O','H₃O⁺','Na⁺'];
+const Q=[
+[1,'',[mc('q1','a','B','A solution at 298 K has a pOH of 4.0. What is [H⁺] in mol dm⁻³?',['1.0 × 10⁻¹⁴','1.0 × 10⁻¹⁰','1.0 × 10⁻⁴','1.0 × 10⁴'],'pH = 14.0 − 4.0 = 10.0, so [H⁺] = 1.0 × 10⁻¹⁰ mol dm⁻³.')]],
+[2,'',[mc('q2','a','C','What is the pH of 0.0050 mol dm⁻³ Ba(OH)₂(aq) at 298 K, assuming complete dissociation?',['2.0','11.7','12.0','12.3'],'Each Ba(OH)₂ gives two OH⁻, so [OH⁻] = 0.010 mol dm⁻³, pOH = 2.0 and pH = 12.0.')]],
+[3,'',[mc('q3','b','B','Which acid is the strongest?',['Acid W, Kₐ = 1.0 × 10⁻⁵','Acid X, pKₐ = 3.2','Acid Y, Kₐ = 1.0 × 10⁻⁴','Acid Z, pKₐ = 9.2'],'Compare pKₐ values: W is 5.0, X is 3.2, Y is 4.0 and Z is 9.2. The lowest pKₐ is the strongest acid.')]],
+[4,'',[mc('q4','b','C','The pK<sub>b</sub> of ammonia is 4.75 at 298 K. What is the pKₐ of the ammonium ion?',['4.75','7.00','9.25','18.75'],'For a conjugate pair, pKₐ + pK<sub>b</sub> = 14.00, so pKₐ = 14.00 − 4.75 = 9.25.')]],
+[5,'',[mc('q5','c','D','Which salt forms an aqueous solution with a pH greater than 7 at 298 K?',['NH₄NO₃','KBr','NH₄Cl','CH₃CH₂COONa'],'CH₃CH₂COO⁻ is the conjugate base of a weak acid. It reacts with water and forms OH⁻.')]],
+[6,'',[mc('q6','d','A','A weak acid is titrated with a strong base. What is true at the half-equivalence point?',['pH = pKₐ of the acid','pH = 7','pH = pK<sub>b</sub> of the conjugate base','pH = half of pKₐ'],'Half of the acid has been neutralized, so [HA] = [A⁻], Kₐ = [H⁺] and pH = pKₐ.')]],
+[7,'',[mc('q7','e','A','An indicator forms the equilibrium HInd(aq) ⇌ H⁺(aq) + Ind⁻(aq). HInd is red and Ind⁻ is yellow. What happens when a strong acid is added?',['Equilibrium shifts left and the solution turns red','Equilibrium shifts left and the solution turns yellow','Equilibrium shifts right and the solution turns red','Equilibrium shifts right and the solution turns yellow'],'Extra H⁺ shifts the equilibrium to the left, so red HInd is the main form.')]],
+[8,'',[mc('q8','e','B','0.10 mol dm⁻³ HCl(aq) is added to 0.10 mol dm⁻³ NH₃(aq). Which indicator is the most suitable?',['Phenolphthalein, pH range 8.3 to 10.0','Methyl red, pH range 4.4 to 6.2','Phenol red, pH range 6.8 to 8.4','Alizarin yellow, pH range 10.1 to 12.0'],'The salt at equivalence is NH₄Cl, which is acidic, with a pH of about 5. Only the methyl red range includes this.')]],
+[9,'',[mc('q9','f','C','Equal volumes of two solutions are mixed. Which mixture is a buffer solution?',['0.10 mol dm⁻³ HCl and 0.10 mol dm⁻³ NaCl','0.10 mol dm⁻³ CH₃COOH and 0.10 mol dm⁻³ NaOH','0.20 mol dm⁻³ CH₃COOH and 0.10 mol dm⁻³ NaOH','0.10 mol dm⁻³ HCl and 0.10 mol dm⁻³ NH₃'],'NaOH neutralizes half of the CH₃COOH. This leaves equal amounts of CH₃COOH and CH₃COO⁻, a weak acid and its conjugate base.')]],
+[10,'',[mc('q10','f','B','A buffer solution has a pH of 4.76. It is diluted with water by a factor of 10. What is its new pH?',['3.76','4.76','5.76','7.00'],'Dilution lowers [HA] and [A⁻] by the same factor. The ratio is unchanged, so the pH is unchanged.')]],
+[11,'This question is about the pOH scale and the ionic product of water.',[
+ {id:'q11a',top:'a',m:2,f:['a1','a2'],q:'(a) Calculate the pOH and the pH of 0.0250 mol dm⁻³ KOH(aq) at 298 K.',h:lab('pOH',inp('a1','pOH'))+lab('pH',inp('a2','pH')),mark:()=>+near(num('a1'),1.60,.015)+ +(near(num('a2'),12.40,.015)||near(num('a2'),14-num('a1'),.015)),why:'pOH = −log₁₀(0.0250) = 1.60. pH = 14.00 − 1.60 = 12.40.'},
+ {id:'q11b',top:'a',m:1,f:['a3'],q:'(b) At 323 K, K<sub>w</sub> = 5.48 × 10⁻¹⁴. Calculate the pH of pure water at this temperature.',h:lab('pH',inp('a3','pH of water at 323 K')),mark:()=>+near(num('a3'),6.63,.015),why:'[H⁺] = √(5.48 × 10⁻¹⁴) = 2.34 × 10⁻⁷ mol dm⁻³, so pH = 6.63.'},
+ own('q11c','a',1,'(c) Explain why pure water at 323 K is still neutral.',area('q11c','Your explanation'),['[H⁺] = [OH⁻] (at any temperature)'])]],
+[12,'Propanoic acid, CH₃CH₂COOH, is a weak acid with pKₐ = 4.87 at 298 K.',[
+ {id:'q12a',top:'b',m:1,f:['b1','b2'],q:'(a) Calculate Kₐ for propanoic acid.',h:sci('Kₐ','b1','b2'),mark:()=>+rel(pw('b1','b2'),10**-4.87,.03),why:'Kₐ = 10<sup>−4.87</sup> = 1.35 × 10⁻⁵.'},
+ {id:'q12b',top:'b',m:2,f:['b3','b4','b5'],q:'(b) Calculate [H⁺] and the pH of 0.150 mol dm⁻³ propanoic acid.',h:sci('[H⁺]','b3','b4')+lab('pH',inp('b5','pH of propanoic acid')),mark:()=>{const h=pw('b3','b4'),p=num('b5'),k=pw('b1','b2');return +(rel(h,1.422e-3,.025)||rel(h,Math.sqrt(k*.15),.025))+ +(near(p,2.85,.015)||(h>0&&near(p,-Math.log10(h),.015)))},why:'[H⁺]² = Kₐ × [HA] = 1.35 × 10⁻⁵ × 0.150. [H⁺] = 1.42 × 10⁻³ mol dm⁻³, so pH = 2.85.'},
+ own('q12c','b',1,'(c) State the assumption you made about the concentration of propanoic acid in (b).',area('q12c','Your assumption'),['The equilibrium concentration of the acid is (approximately) equal to its initial concentration, as very little ionizes']),
+ {id:'q12d',top:'b',m:1,f:['b6','b7'],q:'(d) Calculate K<sub>b</sub> for the propanoate ion, CH₃CH₂COO⁻, at 298 K.',h:sci('K<sub>b</sub>','b6','b7'),mark:()=>+(rel(pw('b6','b7'),7.41e-10,.03)||rel(pw('b6','b7'),1e-14/pw('b1','b2'),.03)),why:'K<sub>b</sub> = K<sub>w</sub> ÷ Kₐ = 1.00 × 10⁻¹⁴ ÷ 1.35 × 10⁻⁵ = 7.41 × 10⁻¹⁰.'},
+ {id:'q12e',top:'b',m:1,f:['b8','b9'],q:'(e) Methanoic acid, HCOOH, has pKₐ = 3.75. Compare it with propanoic acid.',h:eq(`Stronger acid ${sel('b8','Stronger acid',['Methanoic acid','Propanoic acid'])}`)+eq(`Stronger conjugate base ${sel('b9','Stronger conjugate base',['HCOO⁻','CH₃CH₂COO⁻'])}`),mark:()=>+(v('b8')==='Methanoic acid'&&v('b9')==='CH₃CH₂COO⁻'),why:'Methanoic acid has the lower pKₐ, so it is the stronger acid. The weaker acid, propanoic acid, has the stronger conjugate base. Both are needed for the mark.'}]],
+[13,'This question is about solutions of salts at 298 K.',[
+ {id:'q13a',top:'c',m:1,f:['c1','c2'],q:'(a) Complete the equation for the hydrolysis of the ammonium ion.',h:eq(`NH₄⁺ + H₂O ⇌ ${sel('c1','First product',NA)} + ${sel('c2','Second product',NA)}`),mark:()=>+same(['c1','c2'],['NH₃','H₃O⁺']),why:'NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. NH₄⁺ donates a proton to water.'},
+ {id:'q13b',top:'c',m:1,f:['c3','c4'],q:'(b) Complete the equation for the first step in the hydrolysis of the carbonate ion.',h:eq(`CO₃²⁻ + H₂O ⇌ ${sel('c3','First product',NA)} + ${sel('c4','Second product',NA)}`),mark:()=>+same(['c3','c4'],['HCO₃⁻','OH⁻']),why:'CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻. CO₃²⁻ accepts a proton from water.'},
+ {id:'q13c',top:'c',m:2,f:['c5','c6','c7','c8'],q:'(c) Predict whether a solution of each salt is acidic, neutral or basic.',h:[['c5','KNO₃'],['c6','NH₄Cl'],['c7','Na₂CO₃'],['c8','HCOONa']].map(([i,s])=>lab(s,sel(i,s,AB))).join(''),mark:()=>{const k=['Neutral','Acidic','Basic','Basic'].filter((x,i)=>v('c'+(5+i))===x).length;return k===4?2:k===3?1:0},why:'KNO₃ neutral, NH₄Cl acidic, Na₂CO₃ basic, HCOONa basic. Four correct earns 2 marks and three correct earns 1.'},
+ {id:'q13d',top:'c',m:1,f:['c9','c10'],q:'(d) For the hydrogencarbonate ion, HCO₃⁻, Kₐ = 4.8 × 10⁻¹¹ and K<sub>b</sub> = 2.3 × 10⁻⁸. Deduce the nature of NaHCO₃(aq).',h:eq(`The solution is ${sel('c9','Nature of solution',['acidic','neutral','basic'])} because for HCO₃⁻ ${sel('c10','Reason',['Kₐ is greater than Kb','Kb is greater than Kₐ'])}`),mark:()=>+(v('c9')==='basic'&&v('c10')==='Kb is greater than Kₐ'),why:'K<sub>b</sub> is greater than Kₐ, so HCO₃⁻ forms more OH⁻ than H⁺ and the solution is basic. Both parts are needed for the mark.'}]],
+[14,'This question is about pH curves and indicators.',[
+ {id:'q14a',top:'d',m:1,f:['d1'],q:'(a) 25.0 cm³ of a weak monoprotic acid, HA(aq), was titrated with 0.100 mol dm⁻³ NaOH(aq). Use the pH curve to state the volume of NaOH(aq) at the equivalence point.',h:svg('','pH curve. The pH starts near 2.6, rises to 4.2 at 12.5 cubic centimetres, rises steeply at 25 cubic centimetres, then levels off above pH 12.',axes(50,X,'Volume of NaOH(aq) added / cm³')+`<path d="${line(50,X,x=>wa(x,10**-4.2))}" fill="none" stroke="#b0124f" stroke-width="3"/>`)+lab('Volume / cm³',inp('d1','Volume at equivalence')),mark:()=>+near(num('d1'),25,.5),why:'The curve is steepest at 25.0 cm³.'},
+ {id:'q14b',top:'d',m:1,f:['d2'],q:'(b) Use the curve to determine the pKₐ of HA.',h:lab('pKₐ',inp('d2','pKa of HA')),mark:()=>+near(num('d2'),4.2,.2),why:'At half-equivalence, 12.5 cm³, pH = pKₐ. The curve reads pH 4.2. Values from 4.0 to 4.4 are accepted.'},
+ {id:'q14c',top:'d',m:1,f:['d3','d4'],q:'(c) The pH at the equivalence point is above 7. Complete the equation that explains this.',h:eq(`A⁻ + H₂O ⇌ ${sel('d3','First product',HA)} + ${sel('d4','Second product',HA)}`),mark:()=>+same(['d3','d4'],['HA','OH⁻']),why:'A⁻ + H₂O ⇌ HA + OH⁻. The conjugate base of the weak acid forms OH⁻.'},
+ {id:'q14d',top:'e',m:1,f:['d5','d6'],q:'(d) Choose the most suitable indicator for this titration and give the reason.',h:eq(`${sel('d5','Indicator',['Methyl orange, 3.2 to 4.4','Methyl red, 4.4 to 6.2','Phenolphthalein, 8.3 to 10.0'])} because its pH range includes ${sel('d6','Reason',['the pKₐ of HA','the pH at the equivalence point','the starting pH'])}`),mark:()=>+(v('d5').startsWith('Phenol')&&v('d6')==='the pH at the equivalence point'),why:'The equivalence point is at about pH 8.4, which is inside the phenolphthalein range. Both parts are needed for the mark.'},
+ own('q14e','e',2,'(e) Distinguish between the end point and the equivalence point of a titration.',area('q14e','Your answer'),['End point: the indicator changes colour','Equivalence point: the acid and base have reacted in their stoichiometric ratio']),
+ own('q15b','d',2,'(f) In another titration, 0.100 mol dm⁻³ HCl(aq) is added from a burette to 25.0 cm³ of 0.100 mol dm⁻³ NH₃(aq). Sketch the pH curve, showing clearly the intercept with the pH axis, the buffer region and the equivalence point.','<p style="margin-top:6px">Draw with your finger or mouse, or sketch on paper.</p>'+svg('id="pad"','Blank axes for your sketch: pH from 0 to 14 against volume of HCl added from 0 to 50 cubic centimetres',axes(50,X,'Volume of HCl(aq) added / cm³')+'<path id="mod" fill="none" stroke="#0b6488" stroke-width="3" stroke-dasharray="7 5"/><path id="ink" fill="none" stroke="#b0124f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')+'<div class="go2"><button id="undo">Undo</button><button id="clr">Clear</button></div>',['Starts at about pH 11 and falls gradually through a buffer region','Falls steeply at 25.0 cm³ with the equivalence point below pH 7 (about 5), then levels off between pH 1 and 2'])]],
+[15,'A buffer solution contains ethanoic acid, CH₃COOH, and sodium ethanoate, CH₃COONa. The pKₐ of ethanoic acid is 4.76 at 298 K.',[
+ {id:'q15a',top:'f',m:2,f:['e1','e2','e3','e4'],q:'(a) Complete the equations to show how the buffer responds to small amounts of acid and alkali.',h:eq(`Acid added: ${sel('e1','Species reacting with H plus',BU)} + H⁺ → ${sel('e2','Product',BU)}`)+eq(`Alkali added: ${sel('e3','Species reacting with OH minus',BU)} + OH⁻ → ${sel('e4','Product',BU)} + H₂O`),mark:()=>+(v('e1')==='CH₃COO⁻'&&v('e2')==='CH₃COOH')+ +(v('e3')==='CH₃COOH'&&v('e4')==='CH₃COO⁻'),why:'CH₃COO⁻ + H⁺ → CH₃COOH removes added acid. CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O removes added alkali.'},
+ {id:'q15p',top:'f',m:1,f:['e5'],q:'(b) Calculate the pH of the buffer when [CH₃COOH] = 0.200 mol dm⁻³ and [CH₃COO⁻] = 0.300 mol dm⁻³.',h:lab('pH',inp('e5','pH of buffer')),mark:()=>+near(num('e5'),4.94,.015),why:'pH = 4.76 + log₁₀(0.300 ÷ 0.200) = 4.76 + 0.18 = 4.94.'},
+ {id:'q15m',top:'f',m:3,f:['e6','e7','e8'],q:'(c) Solid CH₃COONa (M = 82.04 g mol⁻¹) is dissolved in 500.0 cm³ of 0.100 mol dm⁻³ CH₃COOH to make a buffer of pH 5.00. Determine the concentration of CH₃COO⁻ needed, the amount of CH₃COONa and its mass. Assume no change in volume.',h:lab('[CH₃COO⁻] / mol dm⁻³',inp('e6','Concentration of ethanoate'))+lab('Amount / mol',inp('e7','Amount of sodium ethanoate'))+lab('Mass / g',inp('e8','Mass of sodium ethanoate')),mark:()=>{const c=num('e6'),n=num('e7'),g=num('e8');return +rel(c,.1738,.025)+ +(rel(n,.0869,.025)||rel(n,c/2,.015))+ +(rel(g,7.13,.025)||rel(g,n*82.04,.015))},why:'log₁₀([A⁻] ÷ [HA]) = 5.00 − 4.76 = 0.24, so [A⁻] = 1.74 × 0.100 = 0.174 mol dm⁻³. n = 0.174 × 0.5000 = 0.0869 mol. m = 0.0869 × 82.04 = 7.13 g. Later marks can be earned from your own earlier values.'},
+ own('q15d','f',1,'(d) Explain why the pH of the buffer does not change when it is diluted with a small volume of water.',area('q15d','Your explanation'),['[CH₃COOH] and [CH₃COO⁻] fall by the same factor, so their ratio (and the pH) stays the same'])]]
+];
+const P=Q.flatMap(([n,,ps])=>ps.map(p=>(p.n=n+(ps.length>1?/^\(\w\)/.exec(p.q)[0]:''),p)));
+$('t').innerHTML=Q.map(([n,intro,ps])=>(n===1?'<h2>Section A: multiple choice</h2><p>10 marks. Choose the one best answer.</p>':n===11?'<h2>Section B: structured questions</h2><p>30 marks. Work on paper, then enter your answers.</p>':'')+`<section class="q"><h3>Question ${n}</h3>${intro?`<p>${intro}</p>`:''}${ps.map(p=>`<div class="p" id="${p.id}-p"><div>${p.q} <span class="mk">[${p.m}]</span></div>${p.mc?`<div role="radiogroup" aria-label="Question ${n}">${p.mc.map((o,i)=>`<label class="o"><input type="radio" name="${p.id}" value="${'ABCD'[i]}"><b>${'ABCD'[i]}</b><span>${o}</span></label>`).join('')}</div>`:p.h}<div id="${p.id}-f"></div></div>`).join('')}</section>`).join('');
+$('mod').setAttribute('d',line(50,X,x=>wb(x,10**-9.25)));
+const score=p=>p.own?p.own.reduce((s,_,i)=>s+(S.self[p.id+i]?1:0),0):p.mark();
+const filled=p=>p.id==='q15b'?S.ink.length>0:p.f.every(v);
+const live=()=>S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(live)};
+const ink=()=>$('ink').setAttribute('d',S.ink.map(s=>s.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join('')+(s.length<2?'h.1':'')).join(''));
+const clock=()=>{const l=3600-(S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0),a=Math.max(0,l);$('clk').textContent=S.done?'Marked':l<=0?'Time is up':Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const count=()=>{$('cnt').textContent=S.done?'':P.filter(filled).length+' of '+P.length+' answered'};
+const result=()=>{const g=P.map(score),tot=g.reduce((a,b)=>a+b,0);$('sc').textContent=tot+' / 40';
+ const mins=S.t0?Math.max(1,Math.round((S.t1-S.t0)/60000)):0;
+ $('sm').textContent='33 marks are marked for you. Award the other 7 yourself in 11(c), 12(c), 14(e), 14(f) and 15(d), by ticking the points you made; the score updates as you tick.'+(mins?' Time taken: '+mins+(mins===1?' minute.':' minutes.'):'');
+ $('bars').innerHTML=Object.entries(TOP).map(([k,[t,s]])=>{const i=P.map((p,j)=>p.top===k?j:-1).filter(j=>j>=0),m=i.reduce((a,j)=>a+P[j].m,0),x=i.reduce((a,j)=>a+g[j],0);return `<div class="r"><span>${t}<small>${s}</small></span><div class="b"><div style="width:${x/m*100}%"></div></div><b>${x} / ${m}</b></div>`}).join('')};
+const verdict=p=>{const s=score(p);return `<b class="${s===p.m?'y':'x'}">${s===p.m?'Correct':s?'Partly correct':filled(p)?'Not correct':'Not answered'}, ${s} of ${p.m}</b>`};
+const paint=()=>{document.querySelectorAll('#t input:not([data-s]),#t select,#t textarea').forEach(e=>{e.type==='radio'?e.checked=S.a[e.name]===e.value:e.value=S.a[e.id]??'';e.disabled=S.done});
+ ink();$('mod').style.display=S.done?'':'none';$('undo').disabled=$('clr').disabled=S.done;$('undo').parentNode.hidden=S.done;
+ P.forEach(p=>{const f=$(p.id+'-f');if(p.mc)$(p.id+'-p').querySelectorAll('.o').forEach((o,i)=>o.classList.toggle('right',S.done&&'ABCD'[i]===p.ans));
+  f.className=S.done?'f':'';f.innerHTML=!S.done?'':p.own?(filled(p)||p.id==='q15b'?`<b>Mark this yourself. ${p.id==='q15b'?'The dashed blue line is the model curve. ':''}Tick each point you made:</b>${p.own.map((t,i)=>`<label class="o"><input type="checkbox" data-s="${p.id+i}" ${S.self[p.id+i]?'checked':''}><span>${t} [1]</span></label>`).join('')}`:`<b class="x">Not answered, 0 of ${p.m}</b><p>${p.own.join('. ')}.</p>`):`${verdict(p)}<p>${p.mc?'Answer: '+p.ans+'. ':''}${p.why}</p>`});
+ $('res').hidden=!S.done;$('sub').hidden=S.done;$('ask').hidden=true;if(S.done)result();count();clock()};
+const touch=()=>{if(!S.t0)S.t0=Date.now();count();clock();save()};
+$('t').addEventListener('input',e=>{const x=e.target;if(x.dataset.s){S.self[x.dataset.s]=x.checked;result();save();return}if(S.done)return;S.a[x.type==='radio'?x.name:x.id]=x.value;touch()});
+const pad=$('pad');let on=false;
+const pt=e=>{const r=pad.getBoundingClientRect(),k=440/r.width;return [Math.round(Math.min(428,Math.max(48,(e.clientX-r.left)*k))),Math.round(Math.min(300,Math.max(20,(e.clientY-r.top)*k)))]};
+pad.addEventListener('pointerdown',e=>{if(S.done||e.button)return;on=true;try{pad.setPointerCapture(e.pointerId)}catch{}S.ink.push([pt(e)]);ink()});
+pad.addEventListener('pointermove',e=>{if(on){S.ink[S.ink.length-1].push(pt(e));ink()}});
+const off=()=>{if(on){on=false;touch()}};pad.addEventListener('pointerup',off);pad.addEventListener('pointercancel',off);
+$('undo').onclick=()=>{S.ink.pop();ink();touch()};$('clr').onclick=()=>{S.ink=[];ink();touch()};
+const finish=()=>{S.done=true;S.t1=Date.now();save();paint();$('res').scrollIntoView();$('res').focus({preventScroll:true})};
+$('sub').onclick=()=>{const m=P.filter(p=>!filled(p)).map(p=>p.n);if(!m.length)return finish();$('askt').textContent='Not finished yet: '+m.join(', ')+'.';$('ask').hidden=false};
+$('yes').onclick=finish;$('no').onclick=()=>$('ask').hidden=true;
+const reopen=()=>{S.done=false;S.t0=S.t1=0;save();paint();$('t').scrollIntoView()};
+$('again').onclick=()=>{S={a:{},self:{},ink:[],done:false,t0:0,t1:0};reopen()};
+$('miss').onclick=()=>{P.filter(p=>score(p)<p.m).forEach(p=>{[...p.f,...(p.x||[])].forEach(i=>delete S.a[i]);if(p.own)p.own.forEach((_,i)=>delete S.self[p.id+i]);if(p.id==='q15b')S.ink=[]});reopen()};
+const start=d=>{let s=d;if(!s?.a)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.a)S={...S,...s};paint();window.claude?.hot?.snapshot?.(live)};
+setInterval(clock,1000);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
