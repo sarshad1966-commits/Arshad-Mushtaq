@@ -337,3 +337,4 @@ details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
 @media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:auto auto;min-width:0;width:max-content;column-gap:34px}}
 details:has(>summary[data-group="Self-tests"])>.panel a{white-space:nowrap}
 @media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a{white-space:normal}}
+@media (max-width:700px){.panel{overscroll-behavior:contain}}
