@@ -333,3 +333,7 @@ details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
 .vlink{display:flex;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;background:linear-gradient(135deg,var(--deep),var(--teal));color:#fff!important;text-decoration:none;font:600 14px var(--sans)}
 .vlink:before{content:"";width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 @media (max-width:700px){.vgrid{gap:14px}.vcap{font-size:13.5px}}
+@media (max-width:700px){.menu{flex-wrap:wrap;justify-content:center;column-gap:2px;row-gap:2px}}
+@media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:auto auto;min-width:0;width:max-content;column-gap:34px}}
+details:has(>summary[data-group="Self-tests"])>.panel a{white-space:nowrap}
+@media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a{white-space:normal}}
