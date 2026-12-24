@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The periodic table self-test</title>
+<meta name="claude:search" content="An online self-marking practice test for IB DP Chemistry SL, Structure 3.1, the periodic table. Students answer 10 multiple-choice and 5 structured questions on groups and blocks, periodicity, group 1 and group 17 reactions, oxides and oxidation states, then see their score out of 40, worked answers and which subtopics to revise. Shows the flame colours of four group 1 metals across the top. Also called a periodicity quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1320);--ink:light-dark(#221629,#f3edf5);--soft:light-dark(#655a6b,#b9adbf);--line:light-dark(#d9d2dc,#463a4d);--tint:light-dark(#f6f1f7,#261c2d);--acc:light-dark(#b0124f,#ff7fab);--on:light-dark(#fff,#2a0815);--ok:light-dark(#0b6488,#79cdee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:20px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:820px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:28px;line-height:1.1;margin:48px 0 6px}h3{font-size:19px;margin:0 0 4px}p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--acc);border-radius:6px;background:none;color:var(--acc);font-weight:600;cursor:pointer}
+button.m{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
+<style>
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(110px,19vw,160px)}
+.ph i{font-style:normal;font-weight:700;font-size:clamp(20px,4vw,30px);line-height:1.15;text-align:center;display:grid;place-items:end center;padding-bottom:6px;color:#221629}
+.ph .d{color:#fff}
+.k{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding-block:8px 26px;color:var(--soft)}
+</style>
+<header><div class="ph" role="img" aria-label="Flame colours of group 1 metals: lithium red, sodium yellow, potassium lilac, caesium blue"><i class="d" style="background:#c8203a">Li</i><i style="background:#f6b52c">Na</i><i style="background:#c9a0dc">K</i><i class="d" style="background:#3457b8">Cs</i></div>
+<div class="w"><div class="k"><span>Flame colours of group 1 metals</span></div>
+<h1>The periodic table self-test</h1>
+<p>IB DP Chemistry SL, Structure 3.1. 40 marks, about 60 minutes.</p>
+<p>Have a periodic table and some rough paper ready. The clock starts with your first answer. Your answers are saved in this browser, and nobody else sees them.</p></div></header>
+<style>
+#res{background:var(--tint);margin-top:28px;padding-block:30px}
+.sc{font-size:clamp(56px,13vw,92px);font-weight:700;line-height:1;color:var(--acc)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.r small{display:block;color:var(--soft);font-size:14px}.r b{text-align:right}
+.b{height:14px;background:var(--line)}.b div{height:100%;background:var(--ok)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section id="res" hidden tabindex="-1"><div class="w"><h2 style="margin-top:0">Your result</h2><div class="sc" id="sc"></div><p id="sm"></p><div id="bars"></div><div class="go"><button class="m" id="miss">Retry only what I missed</button><button id="again">Start again</button></div></div></section>
+<style>
+.q{padding:22px 0;border-top:1px solid var(--line)}.p{margin-top:18px}.mk{color:var(--soft);font-size:15px;white-space:nowrap}
+.o{display:flex;gap:12px;align-items:center;min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;margin-top:7px;cursor:pointer}
+.o:has(:checked){border-color:var(--acc);background:var(--tint)}.o input{width:19px;height:19px;accent-color:var(--acc);flex:none;margin:0}
+.o.right{border:2px solid var(--ok)}
+table{border-collapse:collapse;margin:8px 0 4px}th,td{text-align:left;padding:6px 22px 6px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.eq label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select,textarea{font-size:17px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);padding:6px 10px;max-width:100%}
+input[type=text]{width:110px}input.n{width:58px;text-align:center}textarea{width:100%;min-height:84px;display:block;margin-top:8px}
+:disabled{opacity:1;cursor:default}
+.f{margin-top:12px;padding:12px 14px;background:var(--tint);border-radius:6px}.f b.y{color:var(--ok)}.f b.x{color:var(--acc)}.f p{margin:4px 0 0}
+svg{display:block;width:100%;max-width:560px;height:auto;margin-top:10px;background:#fff;border-radius:4px}
+</style>
+<main class="w" id="t"></main>
+<style>
+#bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);margin-top:36px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+#bar .w{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}#bar button{margin-left:auto}#clk{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+#ask{flex-basis:100%}#ask button{margin:6px 8px 0 0;border-color:currentColor;color:inherit}
+</style>
+<div id="bar"><div class="w"><div id="ask" hidden role="alert"><span id="askt"></span><br><button id="yes">Mark it anyway</button><button id="no">Keep working</button></div><span id="clk">60:00</span><span id="cnt"></span><button class="m" id="sub">Mark my test</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='s31-sl-selftest-v1';
+const TOP={a:['Structure of the periodic table','S 3.1.1 and 3.1.2, slides 2 to 12'],b:['Periodicity','S 3.1.3, slides 13 to 30'],c:['Group 1 and group 17','S 3.1.4, slides 31 to 40'],d:['Metal and non-metal oxides','S 3.1.5, slides 41 to 48'],e:['Oxidation states and names','S 3.1.6, slides 49 to 56']};
+let S={a:{},self:{},done:false,t0:0,t1:0};
+const v=i=>(S.a[i]??'').trim(), num=i=>{const s=v(i).replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:Number(s)};
+const near=(x,y,e)=>Math.abs(x-y)<=e+1e-9, rel=(x,y,e)=>x>0&&y>0&&Math.abs(x/y-1)<=e;
+const same=(ids,ans)=>ids.map(v).sort().join('|')===[...ans].sort().join('|');
+const mc=(id,top,ans,q,o,why)=>({id,top,m:1,f:[id],mc:o,ans,q,mark:()=>+(v(id)===ans),why});
+const sel=(id,l,o)=>`<select id="${id}" aria-label="${l}"><option value="">Choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const inp=(id,l,c='')=>`<input type="text" id="${id}" class="${c}" aria-label="${l}" autocomplete="off">`;
+const eq=h=>`<div class="eq">${h}</div>`, lab=(t,h)=>`<div class="eq"><label for="${/id="(\w+)"/.exec(h)[1]}">${t}</label>${h}</div>`;
+const area=(id,l)=>`<textarea id="${id}" aria-label="${l}"></textarea>`;
+const svg=(id,l,b)=>`<svg ${id} viewBox="0 0 440 350" role="img" aria-label="${l}" font-size="15" fill="#221629" font-family="Source Sans 3,sans-serif">${b}</svg>`;
+const own=(id,top,m,q,h,pts)=>({id,top,m,f:[id],q,h,own:pts});
+const cf=i=>v(i)===''?1:num(i);
+const os=i=>{const s=v(i).replace(/[−–]/g,'-').replace(/^(\d+)([+-])$/,'$2$1');return s===''?NaN:Number(s)};
+const CL=['metal','metalloid','non-metal'],RA=['Cl','K','Na'],OX=['acidic','amphoteric','basic'],SZ=['larger','smaller'];
+const Q=[
+[1,'',[mc('q1','a','B','An element has the electron configuration 1s²2s²2p⁶3s²3p⁴. What is its position in the periodic table?',['Period 3, group 14','Period 3, group 16','Period 4, group 3','Period 6, group 3'],'The outer energy level is n = 3, so it is in period 3. There are 6 valence electrons, so it is in group 16. The element is sulfur.')]],
+[2,'',[mc('q2','a','D','Which element is in the p block?',['K','Ca','Fe','Br'],'The highest-energy electrons of bromine are in the 4p sublevel. K and Ca are in the s block, and Fe is in the d block.')]],
+[3,'',[mc('q3','b','C','Why does the atomic radius decrease from sodium to chlorine?',['The number of energy levels decreases','The shielding by inner electrons increases','The nuclear charge increases while shielding stays similar','The number of outer electrons decreases'],'The outer electrons are all in n = 3. More protons attract them more strongly, so the radius is smaller.')]],
+[4,'',[mc('q4','b','A','Which ion has the largest radius?',['O²⁻','F⁻','Na⁺','Mg²⁺'],'All four ions have 10 electrons. O²⁻ has the fewest protons (8), so it attracts the electrons least.')]],
+[5,'',[mc('q5','b','B','Which element has the highest electronegativity?',['P','Cl','S','Si'],'Electronegativity increases across a period. Chlorine is the furthest to the right in period 3 of these elements.')]],
+[6,'',[mc('q6','c','D','What are the products when potassium reacts with water?',['Potassium oxide and hydrogen','Potassium oxide and oxygen','Potassium hydroxide and oxygen','Potassium hydroxide and hydrogen'],'2K + 2H₂O → 2KOH + H₂. All group 1 metals form the hydroxide and hydrogen.')]],
+[7,'',[mc('q7','c','C','Which pair of aqueous solutions reacts?',['Br₂ and KCl','I₂ and KBr','Br₂ and KI','I₂ and KCl'],'Bromine is more reactive than iodine, so it displaces iodine: Br₂ + 2I⁻ → 2Br⁻ + I₂.')]],
+[8,'',[mc('q8','d','A','Which oxide forms a solution with a pH below 7?',['SO₂','Na₂O','MgO','Al₂O₃'],'SO₂ is a non-metal oxide, so it is acidic. Na₂O and MgO are basic, and Al₂O₃ does not dissolve in water.')]],
+[9,'',[mc('q9','d','B','Which oxide is amphoteric?',['CaO','Al₂O₃','P₄O₁₀','CO₂'],'Al₂O₃ reacts with both acids and bases.')]],
+[10,'',[mc('q10','e','D','What is the oxidation state of chlorine in KClO₃?',['−1','+1','+3','+5'],'(+1) + Cl + 3(−2) = 0, so Cl = +5.')]],
+[11,'This question is about the structure of the periodic table.',[
+ {id:'q11a',top:'a',m:2,f:['a1','a2'],q:'(a) Selenium, Se, is in period 4 and group 16. Deduce the number of valence electrons and the condensed electron configuration.',h:lab('Valence electrons',inp('a1','Valence electrons in selenium','n'))+lab('Configuration',sel('a2','Configuration of selenium',['[Ar]4s²4p⁴','[Ar]3d¹⁰4s²4p⁴','[Ar]3d¹⁰4s²4p⁶','[Ar]4s²4d¹⁰4p⁴'])),mark:()=>+(num('a1')===6)+ +(v('a2')==='[Ar]3d¹⁰4s²4p⁴'),why:'Group 16 elements have 16 − 10 = 6 valence electrons. In period 4, the 3d sublevel is filled before 4p. One mark for each.'},
+ {id:'q11b',top:'a',m:1,f:['a3','a4'],q:'(b) An element has the configuration [Ar]3d⁶4s². Identify the element and its block.',h:eq(`Element ${sel('a3','Element',['Cr','Fe','Kr','Ni'])} Block ${sel('a4','Block',['s','p','d','f'])}`),mark:()=>+(v('a3')==='Fe'&&v('a4')==='d'),why:'18 + 6 + 2 = 26 electrons, so it is iron. The 3d sublevel is being filled. Both are needed for the mark.'},
+ {id:'q11c',top:'a',m:1,f:['a5','a6','a7'],q:'(c) Classify each element.',h:[['a5','Calcium'],['a6','Silicon'],['a7','Selenium']].map(([i,s])=>lab(s,sel(i,'Type of '+s,CL))).join(''),mark:()=>+(v('a5')==='metal'&&v('a6')==='metalloid'&&v('a7')==='non-metal'),why:'Silicon is on the line between metals and non-metals and has properties of both. All three are needed for the mark.'},
+ own('q11d','a',1,'(d) Explain why elements in the same group have similar chemical properties.',area('q11d','Your explanation'),['They have the same number of valence (outer) electrons'])]],
+[12,'This question is about periodicity.',[
+ {id:'q12a',top:'b',m:1,f:['b1','b2','b3'],q:'(a) Arrange sodium, potassium and chlorine in order of atomic radius.',h:lab('Largest',sel('b1','Largest radius',RA))+lab('Middle',sel('b2','Middle radius',RA))+lab('Smallest',sel('b3','Smallest radius',RA)),mark:()=>+(v('b1')==='K'&&v('b2')==='Na'&&v('b3')==='Cl'),why:'K has one more energy level than Na. Na and Cl are in the same period, and the radius decreases across it.'},
+ own('q12b','b',2,'(b) Explain why the electronegativity increases from sodium to chlorine.',area('q12b','Your explanation'),['The nuclear charge (number of protons) increases','The shielding is similar and the radius is smaller, so the nucleus attracts the bonding electrons more strongly']),
+ {id:'q12c',top:'b',m:1,f:['b4','b5'],q:'(c) Compare the radius of each ion with the radius of its atom.',h:eq(`Na⁺ is ${sel('b4','Sodium ion compared with atom',SZ)} than Na`)+eq(`Cl⁻ is ${sel('b5','Chloride ion compared with atom',SZ)} than Cl`),mark:()=>+(v('b4')==='smaller'&&v('b5')==='larger'),why:'Na⁺ has lost its only n = 3 electron. Cl⁻ has the same nuclear charge as Cl but one more electron, so there is more repulsion. Both are needed for the mark.'},
+ own('q12d','b',1,'(d) Define electronegativity.',area('q12d','Your definition'),['The tendency (ability) of an atom to attract a shared pair of electrons in a covalent bond']),
+ own('q12e','b',2,'(e) Explain why the first ionization energy decreases down group 1.',area('q12e','Your explanation'),['The outer electron is in a higher energy level, further from the nucleus','There is more shielding by inner electrons, so the attraction to the nucleus is weaker']),
+ {id:'q12f',top:'b',m:1,f:['b6'],q:'(f) Identify the equation for the first electron affinity of chlorine.',h:sel('b6','Equation for electron affinity',['Cl(g) + e⁻ → Cl⁻(g)','Cl(g) → Cl⁺(g) + e⁻','½Cl₂(g) + e⁻ → Cl⁻(g)','Cl⁻(g) → Cl(g) + e⁻']),mark:()=>+(v('b6')==='Cl(g) + e⁻ → Cl⁻(g)'),why:'One mole of electrons is added to one mole of gaseous atoms.'}]],
+[13,'This question is about the elements of group 1 and group 17.',[
+ {id:'q13a',top:'c',m:1,f:['c1','c2','c3'],x:['c4'],q:'(a) Balance the equation for the reaction of lithium with water. A blank box for H₂ counts as 1.',h:eq(`${inp('c1','Coefficient of lithium','n')} Li + ${inp('c2','Coefficient of water','n')} H₂O → ${inp('c3','Coefficient of lithium hydroxide','n')} LiOH + ${inp('c4','Coefficient of hydrogen','n')} H₂`),mark:()=>+(num('c1')===2&&num('c2')===2&&num('c3')===2&&cf('c4')===1),why:'2Li + 2H₂O → 2LiOH + H₂.'},
+ own('q13b','c',1,'(b) Explain why the reaction with water becomes more vigorous down group 1.',area('q13b','Your explanation'),['The ionization energy decreases (the outer electron is further from the nucleus), so the atoms lose an electron more easily']),
+ {id:'q13c',top:'c',m:1,f:['c5','c6'],q:'(c) Complete the ionic equation for the reaction of chlorine with bromide ions.',h:eq(`Cl₂ + 2Br⁻ → 2 ${sel('c5','First product',['Br','Br₂','Cl','Cl⁻'])} + ${sel('c6','Second product',['Br','Br₂','Cl','Cl⁻'])}`),mark:()=>+(v('c5')==='Cl⁻'&&v('c6')==='Br₂'),why:'Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂. Chlorine is more reactive, so it displaces bromine.'},
+ own('q13d','c',1,'(d) Explain why chlorine is more reactive than iodine.',area('q13d','Your explanation'),['The chlorine atom is smaller (with less shielding), so its nucleus attracts an extra electron more strongly']),
+ {id:'q13e',top:'c',m:1,f:['c7','c8'],q:'(e) Predict what is seen when each pair of solutions is mixed.',h:lab('Chlorine and potassium iodide',sel('c7','Chlorine and potassium iodide',['no change','turns brown','turns colourless']))+lab('Iodine and sodium chloride',sel('c8','Iodine and sodium chloride',['no change','turns green','turns colourless'])),mark:()=>+(v('c7')==='turns brown'&&v('c8')==='no change'),why:'Chlorine displaces iodine, which is brown in solution. Iodine is less reactive than chlorine, so there is no reaction. Both are needed for the mark.'},
+ {id:'q13f',top:'c',m:1,f:['c9','c10'],q:'(f) Sodium is added to water. Describe the solution that forms.',h:eq(`The pH is ${sel('c9','pH of solution',['above 7','equal to 7','below 7'])} because the solution contains ${sel('c10','Ion in solution',['H⁺ ions','Na⁺ ions only','OH⁻ ions'])}`),mark:()=>+(v('c9')==='above 7'&&v('c10')==='OH⁻ ions'),why:'NaOH(aq) forms, which is a strong base. This is why group 1 metals are called alkali metals. Both are needed for the mark.'}]],
+[14,'This question is about oxides.',[
+ {id:'q14a',top:'d',m:2,f:['d1','d2'],q:'(a) Complete the equation for the reaction of each oxide with water.',h:eq(`CaO + H₂O → ${sel('d1','Product from calcium oxide',['CaOH','Ca(OH)₂','CaH₂O₃','CaO₂'])}`)+eq(`SO₂ + H₂O → ${sel('d2','Product from sulfur dioxide',['H₂S','H₂SO₃','H₂SO₄','S(OH)₂'])}`),mark:()=>+(v('d1')==='Ca(OH)₂')+ +(v('d2')==='H₂SO₃'),why:'CaO + H₂O → Ca(OH)₂, a base. SO₂ + H₂O → H₂SO₃, an acid. SO₃ is the oxide that forms H₂SO₄. One mark for each.'},
+ {id:'q14b',top:'d',m:2,f:['d3','d4','d5','d6'],q:'(b) Classify each oxide of a period 3 element.',h:[['d3','Na₂O'],['d4','Al₂O₃'],['d5','P₄O₁₀'],['d6','SO₃']].map(([i,s])=>lab(s,sel(i,'Type of '+s,OX))).join(''),mark:()=>{const k=['basic','amphoteric','acidic','acidic'].filter((x,i)=>v('d'+(3+i))===x).length;return k===4?2:k===3?1:0},why:'The oxides change from basic to amphoteric to acidic across the period. Four correct earns 2 marks and three correct earns 1.'},
+ {id:'q14c',top:'d',m:1,f:['d7','d8'],q:'(c) Unpolluted rain has a pH of about 5.6. Identify the gas that causes this and the acid that it forms.',h:eq(`Gas ${sel('d7','Gas',['CO₂','NO₂','O₂','SO₂'])} Acid ${sel('d8','Acid',['H₂CO₃','H₂SO₃','HCl','HNO₃'])}`),mark:()=>+(v('d7')==='CO₂'&&v('d8')==='H₂CO₃'),why:'CO₂ + H₂O → H₂CO₃. Carbonic acid is a weak acid. Both are needed for the mark.'},
+ own('q14d','d',1,'(d) Outline one effect of ocean acidification.',area('q14d','Your answer'),['Corals or shellfish cannot form their calcium carbonate skeletons or shells as easily (or these dissolve)'])]],
+[15,'This question is about oxidation states and names.',[
+ {id:'q15a',top:'e',m:2,f:['e1','e2','e3','e4'],q:'(a) Deduce the oxidation state of the named element. Include the sign.',h:[['e1','N in NO₃⁻'],['e2','S in H₂SO₃'],['e3','H in NaH'],['e4','O in H₂O₂']].map(([i,s])=>lab(s,inp(i,'Oxidation state of '+s,'n'))).join(''),mark:()=>{const k=[5,4,-1,-1].filter((x,i)=>os('e'+(1+i))===x).length;return k===4?2:k===3?1:0},why:'N is +5 and S is +4. H is −1 in a metal hydride, and O is −1 in a peroxide. Four correct earns 2 marks and three correct earns 1.'},
+ {id:'q15e',top:'e',m:1,f:['e5','e6'],q:'(b) Name each oxyanion with its oxidation state.',h:lab('MnO₄⁻',sel('e5','Name of first ion',['manganate(IV)','manganate(VI)','manganate(VII)','manganese(VII)']))+lab('SO₃²⁻',sel('e6','Name of second ion',['sulfate(II)','sulfate(IV)','sulfate(VI)','sulfide'])),mark:()=>+(v('e5')==='manganate(VII)'&&v('e6')==='sulfate(IV)'),why:'Mn + 4(−2) = −1, so Mn is +7. S + 3(−2) = −2, so S is +4. Both are needed for the mark.'},
+ {id:'q15c',top:'e',m:1,f:['e7','e8'],q:'(c) Give the formula of copper(I) oxide and the name of V₂O₅.',h:lab('Copper(I) oxide',sel('e7','Formula of copper(I) oxide',['CuO','Cu₂O','CuO₂','Cu₂O₂']))+lab('V₂O₅',sel('e8','Name of vanadium oxide',['vanadium oxide','vanadium(II) oxide','vanadium(V) oxide','vanadium(X) oxide'])),mark:()=>+(v('e7')==='Cu₂O'&&v('e8')==='vanadium(V) oxide'),why:'Two Cu⁺ ions balance one O²⁻ ion. In V₂O₅, five O²⁻ ions give 10−, so each V is +5. Both are needed for the mark.'},
+ own('q15d','e',1,'(d) Explain why the oxidation state of an element is zero.',area('q15d','Your explanation'),['The atoms are identical, so no electrons are transferred (bonding electrons are shared equally)'])]]
+];
+const P=Q.flatMap(([n,,ps])=>ps.map(p=>(p.n=n+(ps.length>1?/^\(\w\)/.exec(p.q)[0]:''),p)));
+$('t').innerHTML=Q.map(([n,intro,ps])=>(n===1?'<h2>Section A: multiple choice</h2><p>10 marks. Choose the one best answer.</p>':n===11?'<h2>Section B: structured questions</h2><p>30 marks. Work on paper, then enter your answers.</p>':'')+`<section class="q"><h3>Question ${n}</h3>${intro?`<div>${intro}</div>`:''}${ps.map(p=>`<div class="p" id="${p.id}-p"><div>${p.q} <span class="mk">[${p.m}]</span></div>${p.mc?`<div role="radiogroup" aria-label="Question ${n}">${p.mc.map((o,i)=>`<label class="o"><input type="radio" name="${p.id}" value="${'ABCD'[i]}"><b>${'ABCD'[i]}</b><span>${o}</span></label>`).join('')}</div>`:p.h}<div id="${p.id}-f"></div></div>`).join('')}</section>`).join('');
+const score=p=>p.own?p.own.reduce((s,_,i)=>s+(S.self[p.id+i]?1:0),0):p.mark();
+const filled=p=>p.f.every(v);
+const live=()=>S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(live)};
+const clock=()=>{const l=3600-(S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0),a=Math.max(0,l);$('clk').textContent=S.done?'Marked':l<=0?'Time is up':Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const count=()=>{$('cnt').textContent=S.done?'':P.filter(filled).length+' of '+P.length+' answered'};
+const result=()=>{const g=P.map(score),tot=g.reduce((a,b)=>a+b,0);$('sc').textContent=tot+' / 40';
+ const mins=S.t0?Math.max(1,Math.round((S.t1-S.t0)/60000)):0;
+ $('sm').textContent='30 marks are marked for you. Award the other 10 yourself in 11(d), 12(b), 12(d), 12(e), 13(b), 13(d), 14(d) and 15(d), by ticking the points you made; the score updates as you tick.'+(mins?' Time taken: '+mins+(mins===1?' minute.':' minutes.'):'');
+ $('bars').innerHTML=Object.entries(TOP).map(([k,[t,s]])=>{const i=P.map((p,j)=>p.top===k?j:-1).filter(j=>j>=0),m=i.reduce((a,j)=>a+P[j].m,0),x=i.reduce((a,j)=>a+g[j],0);return `<div class="r"><span>${t}<small>${s}</small></span><div class="b"><div style="width:${x/m*100}%"></div></div><b>${x} / ${m}</b></div>`}).join('')};
+const verdict=p=>{const s=score(p);return `<b class="${s===p.m?'y':'x'}">${s===p.m?'Correct':s?'Partly correct':filled(p)?'Not correct':'Not answered'}, ${s} of ${p.m}</b>`};
+const paint=()=>{document.querySelectorAll('#t input:not([data-s]),#t select,#t textarea').forEach(e=>{e.type==='radio'?e.checked=S.a[e.name]===e.value:e.value=S.a[e.id]??'';e.disabled=S.done});
+ P.forEach(p=>{const f=$(p.id+'-f');if(p.mc)$(p.id+'-p').querySelectorAll('.o').forEach((o,i)=>o.classList.toggle('right',S.done&&'ABCD'[i]===p.ans));
+  f.className=S.done?'f':'';f.innerHTML=!S.done?'':p.own?(filled(p)?`<b>Mark this yourself. Tick each point you made:</b>${p.own.map((t,i)=>`<label class="o"><input type="checkbox" data-s="${p.id+i}" ${S.self[p.id+i]?'checked':''}><span>${t} [1]</span></label>`).join('')}`:`<b class="x">Not answered, 0 of ${p.m}</b><p>${p.own.join('. ')}.</p>`):`${verdict(p)}<p>${p.mc?'Answer: '+p.ans+'. ':''}${p.why}</p>`});
+ $('res').hidden=!S.done;$('sub').hidden=S.done;$('ask').hidden=true;if(S.done)result();count();clock()};
+const touch=()=>{if(!S.t0)S.t0=Date.now();count();clock();save()};
+$('t').addEventListener('input',e=>{const x=e.target;if(x.dataset.s){S.self[x.dataset.s]=x.checked;result();save();return}if(S.done)return;S.a[x.type==='radio'?x.name:x.id]=x.value;touch()});
+const finish=()=>{S.done=true;S.t1=Date.now();save();paint();$('res').scrollIntoView();$('res').focus({preventScroll:true})};
+$('sub').onclick=()=>{const m=P.filter(p=>!filled(p)).map(p=>p.n);if(!m.length)return finish();$('askt').textContent='Not finished yet: '+m.join(', ')+'.';$('ask').hidden=false};
+$('yes').onclick=finish;$('no').onclick=()=>$('ask').hidden=true;
+const reopen=()=>{S.done=false;S.t0=S.t1=0;save();paint();$('t').scrollIntoView()};
+$('again').onclick=()=>{S={a:{},self:{},done:false,t0:0,t1:0};reopen()};
+$('miss').onclick=()=>{P.filter(p=>score(p)<p.m).forEach(p=>{[...p.f,...(p.x||[])].forEach(i=>delete S.a[i]);if(p.own)p.own.forEach((_,i)=>delete S.self[p.id+i])});reopen()};
+const start=d=>{let s=d;if(!s?.a)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.a)S={...S,...s};paint();window.claude?.hot?.snapshot?.(live)};
+setInterval(clock,1000);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
