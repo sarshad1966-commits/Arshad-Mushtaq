@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Models to materials self-test</title>
+<meta name="claude:search" content="An online self-marking practice test for IB DP Chemistry Structure 2.4, from models to materials. Students answer multiple-choice and structured questions on the bonding triangle, alloys, plastics, addition polymers and condensation polymers, then see their score, worked answers and which subtopics to revise. A checkbox leaves out the HL questions for SL students. Shows the three bonding models in colour across the top. Also called a polymers and alloys quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1320);--ink:light-dark(#221629,#f3edf5);--soft:light-dark(#655a6b,#b9adbf);--line:light-dark(#d9d2dc,#463a4d);--tint:light-dark(#f6f1f7,#261c2d);--acc:light-dark(#b0124f,#ff7fab);--on:light-dark(#fff,#2a0815);--ok:light-dark(#0b6488,#79cdee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:20px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:820px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:28px;line-height:1.1;margin:48px 0 6px}h3{font-size:19px;margin:0 0 4px}p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1.5px solid var(--acc);border-radius:6px;background:none;color:var(--acc);font-weight:600;cursor:pointer}
+button.m{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
+<style>
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(110px,19vw,160px)}
+.ph i{font-style:normal;font-weight:700;font-size:clamp(20px,4vw,30px);line-height:1.15;text-align:center;display:grid;place-items:end center;padding-bottom:6px;color:#221629}
+.ph .d{color:#fff}.ph i{font-size:clamp(18px,4vw,28px)!important}
+.k{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding-block:8px 26px;color:var(--soft)}
+</style>
+<header><div class="ph" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="img" aria-label="Three types of bonding: metallic, covalent and ionic"><i style="background:#e9bd3c">Metallic</i><i class="d" style="background:#2c5fc4">Covalent</i><i class="d" style="background:#b8325a">Ionic</i></div>
+<div class="w"><div class="k"><span>The three bonding models</span></div>
+<h1>Models to materials self-test</h1>
+<p>IB DP Chemistry, Structure 2.4. <span id="tm">32</span> marks, about <span id="tn">48</span> minutes.</p>
+<label class="o" id="hlb"><input type="checkbox" id="hl" checked><span><b>Include HL questions</b><br>Untick this box if you study SL.</span></label><p style="height:2px"></p>
+<p>Have a calculator, a periodic table and some rough paper ready. The clock starts with your first answer. Your answers are saved in this browser, and nobody else sees them.</p></div></header>
+<style>
+#res{background:var(--tint);margin-top:28px;padding-block:30px}
+.sc{font-size:clamp(56px,13vw,92px);font-weight:700;line-height:1;color:var(--acc)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.r small{display:block;color:var(--soft);font-size:14px}.r b{text-align:right}
+.b{height:14px;background:var(--line)}.b div{height:100%;background:var(--ok)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section id="res" hidden tabindex="-1"><div class="w"><h2 style="margin-top:0">Your result</h2><div class="sc" id="sc"></div><p id="sm"></p><div id="bars"></div><div class="go"><button class="m" id="miss">Retry only what I missed</button><button id="again">Start again</button></div></div></section>
+<style>
+.q{padding:22px 0;border-top:1px solid var(--line)}.p{margin-top:18px}.tag{font-size:14px;font-weight:600;color:var(--on);background:var(--acc);border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:2px}.mk{color:var(--soft);font-size:15px;white-space:nowrap}
+.o{display:flex;gap:12px;align-items:center;min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;margin-top:7px;cursor:pointer}
+.o:has(:checked){border-color:var(--acc);background:var(--tint)}.o input{width:19px;height:19px;accent-color:var(--acc);flex:none;margin:0}
+.o.right{border:2px solid var(--ok)}
+table{border-collapse:collapse;margin:8px 0 4px}th,td{text-align:left;padding:6px 22px 6px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;padding-right:0;}
+@media(max-width:600px){th,td{padding-right:12px;font-size:15px}}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.eq label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select,textarea{font-size:17px;min-height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);padding:6px 10px;max-width:100%}
+input[type=text]{width:110px}input.n{width:58px;text-align:center}textarea{width:100%;min-height:84px;display:block;margin-top:8px}
+:disabled{opacity:1;cursor:default}
+.f{margin-top:12px;padding:12px 14px;background:var(--tint);border-radius:6px}.f b.y{color:var(--ok)}.f b.x{color:var(--acc)}.f p{margin:4px 0 0}
+svg{display:block;width:100%;max-width:560px;height:auto;margin-top:10px;background:#fff;border-radius:4px}
+</style>
+<main class="w" id="t"></main>
+<style>
+#bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);margin-top:36px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+#bar .w{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}#bar button{margin-left:auto}#clk{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+#ask{flex-basis:100%}#ask button{margin:6px 8px 0 0;border-color:currentColor;color:inherit}
+</style>
+<div id="bar"><div class="w"><div id="ask" hidden role="alert"><span id="askt"></span><br><button id="yes">Mark it anyway</button><button id="no">Keep working</button></div><span id="clk">48:00</span><span id="cnt"></span><button class="m" id="sub">Mark my test</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='s24-selftest-v1';
+const TOP={a:['Bonding continuum and triangle','S 2.4.1 and 2.4.2, slides 2 to 10'],b:['Alloys','S 2.4.3, slides 11 to 14'],c:['Properties of plastics','S 2.4.4, slides 15 and 16'],d:['Addition polymers','S 2.4.5, slides 17 to 21'],e:['Condensation polymers (HL only)','S 2.4.6, slides 22 to 29']};
+let S={a:{},self:{},done:false,t0:0,t1:0,hl:true};
+const v=i=>(S.a[i]??'').trim(), num=i=>{const s=v(i).replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:Number(s)};
+const near=(x,y,e)=>Math.abs(x-y)<=e+1e-9, rel=(x,y,e)=>x>0&&y>0&&Math.abs(x/y-1)<=e;
+const same=(ids,ans)=>ids.map(v).sort().join('|')===[...ans].sort().join('|');
+const mc=(id,top,ans,q,o,why)=>({id,top,m:1,f:[id],mc:o,ans,q,mark:()=>+(v(id)===ans),why});
+const sel=(id,l,o)=>`<select id="${id}" aria-label="${l}"><option value="">Choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const inp=(id,l,c='')=>`<input type="text" id="${id}" class="${c}" aria-label="${l}" autocomplete="off">`;
+const eq=h=>`<div class="eq">${h}</div>`, lab=(t,h)=>`<div class="eq"><label for="${/id="(\w+)"/.exec(h)[1]}">${t}</label>${h}</div>`;
+const area=(id,l)=>`<textarea id="${id}" aria-label="${l}"></textarea>`;
+const svg=(id,l,b)=>`<svg ${id} viewBox="0 0 440 350" role="img" aria-label="${l}" font-size="15" fill="#221629" font-family="Source Sans 3,sans-serif">${b}</svg>`;
+const own=(id,top,m,q,h,pts)=>({id,top,m,f:[id],q,h,own:pts});
+const TX=x=>66+(x-.6)*102,TY=y=>296-y*80,LT=['P','Q','R','S'],MX=['copper and tin','copper and zinc','iron and chromium'];
+const tri=svg('','Bonding triangle. Average electronegativity is on the horizontal axis and difference in electronegativity on the vertical axis. P is at 1.75 and 0.3, Q at 2.35 and 2.1, R at 2.9 and 0.6, S at 2.4 and 1.6.',
+[0,1,2,3].map(y=>`<path d="M66 ${TY(y)}H416" stroke="#d6d6d6"/><text x="58" y="${TY(y)+5}" text-anchor="end">${y}.0</text>`).join('')+[1,2,3,4].map(x=>`<path d="M${TX(x)} 36V296" stroke="#d6d6d6"/><text x="${TX(x)}" y="315" text-anchor="middle">${x}.0</text>`).join('')+`<path d="M${TX(.8)} ${TY(0)}L${TX(2.4)} ${TY(3.2)}L${TX(4)} ${TY(0)}Z" fill="#f6e9c9" fill-opacity=".6" stroke="#221629" stroke-width="2"/>`+[['P',1.75,.3],['Q',2.35,2.1],['R',2.9,.6],['S',2.4,1.6]].map(([n,x,y])=>`<circle cx="${TX(x)}" cy="${TY(y)}" r="6" fill="#b0124f"/><text x="${TX(x)+11}" y="${TY(y)+5}" font-weight="700">${n}</text>`).join('')+'<text x="241" y="339" text-anchor="middle">Average electronegativity</text><text x="16" y="166" text-anchor="middle" transform="rotate(-90 16 166)">Difference in electronegativity</text>');
+const Q=[
+[1,'',[mc('q1','a','B','What are the axes of a bonding triangle?',['Average electronegativity against atomic radius','Difference in electronegativity against average electronegativity','Difference in electronegativity against melting point','Ionization energy against average electronegativity'],'The difference (vertical axis) shows ionic character. The average (horizontal axis) separates metallic from covalent bonding.')]],
+[2,'',[mc('q2','a','D','Which substance is closest to the ionic corner of the bonding triangle?',['SiH₄','AlCl₃','CuZn','KF'],'K and F have the largest difference in electronegativity: 4.0 − 0.8 = 3.2.')]],
+[3,'',[mc('q3','a','C','Which substance is closest to the metallic corner of the bonding triangle?',['F₂','Si','Cs','CsF'],'Caesium is an element, so the difference is zero, and its electronegativity is very low (0.8).')]],
+[4,'',[mc('q4','b','A','What is the main advantage of stainless steel over pure iron?',['It resists corrosion','It has a lower density','It is a better electrical conductor','It is a softer metal'],'Chromium in the alloy forms a protective oxide layer on the surface.')]],
+[5,'',[mc('q5','b','B','Why can metals of different atomic sizes form alloys?',['Their atoms form directional covalent bonds','Metallic bonding is non-directional, so the lattice can hold different cations','Their cations and anions form a new ionic lattice','Metallic bonding is directional, so the cations fit fixed positions'],'The delocalized electrons attract all the cations in the lattice, whichever element they come from.')]],
+[6,'',[mc('q6','d','C','Which monomer forms the polymer with the repeating unit –CH₂–CHCl–?',['Ethene','1,2-dichloroethene','Chloroethene','Chloroethane'],'The monomer has a C=C bond in place of the C–C bond in the unit: CH₂=CHCl. The polymer is PVC.')]],
+[7,'',[mc('q7','d','D','Which feature must a monomer have to form an addition polymer?',['A hydroxyl group','A carboxyl group','Two different functional groups','A carbon–carbon double bond'],'One of the bonds in C=C breaks, and each carbon atom forms a new bond to the next monomer.')]],
+[8,'',[mc('q8','c','A','Why are most plastics electrical insulators?',['Their electrons are held in covalent bonds and cannot move freely','Their ions are held in fixed positions in a lattice','Their delocalized electrons move only at high temperature','Their molecules are too small to carry charge'],'Most polymers have no delocalized electrons and no ions, so nothing can carry charge.')]],
+[9,'',[mc('q9','e','B','Which small molecule is released when a dicarboxylic acid reacts with a diamine to form a polyamide?',['H₂','H₂O','NH₃','CH₃OH'],'OH from the carboxyl group and H from the amine group form water.')],1],
+[10,'',[mc('q10','e','D','Which pair of monomers forms a polyester?',['CH₂=CH₂ and CH₂=CHCH₃','HOOC(CH₂)₄COOH and H₂N(CH₂)₆NH₂','CH₃COOH and CH₃CH₂OH','HOOCC₆H₄COOH and HOCH₂CH₂OH'],'A polyester needs a dicarboxylic acid and a diol. CH₃COOH and CH₃CH₂OH form an ester, but each has only one functional group, so no chain can form.')],1],
+[11,'The bonding triangle shows four substances, P, Q, R and S. Electronegativity values: Mg 1.3, Al 1.6, Zn 1.6, Cu 1.9, C 2.6, Cl 3.2, O 3.4.'+tri,[
+ {id:'q11a',top:'a',m:2,f:['a1','a2','a3','a4'],q:'(a) Calculate the difference and the average of the electronegativities for each compound.',h:eq(`MgO: difference ${inp('a1','Difference for MgO','n')} average ${inp('a2','Average for MgO','n')}`)+eq(`AlCl₃: difference ${inp('a3','Difference for aluminium chloride','n')} average ${inp('a4','Average for aluminium chloride','n')}`),mark:()=>+(near(num('a1'),2.1,.01)&&near(num('a2'),2.35,.051))+ +(near(num('a3'),1.6,.01)&&near(num('a4'),2.4,.01)),why:'MgO: 3.4 − 1.3 = 2.1 and (3.4 + 1.3) ÷ 2 = 2.35. AlCl₃: 3.2 − 1.6 = 1.6 and (3.2 + 1.6) ÷ 2 = 2.4. One mark for each compound.'},
+ {id:'q11b',top:'a',m:1,f:['a5','a6','a7'],q:'(b) Identify the letter for each substance.',h:lab('Brass, CuZn',sel('a5','Letter for brass',LT))+lab('MgO',sel('a6','Letter for MgO',LT))+lab('CCl₄',sel('a7','Letter for tetrachloromethane',LT)),mark:()=>+(v('a5')==='P'&&v('a6')==='Q'&&v('a7')==='R'),why:'CuZn: average 1.75, difference 0.3. MgO: average 2.35, difference 2.1. CCl₄: average 2.9, difference 0.6. All three are needed for the mark.'},
+ {id:'q11c',top:'a',m:1,f:['a8','a9'],q:'(c) Predict the properties of substance Q from its position.',h:eq(`Melting point ${sel('a8','Melting point of Q',['high','low'])} Electrical conductivity ${sel('a9','Conductivity of Q',['conducts as a solid and a liquid','conducts only as a liquid','does not conduct'])}`),mark:()=>+(v('a8')==='high'&&v('a9')==='conducts only as a liquid'),why:'Q is in the ionic region. Its ions are strongly attracted to each other, and they can move only in the liquid. Both are needed for the mark.'},
+ {id:'q11d',top:'a',m:1,f:['a10','a11'],q:'(d) Substance S is AlCl₃. It changes to a gas at about 180 °C, and it does not conduct as a liquid. Interpret these data.',h:eq(`The bonding has significant ${sel('a10','Type of character',['covalent','ionic','metallic'])} character, which fits the position of S between ${sel('a11','Position of S',['ionic and covalent','ionic and metallic','metallic and covalent'])}`),mark:()=>+(v('a10')==='covalent'&&v('a11')==='ionic and covalent'),why:'A low temperature and no conductivity are typical of covalent molecules, although the compound contains a metal and a non-metal. Both are needed for the mark.'},
+ own('q11e','a',1,'(e) Explain what is meant by the bonding continuum.',area('q11e','Your explanation'),['Most bonds are not purely ionic, covalent or metallic: they have a mixture of these characters'])]],
+[12,'This question is about alloys.',[
+ own('q12a','b',1,'(a) Define an alloy.',area('q12a','Your definition'),['A mixture of a metal with other metals or non-metals']),
+ {id:'q12b',top:'b',m:1,f:['b1','b2','b3'],q:'(b) Identify the main elements in each alloy.',h:lab('Bronze',sel('b1','Elements in bronze',MX))+lab('Brass',sel('b2','Elements in brass',MX))+lab('Stainless steel',sel('b3','Elements in stainless steel',MX)),mark:()=>+(v('b1')==='copper and tin'&&v('b2')==='copper and zinc'&&v('b3')==='iron and chromium'),why:'Bronze is copper and tin, brass is copper and zinc, and stainless steel is iron with chromium (and often nickel). All three are needed for the mark.'},
+ own('q12c','b',2,'(c) Explain why an alloy is usually harder than the pure metal.',area('q12c','Your explanation'),['The atoms (cations) of the added element have a different size, so they disrupt the regular layers','The layers cannot slide over each other as easily'])]],
+[13,'This question is about addition polymers.',[
+ {id:'q13a',top:'d',m:1,f:['c1'],q:'(a) Identify the repeating unit of polypropene. The monomer is CH₂=CHCH₃.',h:lab('Repeating unit',sel('c1','Repeating unit',['–CH₂–CH₂–CH₂–','–CH₂–CH(CH₃)–','–CH₂=CH(CH₃)–','–CH(CH₃)–CH(CH₃)–'])),mark:()=>+(v('c1')==='–CH₂–CH(CH₃)–'),why:'Only the two carbon atoms of the C=C bond join the chain. The CH₃ group is a side group.'},
+ {id:'q13b',top:'d',m:1,f:['c2'],q:'(b) PTFE has the repeating unit –CF₂–CF₂–. Identify its monomer.',h:lab('Monomer',sel('c2','Monomer of PTFE',['CF₃–CF₃','CF₂=CF₂','CHF=CHF','CF₄'])),mark:()=>+(v('c2')==='CF₂=CF₂'),why:'The monomer has a C=C bond between the two carbon atoms of the repeating unit. It is tetrafluoroethene.'},
+ {id:'q13c',top:'d',m:1,f:['c3','c4'],q:'(c) Describe the change in bonding when ethene polymerizes, and state the atom economy.',h:eq(`Each C=C bond becomes a ${sel('c3','Bond type after polymerization',['single','double','triple'])} bond`)+lab('Atom economy / %',inp('c4','Atom economy','n')),mark:()=>+(v('c3')==='single'&&num('c4')===100),why:'One bond of C=C breaks and forms new C–C bonds between monomers. The polymer is the only product, so the atom economy is 100 %. Both are needed for the mark.'},
+ {id:'q13d',top:'d',m:1,f:['c5'],q:'(d) A polyethene molecule has a molar mass of 56 120 g mol⁻¹. Calculate the number of ethene units (M = 28.06 g mol⁻¹) in the chain.',h:lab('Number of units',inp('c5','Number of units')),mark:()=>+near(num('c5'),2000,5),why:'56 120 ÷ 28.06 = 2000 units.'},
+ own('q13e','c',2,'(e) Explain why plastics such as polyethene remain in the environment for a long time.',area('q13e','Your explanation'),['The chains have strong, non-polar C–C and C–H bonds, so they are unreactive','They are not biodegradable: microorganisms cannot break them down'])]],
+[14,'This question is about condensation polymers.',[
+ {id:'q14a',top:'e',m:1,f:['d1','d2'],q:'(a) Nylon forms from HOOC(CH₂)₄COOH and H₂N(CH₂)₆NH₂. Identify the link between the monomers and the small molecule released.',h:lab('Link',sel('d1','Link between monomers',['amide','amine','ester','ether']))+lab('Small molecule',sel('d2','Small molecule released',['CO₂','H₂','H₂O','NH₃'])),mark:()=>+(v('d1')==='amide'&&v('d2')==='H₂O'),why:'A carboxyl group and an amine group form an amide link, –CO–NH–, and release H₂O. Both are needed for the mark.'},
+ {id:'q14b',top:'e',m:1,f:['d3'],q:'(b) Identify the repeating unit of this polyamide.',h:sel('d3','Repeating unit of polyamide',['–CO(CH₂)₄CO–NH(CH₂)₆NH–','–CO(CH₂)₄CO–O(CH₂)₆O–','–OC(CH₂)₄COO–NH(CH₂)₆NH–','–CO(CH₂)₄NH–']),mark:()=>+(v('d3')==='–CO(CH₂)₄CO–NH(CH₂)₆NH–'),why:'Remove OH from each end of the acid and H from each end of the diamine. The repeating unit contains one of each monomer.'},
+ {id:'q14c',top:'e',m:1,f:['d4'],q:'(c) Identify the repeating unit of the polyester formed from HOOCC₆H₄COOH and HOCH₂CH₂OH.',h:sel('d4','Repeating unit of polyester',['–COC₆H₄CO–NHCH₂CH₂NH–','–COC₆H₄CO–OCH₂CH₂O–','–COC₆H₄–OCH₂CH₂–','–COOC₆H₄COO–OCH₂CH₂O–']),mark:()=>+(v('d4')==='–COC₆H₄CO–OCH₂CH₂O–'),why:'Remove OH from each end of the acid and H from each end of the diol. The ester link is –CO–O–.'},
+ {id:'q14d',top:'e',m:1,f:['d5'],q:'(d) A polyester chain forms from 50 molecules of a dicarboxylic acid and 50 molecules of a diol. Deduce the number of water molecules released.',h:lab('Water molecules',inp('d5','Water molecules released')),mark:()=>+(num('d5')===99),why:'100 monomers in one chain are joined by 99 links, and each link releases one H₂O.'},
+ own('q14e','e',2,'(e) Distinguish between addition polymerization and condensation polymerization.',area('q14e','Your answer'),['Addition: C=C bonds break and the polymer is the only product','Condensation: functional groups react and a small molecule is also released'])],1]
+];
+Q.forEach(([,,ps])=>ps.forEach(p=>p.l=ps.length>1?/^\(\w\)/.exec(p.q)[0]:''));
+let P=[],MAX=0;
+const level=()=>{let k=0;P=[];const m=[0,0];Q.forEach(([n,,ps,hl])=>{const on=!hl||S.hl;$('s'+n).hidden=!on;if(!on)return;k++;$('hd'+n).textContent='Question '+k;ps.forEach(p=>{p.n=k+p.l;m[+(n>10)]+=p.m;P.push(p)})});
+ MAX=m[0]+m[1];$('sa').textContent=m[0];$('sb').textContent=m[1];$('tm').textContent=MAX;$('tn').textContent=Math.round(MAX*1.5);$('hl').checked=S.hl;$('hl').disabled=S.done};
+$('t').innerHTML=Q.map(([n,intro,ps,hl])=>(n===1?'<h2>Section A: multiple choice</h2><p><span id="sa"></span> marks. Choose the one best answer.</p>':n===11?'<h2>Section B: structured questions</h2><p><span id="sb"></span> marks. Work on paper, then enter your answers.</p>':'')+`<section class="q" id="s${n}"><h3><span id="hd${n}"></span>${hl?'<span class="tag">HL only</span>':''}</h3>${intro?`<div>${intro}</div>`:''}${ps.map(p=>`<div class="p" id="${p.id}-p"><div>${p.q} <span class="mk">[${p.m}]</span></div>${p.mc?`<div role="radiogroup" aria-label="Question ${n}">${p.mc.map((o,i)=>`<label class="o"><input type="radio" name="${p.id}" value="${'ABCD'[i]}"><b>${'ABCD'[i]}</b><span>${o}</span></label>`).join('')}</div>`:p.h}<div id="${p.id}-f"></div></div>`).join('')}</section>`).join('');
+const score=p=>p.own?p.own.reduce((s,_,i)=>s+(S.self[p.id+i]?1:0),0):p.mark();
+const filled=p=>p.f.every(v);
+const live=()=>S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(live)};
+const clock=()=>{const l=MAX*90-(S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0),a=Math.max(0,l);$('clk').textContent=S.done?'Marked':l<=0?'Time is up':Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const count=()=>{$('cnt').textContent=S.done?'':P.filter(filled).length+' of '+P.length+' answered'};
+const result=()=>{const g=P.map(score),tot=g.reduce((a,b)=>a+b,0);$('sc').textContent=tot+' / '+MAX;
+ const mins=S.t0?Math.max(1,Math.round((S.t1-S.t0)/60000)):0;
+ const o=P.filter(p=>p.own),om=o.reduce((a,p)=>a+p.m,0);$('sm').textContent=(MAX-om)+' marks are marked for you. Award the other '+om+' yourself in '+o.map(p=>p.n).join(', ').replace(/, ([^,]*)$/,' and $1')+', by ticking the points you made; the score updates as you tick.'+(mins?' Time taken: '+mins+(mins===1?' minute.':' minutes.'):'');
+ $('bars').innerHTML=Object.entries(TOP).map(([k,[t,s]])=>{const i=P.map((p,j)=>p.top===k?j:-1).filter(j=>j>=0);if(!i.length)return '';const m=i.reduce((a,j)=>a+P[j].m,0),x=i.reduce((a,j)=>a+g[j],0);return `<div class="r"><span>${t}<small>${s}</small></span><div class="b"><div style="width:${x/m*100}%"></div></div><b>${x} / ${m}</b></div>`}).join('')};
+const verdict=p=>{const s=score(p);return `<b class="${s===p.m?'y':'x'}">${s===p.m?'Correct':s?'Partly correct':filled(p)?'Not correct':'Not answered'}, ${s} of ${p.m}</b>`};
+const paint=()=>{level();document.querySelectorAll('#t input:not([data-s]),#t select,#t textarea').forEach(e=>{e.type==='radio'?e.checked=S.a[e.name]===e.value:e.value=S.a[e.id]??'';e.disabled=S.done});
+ P.forEach(p=>{const f=$(p.id+'-f');if(p.mc)$(p.id+'-p').querySelectorAll('.o').forEach((o,i)=>o.classList.toggle('right',S.done&&'ABCD'[i]===p.ans));
+  f.className=S.done?'f':'';f.innerHTML=!S.done?'':p.own?(filled(p)?`<b>Mark this yourself. Tick each point you made:</b>${p.own.map((t,i)=>`<label class="o"><input type="checkbox" data-s="${p.id+i}" ${S.self[p.id+i]?'checked':''}><span>${t} [1]</span></label>`).join('')}`:`<b class="x">Not answered, 0 of ${p.m}</b><p>${p.own.join('. ')}.</p>`):`${verdict(p)}<p>${p.mc?'Answer: '+p.ans+'. ':''}${p.why}</p>`});
+ $('res').hidden=!S.done;$('sub').hidden=S.done;$('ask').hidden=true;if(S.done)result();count();clock()};
+const touch=()=>{if(!S.t0)S.t0=Date.now();count();clock();save()};
+$('t').addEventListener('input',e=>{const x=e.target;if(x.dataset.s){S.self[x.dataset.s]=x.checked;result();save();return}if(S.done)return;S.a[x.type==='radio'?x.name:x.id]=x.value;touch()});
+const finish=()=>{S.done=true;S.t1=Date.now();save();paint();$('res').scrollIntoView();$('res').focus({preventScroll:true})};
+$('sub').onclick=()=>{const m=P.filter(p=>!filled(p)).map(p=>p.n);if(!m.length)return finish();$('askt').textContent='Not finished yet: '+m.join(', ')+'.';$('ask').hidden=false};
+$('hl').onchange=e=>{S.hl=e.target.checked;save();paint()};
+$('yes').onclick=finish;$('no').onclick=()=>$('ask').hidden=true;
+const reopen=()=>{S.done=false;S.t0=S.t1=0;save();paint();$('t').scrollIntoView()};
+$('again').onclick=()=>{S={a:{},self:{},done:false,t0:0,t1:0,hl:S.hl};reopen()};
+$('miss').onclick=()=>{P.filter(p=>score(p)<p.m).forEach(p=>{[...p.f,...(p.x||[])].forEach(i=>delete S.a[i]);if(p.own)p.own.forEach((_,i)=>delete S.self[p.id+i])});reopen()};
+const start=d=>{let s=d;if(!s?.a)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.a)S={...S,...s};paint();window.claude?.hot?.snapshot?.(live)};
+setInterval(clock,1000);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
