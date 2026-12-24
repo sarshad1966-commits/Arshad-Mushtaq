@@ -307,3 +307,17 @@ img.portrait{width:280px}
 @media (max-width:700px){.ptable{gap:10px}.pword{gap:4px;flex-wrap:wrap;justify-content:center}.ptable .el{width:40px;height:46px;padding-top:4px;border-radius:6px}.ptable .el i{font-size:15px}.ptable .el em{font-size:5.5px;margin-top:3px}.ptable .el b{font-size:6.5px;top:2px;left:3px}}
 @media (max-width:370px){.ptable .el{width:36px;height:42px}.ptable .el em{display:none}}
 .ptable .el b{color:rgba(255,255,255,.8);opacity:1}
+
+/* ---------- learning outcomes fold ---------- */
+details.outcomes{margin:18px 0 24px;border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:14px;background:var(--card);box-shadow:0 8px 22px -16px rgba(28,42,48,.3);overflow:hidden}
+details.outcomes>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+details.outcomes>summary::-webkit-details-marker{display:none}
+details.outcomes>summary:before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%230a3a40' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/16px;transition:transform .2s}
+details.outcomes[open]>summary:before{transform:rotate(90deg)}
+details.outcomes>summary:hover{background:var(--soft)}
+.oc-t{font:600 18px/1.3 var(--serif);color:var(--deep)}
+.oc-n{margin-left:auto;font:500 12.5px/1 var(--sans);color:var(--teal2);background:var(--soft);border-radius:999px;padding:6px 10px;white-space:nowrap}
+details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
+.oc-body{padding:6px 22px 16px}
+.oc-body h2{font-size:20px;margin:18px 0 8px}
+@media (max-width:700px){details.outcomes>summary{padding:12px 14px}.oc-t{font-size:16.5px}.oc-body{padding:4px 14px 12px}}
