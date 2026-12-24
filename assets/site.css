@@ -337,4 +337,7 @@ details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
 @media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:auto auto;min-width:0;width:max-content;column-gap:34px}}
 details:has(>summary[data-group="Self-tests"])>.panel a{white-space:nowrap}
 @media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a{white-space:normal}}
+.panel li.sub-title{list-style:none;margin:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6b6470)}
+.panel li.sub-title:first-child{margin-top:4px}
+.panel li.soon span{display:block;padding:8px 10px;margin:0 -10px;font-size:14.5px;font-style:italic;color:var(--muted,#6b6470);opacity:.8}
 @media (max-width:700px){.panel{overscroll-behavior:contain}}
