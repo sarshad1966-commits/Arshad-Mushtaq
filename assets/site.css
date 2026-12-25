@@ -334,7 +334,7 @@ details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
 .vlink:before{content:"";width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 @media (max-width:700px){.vgrid{gap:14px}.vcap{font-size:13.5px}}
 @media (max-width:700px){.menu{flex-wrap:wrap;justify-content:center;column-gap:2px;row-gap:2px}}
-@media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:1fr;min-width:360px;width:max-content;gap:10px}}
+@media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel,details:has(>summary[data-group="Mock exams"])>.panel{grid-template-columns:1fr;min-width:360px;width:max-content;gap:10px}}
 /* Self-tests: foldable Structure / Reactivity rows */
 details.st-fold{border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;background:var(--card);overflow:hidden}
 details.st-fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none}
@@ -350,8 +350,8 @@ details.st-fold>ul{padding:2px 18px 10px!important}
 .menu details.st-fold>summary:after{display:none}
 .menu details.st-fold>summary:hover{background:var(--soft)}
 
-details:has(>summary[data-group="Self-tests"])>.panel a{white-space:nowrap}
-@media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a{white-space:normal}}
+details:has(>summary[data-group="Self-tests"])>.panel a,details:has(>summary[data-group="Mock exams"])>.panel a{white-space:nowrap}
+@media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a,details:has(>summary[data-group="Mock exams"])>.panel a{white-space:normal}}
 .panel li.sub-title{list-style:none;margin:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .panel li.sub-title:first-child{margin-top:4px}
 .panel li.soon span{display:block;padding:8px 10px;margin:0 -10px;font-size:14.5px;font-style:italic;color:var(--mute);opacity:.8}
