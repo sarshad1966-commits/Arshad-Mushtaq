@@ -334,10 +334,25 @@ details.outcomes[open]>summary{border-bottom:1px solid var(--line)}
 .vlink:before{content:"";width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 @media (max-width:700px){.vgrid{gap:14px}.vcap{font-size:13.5px}}
 @media (max-width:700px){.menu{flex-wrap:wrap;justify-content:center;column-gap:2px;row-gap:2px}}
-@media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:auto auto;min-width:0;width:max-content;column-gap:34px}}
+@media (min-width:701px){details:has(>summary[data-group="Self-tests"])>.panel{grid-template-columns:1fr;min-width:360px;width:max-content;gap:10px}}
+/* Self-tests: foldable Structure / Reactivity rows */
+details.st-fold{border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;background:var(--card);overflow:hidden}
+details.st-fold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;user-select:none}
+details.st-fold>summary::-webkit-details-marker{display:none}
+details.st-fold>summary:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%230a3a40' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/15px;transition:transform .2s}
+details.st-fold[open]>summary:before{transform:rotate(90deg)}
+details.st-fold>summary:hover{background:var(--soft)}
+details.st-fold[open]>summary{border-bottom:1px solid var(--line)}
+.st-t{font:600 17px/1.2 var(--serif,Fraunces,serif);color:var(--deep)}
+.st-n{margin-left:auto;font-size:12.5px;color:var(--mute);white-space:nowrap}
+details.st-fold>ul{padding:2px 18px 10px!important}
+.menu details.st-fold>summary{background:transparent;color:var(--deep);border-radius:0;font:inherit}
+.menu details.st-fold>summary:after{display:none}
+.menu details.st-fold>summary:hover{background:var(--soft)}
+
 details:has(>summary[data-group="Self-tests"])>.panel a{white-space:nowrap}
 @media (max-width:700px){details:has(>summary[data-group="Self-tests"])>.panel a{white-space:normal}}
-.panel li.sub-title{list-style:none;margin:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6b6470)}
+.panel li.sub-title{list-style:none;margin:14px 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .panel li.sub-title:first-child{margin-top:4px}
-.panel li.soon span{display:block;padding:8px 10px;margin:0 -10px;font-size:14.5px;font-style:italic;color:var(--muted,#6b6470);opacity:.8}
+.panel li.soon span{display:block;padding:8px 10px;margin:0 -10px;font-size:14.5px;font-style:italic;color:var(--mute);opacity:.8}
 @media (max-width:700px){.panel{overscroll-behavior:contain}}
