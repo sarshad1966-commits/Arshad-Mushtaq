@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Element and Ion Match</title>
+<meta name="claude:search" content="A memory card game for IB DP Chemistry. Students turn over two cards at a time to match ions with their names, ionic compounds with their formulas, or elements with their group and period. It has three levels, a timer, a move counter, stars and a saved best score, in teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p.lede{margin:8px 0 0;max-width:60ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · S 2.1 and S 3.1 · Game</p>
+  <h1>Element and Ion Match</h1>
+  <p class="lede">Turn over two cards at a time and find the matching pairs. Clear the board in as few moves and as little time as you can.</p>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:20px 0 14px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:13px;color:var(--mute);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
+.stat span{font-size:13px;color:var(--mute)}
+.new{margin-left:auto;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--sun);color:#1d1a10;font-weight:700}
+.hint{margin:0 0 12px;color:var(--mute);font-size:15px}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <div class="grp"><span>Topic</span>
+      <div class="seg" id="modes" role="group" aria-label="Topic">
+        <button data-mode="ions" aria-pressed="true">S 2.1 Ions</button>
+        <button data-mode="compounds" aria-pressed="false">S 2.1 Ionic compounds</button>
+        <button data-mode="table" aria-pressed="false">S 3.1 Periodic table</button>
+      </div></div>
+    <div class="grp"><span>Level</span>
+      <div class="seg" id="levels" role="group" aria-label="Level">
+        <button data-level="easy" aria-pressed="true">Easy · 6 pairs</button>
+        <button data-level="medium" aria-pressed="false">Medium · 8</button>
+        <button data-level="hard" aria-pressed="false">Hard · 10</button>
+      </div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="time">0:00</b><span>Time</span></div>
+    <div class="stat"><b id="moves">0</b><span>Moves</span></div>
+    <div class="stat"><b id="pairs">0/6</b><span>Pairs found</span></div>
+    <div class="stat"><b id="best">–</b><span>Your best</span></div>
+    <button class="new" id="newBtn">New game</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+<style>
+.board{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));margin-bottom:22px}
+.card{position:relative;border:0;padding:0;background:none;aspect-ratio:3/2;min-height:76px;perspective:800px}
+.in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.card.up .in,.card.done .in{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:var(--deep);border:2px solid #0f5058;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),transparent 45%)}
+.back i{font:700 clamp(18px,3.6vw,26px)/1 Fraunces,Georgia,serif;color:var(--sun);font-style:normal;width:46%;aspect-ratio:1;border-radius:10px;border:2px solid var(--sun);display:flex;align-items:center;justify-content:center}
+.face{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);box-shadow:0 6px 16px -10px rgba(10,58,64,.5);flex-direction:column;gap:2px}
+.f{font:700 clamp(18px,3.4vw,27px)/1.1 Fraunces,Georgia,serif}
+.f.long{font-size:clamp(16px,2.7vw,23px)}
+.n{font-size:clamp(13px,1.9vw,16px);font-weight:600;line-height:1.2;hyphens:auto;overflow-wrap:anywhere}
+.n small,.f small{display:block;font:500 12.5px/1.2 Inter,sans-serif;color:var(--mute)}
+sub,sup{font-size:.62em;line-height:0}
+.card.done .face{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.card.miss .face{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+.card:not(.up):not(.done):hover .back{border-color:var(--sun)}
+@media (max-width:560px){.board{gap:7px;grid-template-columns:repeat(var(--pcols,4),minmax(0,1fr))}.card{aspect-ratio:auto;height:88px}.side{border-radius:11px;padding:4px}.f{font-size:19px}.n{font-size:13px;hyphens:manual}.n small,.f small{font-size:11.5px}.f.long{font-size:15px;letter-spacing:-.02em}}
+</style>
+  <div class="board" id="board" aria-label="Cards"></div>
+
+<style>
+.learn{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.learn summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;padding:0 16px 16px;margin:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:5px 0}
+.list li b{font-family:Fraunces,Georgia,serif}
+</style>
+  <details class="learn"><summary>Revise all the pairs for this topic first</summary><ul class="list" id="learn"></ul></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:6px 0 10px}
+.stars .off{color:var(--line)}
+.box h2{font-size:30px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.nb{color:var(--ok);font-weight:700;margin:0 0 8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts button{min-height:44px;padding:8px 18px;border-radius:999px;font-weight:700;border:1.5px solid var(--deep);background:transparent}
+.acts .go{background:var(--deep);color:#fff}
+.box .list{padding:0}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="box">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">Board cleared!</h2>
+    <div class="res">
+      <div class="stat"><b id="wTime">0:00</b><span>Time</span></div>
+      <div class="stat"><b id="wMoves">0</b><span>Moves</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="nb" id="nb" hidden>New personal best!</p>
+    <p style="margin:0 0 8px;font-weight:600">The pairs you matched</p>
+    <ul class="list" id="wList"></ul>
+    <div class="acts">
+      <button class="go" id="again">Play again</button>
+      <button id="next">Next level</button>
+    </div>
+  </div>
+</div>
+<div id="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+<script>
+{
+const DATA={
+  ions:{hint:'Match each ion to its name. Watch the charges: iron(II) and iron(III) are different ions.',pairs:[
+    ['Na<sup>+</sup>','sodium'],['Mg<sup>2+</sup>','magnesium'],['Al<sup>3+</sup>','aluminium'],['Cl<sup>−</sup>','chloride'],
+    ['O<sup>2−</sup>','oxide'],['N<sup>3−</sup>','nitride'],['S<sup>2−</sup>','sulfide'],['Fe<sup>2+</sup>','iron(II)'],
+    ['Fe<sup>3+</sup>','iron(III)'],['Cu<sup>2+</sup>','copper(II)'],['Zn<sup>2+</sup>','zinc'],['Ag<sup>+</sup>','silver'],
+    ['NH<sub>4</sub><sup>+</sup>','ammonium'],['OH<sup>−</sup>','hydroxide'],['NO<sub>3</sub><sup>−</sup>','nitrate'],
+    ['SO<sub>4</sub><sup>2−</sup>','sulfate'],['CO<sub>3</sub><sup>2−</sup>','carbonate'],['HCO<sub>3</sub><sup>−</sup>','hydrogen&shy;carbonate'],
+    ['PO<sub>4</sub><sup>3−</sup>','phosphate']]},
+  compounds:{hint:'Match each ionic compound to its formula. Balance the charges to work out the ratio of ions.',pairs:[
+    ['NaCl','sodium chloride'],['MgO','magnesium oxide'],['MgCl<sub>2</sub>','magnesium chloride'],['Al<sub>2</sub>O<sub>3</sub>','aluminium oxide'],
+    ['CaF<sub>2</sub>','calcium fluoride'],['Na<sub>2</sub>O','sodium oxide'],['K<sub>2</sub>SO<sub>4</sub>','potassium sulfate'],
+    ['(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>','ammonium sulfate'],['Ca(OH)<sub>2</sub>','calcium hydroxide'],['Al(NO<sub>3</sub>)<sub>3</sub>','aluminium nitrate'],
+    ['Na<sub>2</sub>CO<sub>3</sub>','sodium carbonate'],['Fe<sub>2</sub>O<sub>3</sub>','iron(III) oxide'],['CuSO<sub>4</sub>','copper(II) sulfate'],
+    ['Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>','calcium phosphate'],['NaHCO<sub>3</sub>','sodium hydrogen&shy;carbonate'],['Li<sub>3</sub>N','lithium nitride'],
+    ['ZnCl<sub>2</sub>','zinc chloride'],['AgNO<sub>3</sub>','silver nitrate'],['FeS','iron(II) sulfide']]},
+  table:{hint:'Match each element to its place in the periodic table: its group and its period.',pairs:[
+    ['H','hydrogen',1,1],['He','helium',18,1],['Li','lithium',1,2],['C','carbon',14,2],['N','nitrogen',15,2],['O','oxygen',16,2],
+    ['F','fluorine',17,2],['Ne','neon',18,2],['Na','sodium',1,3],['Mg','magnesium',2,3],['Al','aluminium',13,3],['Si','silicon',14,3],
+    ['P','phosphorus',15,3],['S','sulfur',16,3],['Cl','chlorine',17,3],['Ar','argon',18,3],['K','potassium',1,4],['Ca','calcium',2,4],
+    ['Fe','iron',8,4],['Cu','copper',11,4],['Zn','zinc',12,4],['Br','bromine',17,4],['I','iodine',17,5]]}
+};
+const LEVELS={easy:6,medium:8,hard:10};
+const COLS={easy:[4,3],medium:[4,4],hard:[5,4]};
+const KEY='game-element-ion-match-v1';
+const $=id=>document.getElementById(id);
+let S={mode:'ions',level:'easy'},cards=[],first=null,lock=false,moves=0,found=0,t0=0,tick=null,chosen=[];
+
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const save=b=>{try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const plain=h=>h.replace(/&shy;/g,'').replace(/<[^>]+>/g,'');
+const faces=p=>S.mode==='table'
+  ? [`<span class="f">${p[0]}<small>${p[1]}</small></span>`,`<span class="n">Group ${p[2]}<small>Period ${p[3]}</small></span>`]
+  : [`<span class="f${plain(p[0]).length>=8?' long':''}">${p[0]}</span>`,`<span class="n">${p[1]}</span>`];
+const pairText=p=>S.mode==='table'?[`${p[0]} ${p[1]}`,`Group ${p[2]}, Period ${p[3]}`]:[plain(p[0]),plain(p[1])];
+const listHTML=ps=>ps.map(p=>{const t=S.mode==='table'?[`${p[0]} <small style="font-weight:400">${p[1]}</small>`,`Group ${p[2]} · Period ${p[3]}`]:[p[0],p[1]];return `<li><b>${t[0]}</b><span>${t[1]}</span></li>`}).join('');
+const bestKey=()=>S.mode+'-'+S.level;
+const showBest=()=>{const b=load()[bestKey()];$('best').textContent=b?fmt(b.t):'–'};
+
+function stopClock(){clearInterval(tick);tick=null}
+function newGame(){
+  stopClock();first=null;lock=false;moves=0;found=0;t0=0;
+  const n=LEVELS[S.level];
+  chosen=shuffle(DATA[S.mode].pairs.slice()).slice(0,n);
+  cards=shuffle(chosen.flatMap((p,i)=>{const f=faces(p),t=pairText(p);return[{id:i,html:f[0],label:t[0]},{id:i,html:f[1],label:t[1]}]}));
+  const b=$('board');
+  b.style.setProperty('--cols',COLS[S.level][0]);b.style.setProperty('--pcols',COLS[S.level][1]);
+  b.innerHTML=cards.map((c,k)=>`<button class="card" data-k="${k}" aria-label="Card ${k+1}, face down"><span class="in"><span class="side back"><i>?</i></span><span class="side face">${c.html}</span></span></button>`).join('');
+  $('time').textContent='0:00';$('moves').textContent='0';$('pairs').textContent=`0/${n}`;
+  $('hint').textContent=DATA[S.mode].hint;
+  $('learn').innerHTML=listHTML(DATA[S.mode].pairs);
+  showBest();
+  window.claude?.hot?.snapshot?.(()=>({mode:S.mode,level:S.level}));
+}
+function flip(el){
+  const c=cards[el.dataset.k];
+  if(lock||el.classList.contains('up')||el.classList.contains('done'))return;
+  if(!t0){t0=Date.now();tick=setInterval(()=>{$('time').textContent=fmt(Math.floor((Date.now()-t0)/1000))},250)}
+  el.classList.add('up');el.setAttribute('aria-label',c.label);
+  if(!first){first={el,c};return}
+  moves++;$('moves').textContent=moves;
+  const a=first;first=null;
+  if(a.c.id===c.id){
+    a.el.classList.add('done');el.classList.add('done');found++;
+    $('pairs').textContent=`${found}/${chosen.length}`;
+    $('sr').textContent=`Match: ${a.c.label} and ${c.label}`;
+    if(found===chosen.length)setTimeout(win,450);
+  }else{
+    lock=true;a.el.classList.add('miss');el.classList.add('miss');
+    $('sr').textContent=`No match: ${a.c.label} and ${c.label}`;
+    setTimeout(()=>{for(const x of[a.el,el]){x.classList.remove('up','miss');x.setAttribute('aria-label',x.getAttribute('aria-label').replace(/.*/,'Card '+(+x.dataset.k+1)+', face down'))}lock=false},950);
+  }
+}
+function win(){
+  stopClock();
+  const secs=Math.max(1,Math.floor((Date.now()-t0)/1000)),n=chosen.length;
+  const stars=moves<=n+2?3:moves<=Math.round(n*1.7)?2:1;
+  const all=load(),k=bestKey(),old=all[k],isBest=!old||secs<old.t||(secs===old.t&&moves<old.m);
+  if(isBest){all[k]={t:secs,m:moves};save(all)}
+  $('stars').innerHTML='★★★'.split('').map((s,i)=>`<span class="${i<stars?'':'off'}">★</span>`).join('');
+  $('stars').setAttribute('aria-label',stars+' out of 3 stars');
+  $('wTime').textContent=fmt(secs);$('wMoves').textContent=moves;$('wBest').textContent=fmt((all[k]||{t:secs}).t);
+  $('nb').hidden=!isBest||!old;
+  $('wList').innerHTML=listHTML(chosen);
+  const order=['easy','medium','hard'],i=order.indexOf(S.level);
+  $('next').textContent=i<2?'Next level':'Try another topic';
+  $('win').hidden=false;$('again').focus();showBest();
+}
+function setMode(m){S.mode=m;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===m);newGame()}
+function setLevel(l){S.level=l;for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===l);newGame()}
+
+$('board').addEventListener('click',e=>{const el=e.target.closest('.card');if(el)flip(el)});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.level)});
+$('newBtn').addEventListener('click',newGame);
+$('again').addEventListener('click',()=>{$('win').hidden=true;newGame()});
+$('next').addEventListener('click',()=>{$('win').hidden=true;const o=['easy','medium','hard'],i=o.indexOf(S.level);
+  if(i<2)setLevel(o[i+1]);else{const m=['ions','compounds','table'];setLevel('easy');setMode(m[(m.indexOf(S.mode)+1)%3])}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('win').hidden){$('win').hidden=true}});
+
+const start=d=>{if(d&&DATA[d.mode])S.mode=d.mode;if(d&&LEVELS[d.level])S.level=d.level;
+  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===S.mode);
+  for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===S.level);newGame()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
