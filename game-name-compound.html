@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name that Compound</title>
+<meta name="claude:search" content="A fast naming game for IB DP Chemistry S 3.2. A skeletal formula appears and students pick its IUPAC name from four options, building a streak multiplier in a 60-second sprint or working through a practice set with explanations. It keeps a top five score board on the device, in teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b);--oxy:light-dark(#c0392b,#ff8f7f);--hal:light-dark(#2f7d3a,#7fd48b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · S 3.2 · Game</p>
+  <h1>Name that Compound</h1>
+  <p>A skeletal formula appears: pick its IUPAC name. Answer correctly in a row to build a streak and multiply your points.</p>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:18px 0 14px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:13px;color:var(--mute);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:stretch}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.mult b{color:var(--sun)}
+.stat.timer b.low{color:var(--bad)}
+.startbtn{margin-left:auto;min-height:46px;padding:9px 22px;border-radius:999px;border:0;background:var(--sun);color:#1d1a10;font-weight:700}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <div class="grp"><span>Mode</span>
+      <div class="seg" id="modes" role="group" aria-label="Mode">
+        <button data-mode="sprint" aria-pressed="true">Sprint · 60 seconds</button>
+        <button data-mode="practice" aria-pressed="false">Practice · 12 compounds</button>
+      </div></div>
+    <div class="grp"><span>Compounds</span>
+      <div class="seg" id="fams" role="group" aria-label="Which compounds">
+        <button data-fam="all" aria-pressed="true">All</button>
+        <button data-fam="hc" aria-pressed="false">Alkanes and alkenes</button>
+        <button data-fam="halo" aria-pressed="false">Halogenoalkanes</button>
+        <button data-fam="alc" aria-pressed="false">Alcohols</button>
+        <button data-fam="co" aria-pressed="false">Aldehydes and ketones</button>
+        <button data-fam="acid" aria-pressed="false">Carboxylic acids</button>
+      </div></div>
+  </div>
+  <div class="stats">
+    <div class="stat timer" id="timerBox"><b id="timer">1:00</b><span id="timerLab">Time left</span></div>
+    <div class="stat"><b id="score">0</b><span>Points</span></div>
+    <div class="stat"><b id="streak">0</b><span>Streak</span></div>
+    <div class="stat mult"><b id="mult">×1</b><span>Multiplier</span></div>
+    <button class="startbtn" id="startBtn">Start</button>
+  </div>
+
+<style>
+.play{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.stage{display:flex;align-items:center;justify-content:center;min-height:210px;padding:6px 0}
+.stage svg{width:100%;max-width:460px;height:auto;max-height:230px}
+.stage svg line{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.stage svg text{font:600 18px Inter,sans-serif;dominant-baseline:central}
+.stage svg .o{fill:var(--oxy)}.stage svg .x{fill:var(--hal)}
+.ready{text-align:center;color:var(--mute);max-width:46ch}
+.ready b{display:block;font:700 26px/1.2 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opts button{min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:17px;text-align:left;display:flex;gap:12px;align-items:center}
+.opts button kbd{font:700 13px/1 Inter,sans-serif;width:26px;height:26px;border-radius:8px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mute)}
+.opts button:hover:not(:disabled){border-color:var(--sun)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--card))}
+.opts button:disabled{cursor:default}
+.tip{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tip[hidden]{display:none}
+.tip button{min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.flash{animation:flash .5s}
+@keyframes flash{from{transform:scale(1.25)}}
+</style>
+  <section class="play" aria-live="polite">
+    <div class="qhead"><span id="qnum"></span><span id="famLab"></span></div>
+    <div class="stage" id="stage"><div class="ready"><b>Ready?</b>Press Start. In Sprint mode, name as many compounds as you can in 60 seconds. You can also answer with the keys 1 to 4.</div></div>
+    <div class="opts" id="opts"></div>
+    <div class="tip" id="tip" hidden><span id="tipText"></span><button id="nextBtn" hidden>Next</button></div>
+  </section>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:40px}
+@media (max-width:700px){.board{grid-template-columns:1fr}}
+.box2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box2 h3{font-size:20px;margin-bottom:8px}
+.lb{list-style:none;padding:0;margin:0;counter-reset:r}
+.lb li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);counter-increment:r}
+.lb li:before{content:counter(r);font:700 15px/1 Inter,sans-serif;width:26px;height:26px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lb li:first-child:before{background:var(--sun);color:#1d1a10}
+.lb li span{flex:1;overflow-wrap:anywhere}
+.lb li b{font-family:Fraunces,Georgia,serif;font-size:18px}
+.lb .empty{color:var(--mute);border:0}
+.lb .empty:before{display:none}
+.rules{margin:0;padding-left:18px;font-size:15px}
+.rules li{margin-bottom:4px}
+.small{font-size:13px;color:var(--mute);margin:10px 0 0}
+.ghost{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:14px;margin-top:10px}
+</style>
+  <section class="board">
+    <div class="box2">
+      <h3>Top 5 sprint scores</h3>
+      <ol class="lb" id="lb"></ol>
+      <p class="small">Scores are saved on this device only, so a class can compete on one shared screen.</p>
+      <button class="ghost" id="clearLb">Clear the board</button>
+    </div>
+    <div class="box2">
+      <h3>Naming rules to remember</h3>
+      <ul class="rules">
+        <li>Find the longest carbon chain: meth, eth, prop, but, pent, hex.</li>
+        <li>Number the chain from the end that gives the functional group the lowest number.</li>
+        <li>Suffixes: -ene (C=C), -ol (OH), -al (CHO), -one (C=O), -oic acid (COOH).</li>
+        <li>Prefixes: methyl-, chloro-, bromo-, iodo-, listed in alphabetical order.</li>
+        <li>Aldehyde and acid carbons are always C1, so they need no number.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.wbox h2{font-size:30px;margin-bottom:4px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.save{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;align-items:center}
+.save[hidden]{display:none}
+.save input{flex:1;min-width:160px;min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.go{min-height:46px;padding:9px 22px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.miss{list-style:none;padding:0;margin:0}
+.miss li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.miss b{color:var(--ok)}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.wacts .ghost{min-height:46px;margin:0;font-size:16px;padding:9px 18px}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="wbox">
+    <h2 id="winT">Time's up!</h2>
+    <p id="winLine" style="margin:0;color:var(--mute)"></p>
+    <div class="res">
+      <div class="stat"><b id="wScore">0</b><span>Points</span></div>
+      <div class="stat"><b id="wRight">0</b><span>Correct</span></div>
+      <div class="stat"><b id="wStreak">0</b><span>Best streak</span></div>
+    </div>
+    <div class="save" id="saveRow" hidden>
+      <label for="pname" style="width:100%;font-weight:700">A top 5 score! Add your name:</label>
+      <input id="pname" maxlength="20" autocomplete="off" placeholder="Your name">
+      <button class="go" id="saveBtn">Save</button>
+    </div>
+    <p id="missHead" style="margin:6px 0;font-weight:600">Review the ones you missed</p>
+    <ul class="miss" id="miss"></ul>
+    <div class="wacts">
+      <button class="go" id="again">Play again</button>
+      <button class="ghost" id="closeWin">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+// [name, family, chain length, double bond after atom k (or -1), substituents [[atom, group]], common wrong answers]
+const C=[
+ ['butane','hc',4,-1,[],['but-1-ene']],['pentane','hc',5,-1,[],['hexane']],['hexane','hc',6,-1,[],['pentane']],
+ ['2-methylpropane','hc',3,-1,[[1,'CH3']],['butane']],['2-methylbutane','hc',4,-1,[[1,'CH3']],['3-methylbutane']],
+ ['2,2-dimethylpropane','hc',3,-1,[[1,'CH3'],[1,'CH3']],['2-dimethylpropane']],['3-methylpentane','hc',5,-1,[[2,'CH3']],['2-ethylbutane']],
+ ['2,3-dimethylbutane','hc',4,-1,[[1,'CH3'],[2,'CH3']],['3,2-dimethylbutane']],
+ ['but-1-ene','hc',4,0,[],['but-3-ene']],['but-2-ene','hc',4,1,[],['but-1-ene']],['pent-2-ene','hc',5,1,[],['pent-3-ene']],
+ ['2-methylprop-1-ene','hc',3,0,[[1,'CH3']],['2-methylprop-2-ene']],['hex-1-ene','hc',6,0,[],['hex-5-ene']],
+ ['3-methylbut-1-ene','hc',4,0,[[2,'CH3']],['2-methylbut-3-ene']],
+ ['chloroethane','halo',2,-1,[[0,'Cl']],['chloromethane']],['1-chloropropane','halo',3,-1,[[0,'Cl']],['3-chloropropane']],
+ ['2-bromobutane','halo',4,-1,[[1,'Br']],['3-bromobutane']],['2-chloro-2-methylpropane','halo',3,-1,[[1,'Cl'],[1,'CH3']],['2-methyl-2-chloropropane']],
+ ['1-bromopentane','halo',5,-1,[[0,'Br']],['5-bromopentane']],['3-iodopentane','halo',5,-1,[[2,'I']],['2-iodopentane']],
+ ['ethanol','alc',2,-1,[[0,'OH']],['methanol']],['propan-1-ol','alc',3,-1,[[0,'OH']],['propan-3-ol']],
+ ['propan-2-ol','alc',3,-1,[[1,'OH']],['propanone']],['butan-2-ol','alc',4,-1,[[1,'OH']],['butan-3-ol']],
+ ['2-methylpropan-2-ol','alc',3,-1,[[1,'OH'],[1,'CH3']],['2-methylpropan-1-ol']],['pentan-3-ol','alc',5,-1,[[2,'OH']],['pentan-2-ol']],
+ ['3-methylbutan-2-ol','alc',4,-1,[[1,'OH'],[2,'CH3']],['2-methylbutan-3-ol']],['hexan-1-ol','alc',6,-1,[[0,'OH']],['hexan-6-ol']],
+ ['ethanal','co',2,-1,[[0,'CHO']],['ethanol']],['propanal','co',3,-1,[[0,'CHO']],['propanone']],['butanal','co',4,-1,[[0,'CHO']],['butanone']],
+ ['2-methylpropanal','co',3,-1,[[0,'CHO'],[1,'CH3']],['2-methylpropanone']],['pentanal','co',5,-1,[[0,'CHO']],['pentan-1-one']],
+ ['propanone','co',3,-1,[[1,'=O']],['propanal']],['butanone','co',4,-1,[[1,'=O']],['butan-3-one']],['pentan-2-one','co',5,-1,[[1,'=O']],['pentan-4-one']],
+ ['pentan-3-one','co',5,-1,[[2,'=O']],['pentan-2-one']],['3-methylbutan-2-one','co',4,-1,[[1,'=O'],[2,'CH3']],['2-methylbutan-3-one']],
+ ['hexan-3-one','co',6,-1,[[2,'=O']],['hexan-4-one']],
+ ['ethanoic acid','acid',2,-1,[[0,'COOH']],['methanoic acid']],['propanoic acid','acid',3,-1,[[0,'COOH']],['propanal']],
+ ['butanoic acid','acid',4,-1,[[0,'COOH']],['butanal']],['2-methylpropanoic acid','acid',3,-1,[[0,'COOH'],[1,'CH3']],['2-methylbutanoic acid']],
+ ['3-methylbutanoic acid','acid',4,-1,[[0,'COOH'],[2,'CH3']],['2-methylbutanoic acid']],['hexanoic acid','acid',6,-1,[[0,'COOH']],['pentanoic acid']]];
+const FAM={hc:'Alkane or alkene',halo:'Halogenoalkane',alc:'Alcohol',co:'Aldehyde or ketone',acid:'Carboxylic acid'};
+const TIP={
+ hc:'Find the longest chain and number it so the C=C double bond, or the branches, get the lowest numbers.',
+ halo:'Halogens are prefixes (chloro-, bromo-, iodo-). Number from the end nearest the substituent and list prefixes in alphabetical order.',
+ alc:'The –OH group gives the suffix -ol. Number the chain from the end nearest the –OH.',
+ co:'An aldehyde (–CHO) is always at C1, suffix -al with no number. A ketone C=O is inside the chain, suffix -one with the lowest number.',
+ acid:'The –COOH carbon is always C1, so the suffix -oic acid needs no number. Number branches from that carbon.'};
+const KEY='game-name-compound-v1',SPRINT=60,PRACTICE=12;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{board:[]}}catch(e){return{board:[]}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+let S={mode:'sprint',fam:'all'},G=null;
+
+/* ---------- skeletal formula drawing ---------- */
+function drawMol(c){
+  const [,,n,dbl,subs]=c,L=46,dx=L*Math.cos(Math.PI/6),dy=L/2,flip=Math.random()<.5?-1:1;
+  const P=i=>[flip*i*dx,(((i%2)+2)%2)?-dy:0];
+  const up=i=>(((i%2)+2)%2)?-1:1;            // outward direction for atom i (y)
+  const lines=[],labels=[];
+  const add=(a,b,o=0,trim=0)=>{const vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy),nx=-vy/len*o,ny=vx/len*o;
+    lines.push([a[0]+vx*trim+nx,a[1]+vy*trim+ny,b[0]-vx*trim+nx,b[1]-vy*trim+ny])};
+  const toward=(a,b,stop)=>{const vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy);return[b[0]-vx/len*stop,b[1]-vy/len*stop]};
+  const label=(pt,txt,cls,dir)=>{let anchor='middle',x=pt[0],t=txt;
+    if(dir[0]<-.3&&txt==='OH'){t='HO'}
+    if(dir[0]<-.3){anchor='end';x+=9}else if(dir[0]>.3){anchor='start';x-=9}
+    labels.push([x,pt[1],t,cls,anchor])};
+  for(let i=0;i<n-1;i++){add(P(i),P(i+1));
+    if(i===dbl){const a=P(i),b=P(i+1),my=(a[1]+b[1])/2,vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy);
+      let s=6;if(Math.abs(my+(vx/len)*s-(-dy/2))>Math.abs(my-(-dy/2)))s=-s;add(a,b,s,.16)}}
+  const count={};subs.forEach(([i])=>count[i]=(count[i]||0)+1);const seen={};
+  for(const [i,g] of subs){
+    const a=P(i),k=seen[i]=(seen[i]||0)+1,terminal=(i===0||i===n-1)&&n>1;
+    let dir;
+    if(g==='CHO'||g==='COOH'||(terminal&&g!=='CH3'&&g!=='=O')){const e=P(i===0?-1:n);dir=[(e[0]-a[0])/L,(e[1]-a[1])/L]}
+    else{const base=up(i);if(count[i]>1){const ang=(k===1?-1:1)*0.62;dir=[Math.sin(ang)*flip,Math.cos(ang)*base]}else dir=[0,base]}
+    const end=[a[0]+dir[0]*L,a[1]+dir[1]*L];
+    if(g==='CH3'){add(a,end)}
+    else if(g==='=O'){const p=toward(a,end,11);add(a,p,3.2);add(a,p,-3.2);label(end,'O','o',dir)}
+    else if(g==='CHO'){const p=toward(a,end,11);add(a,p,3.2);add(a,p,-3.2);label(end,'O','o',dir)}
+    else if(g==='COOH'){const o=[a[0],a[1]+up(i)*L],p=toward(a,o,11);add(a,p,3.2);add(a,p,-3.2);label(o,'O','o',[0,1]);
+      const q=toward(a,end,12);add(a,q);label(end,'OH','o',dir)}
+    else{const p=toward(a,end,12);add(a,p);label(end,g,g==='OH'?'o':'x',dir)}
+  }
+  const xs=[],ys=[];lines.forEach(l=>{xs.push(l[0],l[2]);ys.push(l[1],l[3])});
+  labels.forEach(([x,y,t,,an])=>{const w=t.length*11;xs.push(an==='end'?x-w:an==='start'?x+w:x-w/2,an==='end'?x:an==='start'?x:x+w/2);ys.push(y-12,y+12)});
+  const pad=14,minx=Math.min(...xs)-pad,maxx=Math.max(...xs)+pad,miny=Math.min(...ys)-pad,maxy=Math.max(...ys)+pad;
+  const w=Math.max(maxx-minx,150),h=Math.max(maxy-miny,90),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
+  return `<svg viewBox="${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Skeletal formula of the compound to name">`+
+    lines.map(l=>`<line x1="${l[0].toFixed(1)}" y1="${l[1].toFixed(1)}" x2="${l[2].toFixed(1)}" y2="${l[3].toFixed(1)}"/>`).join('')+
+    labels.map(([x,y,t,c,an])=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" class="${c}">${t}</text>`).join('')+'</svg>';
+}
+
+/* ---------- game ---------- */
+function pool(){return S.fam==='all'?C:C.filter(c=>c[1]===S.fam)}
+function options(c){
+  const out=[c[0]],same=C.filter(x=>x[0]!==c[0]&&x[1]===c[1]);
+  for(const t of c[5])if(!out.includes(t))out.push(t);
+  const near=shuffle(same.filter(x=>Math.abs(x[2]-c[2])<=1).map(x=>x[0])),far=shuffle(same.map(x=>x[0])),any=shuffle(C.map(x=>x[0]));
+  for(const list of[near,far,any])for(const t of list){if(out.length>=4)break;if(!out.includes(t))out.push(t)}
+  return shuffle(out.slice(0,4));
+}
+function mult(st){return st>=6?3:st>=3?2:1}
+function start(){
+  if(G){clearInterval(G.tick);clearTimeout(G.to);G.over=true}
+  const deck=shuffle(pool().slice());
+  G={deck,i:-1,score:0,streak:0,best:0,right:0,seen:0,missed:[],t0:Date.now(),over:false,busy:false,tick:null};
+  $('startBtn').textContent='Restart';$('win').hidden=true;
+  if(innerWidth<760){const pl=document.querySelector('.play');const y=pl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  if(S.mode==='sprint'){G.tick=setInterval(()=>{const left=Math.max(0,SPRINT-(Date.now()-G.t0)/1000);$('timer').textContent=fmt(Math.ceil(left));$('timer').classList.toggle('low',left<=10);if(left<=0)end()},200)}
+  next();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function next(){
+  if(!G||G.over)return;
+  G.i++;G.busy=false;
+  if(S.mode==='practice'&&G.i>=Math.min(PRACTICE,G.deck.length))return end();
+  if(G.i>=G.deck.length){G.deck=shuffle(pool().slice());G.i=0}
+  const c=G.deck[G.i];G.cur=c;G.opts=options(c);
+  $('stage').innerHTML=drawMol(c);
+  $('famLab').textContent=FAM[c[1]];
+  $('qnum').textContent=S.mode==='practice'?`Compound ${G.i+1} of ${Math.min(PRACTICE,G.deck.length)}`:`Compound ${G.seen+1}`;
+  $('opts').innerHTML=G.opts.map((o,k)=>`<button data-k="${k}"><kbd>${k+1}</kbd><span>${o}</span></button>`).join('');
+  $('tip').hidden=true;$('nextBtn').hidden=true;
+  upd();
+}
+function answer(k){
+  if(!G||G.over||G.busy||!G.opts)return;
+  G.busy=true;G.seen++;
+  const c=G.cur,pick=G.opts[k],ok=pick===c[0],btns=[...$('opts').children];
+  btns.forEach(b=>{b.disabled=true;const v=G.opts[b.dataset.k];if(v===c[0])b.classList.add('right');else if(+b.dataset.k===k)b.classList.add('wrong')});
+  if(ok){G.streak++;G.best=Math.max(G.best,G.streak);G.right++;G.score+=10*mult(G.streak);$('score').classList.remove('flash');void $('score').offsetWidth;$('score').classList.add('flash')}
+  else{G.streak=0;G.missed.push([c,pick])}
+  upd();
+  $('tipText').textContent=(ok?'Correct! ':`It is ${c[0]}. `)+(ok&&S.mode==='sprint'?'':TIP[c[1]]);
+  $('tip').hidden=ok&&S.mode==='sprint';
+  if(S.mode==='sprint'){const g=G;g.to=setTimeout(()=>{if(G===g)next()},ok?450:1500)}
+  else{$('nextBtn').hidden=false;$('nextBtn').focus()}
+}
+function upd(){
+  $('score').textContent=G?G.score:0;$('streak').textContent=G?G.streak:0;$('mult').textContent='×'+(G?mult(G.streak):1);
+  if(S.mode==='practice'){$('timerLab').textContent='Correct';$('timer').textContent=G?`${G.right}/${G.seen}`:'0/0';$('timer').classList.remove('low')}
+}
+function end(){
+  if(!G||G.over)return;G.over=true;clearInterval(G.tick);
+  $('opts').innerHTML='';$('tip').hidden=true;
+  $('stage').innerHTML='<div class="ready"><b>Well done!</b>Press Play again, or Start, for another round.</div>';$('qnum').textContent='';$('famLab').textContent='';
+  $('winT').textContent=S.mode==='sprint'?"Time's up!":'Practice complete!';
+  $('winLine').textContent=(S.mode==='sprint'?'60-second sprint':'Practice set')+' · '+document.querySelector('#fams [aria-pressed=true]').textContent;
+  $('wScore').textContent=G.score;$('wRight').textContent=`${G.right}/${G.seen}`;$('wStreak').textContent=G.best;
+  const d=load(),qual=S.mode==='sprint'&&G.score>0&&(d.board.length<5||G.score>d.board[d.board.length-1].score);
+  $('saveRow').hidden=!qual;$('pname').value='';G.saved=false;
+  $('missHead').hidden=!G.missed.length;
+  $('miss').innerHTML=G.missed.map(([c,p])=>`<li>You chose ${esc(p)}. Correct: <b>${esc(c[0])}</b></li>`).join('');
+  $('win').hidden=false;(qual?$('pname'):$('again')).focus();
+  $('timer').textContent=S.mode==='sprint'?'0:00':$('timer').textContent;
+}
+function saveScore(){
+  if(!G||G.saved)return;const name=$('pname').value.trim()||'Player';
+  const d=load();d.board.push({name:name.slice(0,20),score:G.score,streak:G.best,mode:document.querySelector('#fams [aria-pressed=true]').textContent});
+  d.board.sort((a,b)=>b.score-a.score);d.board=d.board.slice(0,5);store(d);G.saved=true;$('saveRow').hidden=true;renderLb();$('again').focus();
+}
+function renderLb(){
+  const b=load().board;
+  $('lb').innerHTML=b.length?b.map(r=>`<li><span>${esc(r.name)} <small style="color:var(--mute)">· ${esc(r.mode)}, best streak ${esc(r.streak)}</small></span><b>${esc(r.score)}</b></li>`).join(''):'<li class="empty">No scores yet. Play a sprint to get on the board.</li>';
+}
+function reset(){if(G){clearInterval(G.tick);clearTimeout(G.to);G.over=true}G=null;$('opts').innerHTML='';$('tip').hidden=true;$('qnum').textContent='';$('famLab').textContent='';
+  $('stage').innerHTML='<div class="ready"><b>Ready?</b>'+(S.mode==='sprint'?'Press Start. Name as many compounds as you can in 60 seconds. You can also answer with the keys 1 to 4.':'Press Start. Work through 12 compounds at your own pace, with a tip after each answer.')+'</div>';
+  $('startBtn').textContent='Start';$('timer').textContent=S.mode==='sprint'?'1:00':'0/0';$('timer').classList.remove('low');$('timerLab').textContent=S.mode==='sprint'?'Time left':'Correct';upd();
+  window.claude?.hot?.snapshot?.(()=>({mode:S.mode,fam:S.fam}))}
+
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.k)});
+$('nextBtn').addEventListener('click',next);
+$('startBtn').addEventListener('click',start);
+$('again').addEventListener('click',()=>{$('win').hidden=true;start()});
+$('closeWin').addEventListener('click',()=>{$('win').hidden=true});
+$('saveBtn').addEventListener('click',saveScore);
+$('pname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveScore()}});
+$('clearLb').addEventListener('click',()=>{const d=load();d.board=[];store(d);renderLb()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.mode;for(const x of $('modes').children)x.setAttribute('aria-pressed',x===b);reset()});
+$('fams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fam=b.dataset.fam;for(const x of $('fams').children)x.setAttribute('aria-pressed',x===b);reset()});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(!$('win').hidden){if(e.key==='Escape')$('win').hidden=true;return}
+  if(/^[1-4]$/.test(e.key)&&G&&!G.over){answer(+e.key-1)}
+  else if(e.key==='Enter'&&G&&!G.over&&S.mode==='practice'&&!$('nextBtn').hidden){e.preventDefault();next()}
+});
+
+const boot=d=>{if(d&&(d.mode==='sprint'||d.mode==='practice'))S.mode=d.mode;if(d&&(d.fam==='all'||FAM[d.fam]))S.fam=d.fam;
+  for(const x of $('modes').children)x.setAttribute('aria-pressed',x.dataset.mode===S.mode);
+  for(const x of $('fams').children)x.setAttribute('aria-pressed',x.dataset.fam===S.fam);renderLb();reset()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
