@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the Molecule</title>
+<meta name="claude:search" content="A VSEPR game for IB DP Chemistry. For each molecule or ion, students add bonded atoms and lone pairs around the central atom, then pick its molecular shape and bond angle, with points, streaks and a saved best score. SL rounds use two to four electron domains; HL rounds add five and six. Teal and gold, with a live drawing of the molecule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{cursor:default}
+sub,sup{font-size:.62em;line-height:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · S 2.2 · Game</p>
+  <h1>Build the Molecule</h1>
+  <p>Build the central atom of each molecule with the right number of bonded atoms and lone pairs. Then predict its shape and bond angle using VSEPR theory.</p>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 21px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.prog{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <div class="seg" id="levels" role="group" aria-label="Level">
+      <button data-level="SL" aria-pressed="true">SL · 2 to 4 domains</button>
+      <button data-level="HL" aria-pressed="false">HL · up to 6 domains</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="round">1/8</b><span>Molecule</span></div>
+      <div class="stat"><b id="pts">0</b><span>Points</span></div>
+      <div class="stat"><b id="streak">0</b><span>Streak</span></div>
+      <div class="stat"><b id="best">–</b><span>Your best</span></div>
+    </div>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;margin-bottom:26px}
+@media (max-width:760px){.play{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mol{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.mol h2{font-size:clamp(34px,6vw,46px)}
+.mol span{color:var(--mute);font-weight:600}
+.stage{position:relative}
+.stage svg{display:block;width:100%;height:auto;max-height:340px}
+.dom{margin:6px 0 0;text-align:center;font-weight:600;min-height:1.6em}
+.dom small{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
+.built{font-size:13px;color:var(--mute);text-align:center;margin:2px 0 0;min-height:1.3em}
+.pop{animation:pop .28s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+</style>
+  <section class="play">
+    <div class="panel">
+      <div class="mol"><h2 id="formula"></h2><span id="mname"></span></div>
+      <div class="stage"><svg id="svg" viewBox="0 0 320 300" role="img" aria-label="Drawing of the central atom you have built"></svg></div>
+      <p class="dom" id="dom"></p>
+      <p class="built" id="built"></p>
+    </div>
+
+<style>
+.step{margin:0 0 16px}
+.step h3{font-size:19px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.step h3 i{font:700 14px/1 Inter,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--sun);color:#1d1a10;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stp:last-child{border-bottom:0}
+.stp label{font-weight:600}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-size:22px;font-weight:700;line-height:1}
+.ctr button:disabled{opacity:.4}
+.ctr output{min-width:2ch;text-align:center;font:700 24px/1 Fraunces,Georgia,serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:42px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips button.right{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok);color:var(--ink)}
+.chips button.wrong{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad);color:var(--ink);text-decoration:line-through}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.go{min-height:46px;padding:9px 22px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.go:disabled{opacity:.45}
+.ghost{min-height:46px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.hintbox{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.fb{margin:14px 0 0;padding:14px;border-radius:14px;border:2px solid var(--line)}
+.fb.all{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+.fb p{margin:0 0 6px}
+.fb .row{display:flex;gap:8px}
+.fb .y{color:var(--ok);font-weight:700}.fb .n{color:var(--bad);font-weight:700}
+.fb .note{margin-top:8px;color:var(--mute);font-size:15px}
+</style>
+    <div class="panel">
+      <div class="step">
+        <h3><i>1</i>Build the central atom</h3>
+        <div class="stp"><label for="bOut">Bonded atoms</label>
+          <div class="ctr"><button id="bMinus" aria-label="Remove a bonded atom">−</button><output id="bOut">0</output><button id="bPlus" aria-label="Add a bonded atom">+</button></div></div>
+        <div class="stp"><label for="lOut" id="lLab">Lone pairs on the central atom</label>
+          <div class="ctr"><button id="lMinus" aria-label="Remove a lone pair">−</button><output id="lOut">0</output><button id="lPlus" aria-label="Add a lone pair">+</button></div></div>
+      </div>
+      <div class="step"><h3><i>2</i>Molecular shape</h3><div class="chips" id="shapes" role="group" aria-label="Molecular shape"></div></div>
+      <div class="step"><h3><i>3</i>Bond angle</h3><div class="chips" id="angles" role="group" aria-label="Bond angle"></div></div>
+      <div class="acts">
+        <button class="go" id="check" disabled>Check answer</button>
+        <button class="ghost" id="hintBtn">Hint (−5 points)</button>
+      </div>
+      <p class="hintbox" id="hint" hidden></p>
+      <div class="fb" id="fb" hidden></div>
+    </div>
+  </section>
+
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.how div{padding:0 16px 14px}
+.how table{border-collapse:collapse;width:100%;font-size:15px}
+.how th,.how td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.how .scroll{overflow-x:auto}
+</style>
+  <details class="how"><summary>How to score, and a VSEPR reminder</summary><div>
+    <p>Each molecule has three parts: the build (bonded atoms and lone pairs), the shape, and the angle. Each correct part is worth 10 points. Get all three right in a row and your streak grows, adding 5 bonus points for every molecule in the streak. A hint costs 5 points.</p>
+    <p>Remember: a double or triple bond counts as one electron domain, and lone pairs repel more strongly than bonding pairs, which squeezes the bond angle.</p>
+    <div class="scroll"><table>
+      <tr><th>Electron domains</th><th>Electron domain geometry</th><th>Angle with no lone pairs</th></tr>
+      <tr><td>2</td><td>linear</td><td>180°</td></tr>
+      <tr><td>3</td><td>trigonal planar</td><td>120°</td></tr>
+      <tr><td>4</td><td>tetrahedral</td><td>109.5°</td></tr>
+      <tr><td>5 (HL)</td><td>trigonal bipyramidal</td><td>90° and 120°</td></tr>
+      <tr><td>6 (HL)</td><td>octahedral</td><td>90°</td></tr>
+    </table></div>
+  </div></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:4px 0 10px}
+.stars .off{color:var(--line)}
+.box h2{font-size:30px;margin-bottom:6px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.nb{color:var(--ok);font-weight:700;margin:0 0 8px}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rev b{font-family:Fraunces,Georgia,serif;font-size:17px}
+.rev .ok{color:var(--ok)}.rev .no{color:var(--bad)}
+.box .acts{margin-top:14px}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="box">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">Round complete!</h2>
+    <p id="winLine" style="margin:0"></p>
+    <div class="res">
+      <div class="stat"><b id="wPts">0</b><span>Points</span></div>
+      <div class="stat"><b id="wParts">0</b><span>Parts correct</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="nb" id="nb" hidden>New personal best!</p>
+    <p style="margin:0 0 6px;font-weight:600">Your molecules</p>
+    <ul class="rev" id="rev"></ul>
+    <div class="acts">
+      <button class="go" id="again">Play again</button>
+      <button class="ghost" id="swap">Switch level</button>
+    </div>
+  </div>
+</div>
+<div id="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+<script>
+{
+const SL=[
+ {f:'CO<sub>2</sub>',n:'carbon dioxide',c:'C',o:['O','O'],b:2,l:0,s:'linear',a:'180°',h:'C has 4 valence electrons. All 4 are used in the two C=O double bonds.',t:'Each C=O double bond counts as one electron domain, so there are 2 domains.'},
+ {f:'BeCl<sub>2</sub>',n:'beryllium chloride',c:'Be',o:['Cl','Cl'],b:2,l:0,s:'linear',a:'180°',h:'Be has 2 valence electrons, one for each Be–Cl bond.',t:'Be has only 4 electrons around it: an incomplete octet.'},
+ {f:'HCN',n:'hydrogen cyanide',c:'C',o:['H','N'],b:2,l:0,s:'linear',a:'180°',h:'C forms one C–H single bond and one C≡N triple bond, using all 4 valence electrons.',t:'The triple bond counts as one electron domain.'},
+ {f:'BF<sub>3</sub>',n:'boron trifluoride',c:'B',o:['F','F','F'],b:3,l:0,s:'trigonal planar',a:'120°',h:'B has 3 valence electrons, one for each B–F bond.',t:'B has only 6 electrons around it: an incomplete octet.'},
+ {f:'SO<sub>3</sub>',n:'sulfur trioxide',c:'S',o:['O','O','O'],b:3,l:0,s:'trigonal planar',a:'120°',h:'S has 6 valence electrons. All are used in three S=O double bonds.',t:'Three double bonds give three electron domains and no lone pairs.'},
+ {f:'CH<sub>2</sub>O',n:'methanal',c:'C',o:['H','H','O'],b:3,l:0,s:'trigonal planar',a:'120°',h:'C forms two C–H bonds and one C=O double bond.',t:'The C=O double bond counts as one domain, giving three domains in total.'},
+ {f:'SO<sub>2</sub>',n:'sulfur dioxide',c:'S',o:['O','O'],b:2,l:1,s:'bent',a:'about 117°',h:'S has 6 valence electrons. Two S=O double bonds use 4, leaving 2: one lone pair.',t:'Three domains, but one is a lone pair. It repels more strongly, closing the angle to about 117°.'},
+ {f:'O<sub>3</sub>',n:'ozone',c:'O',o:['O','O'],b:2,l:1,s:'bent',a:'about 117°',h:'The central O has one O=O double bond, one O–O single (coordination) bond and one lone pair.',t:'Three domains with one lone pair give a bent shape, slightly under 120°.'},
+ {f:'CH<sub>4</sub>',n:'methane',c:'C',o:['H','H','H','H'],b:4,l:0,s:'tetrahedral',a:'109.5°',h:'C uses all 4 valence electrons in four C–H bonds.',t:'Four bonding domains and no lone pairs give the perfect tetrahedral angle.'},
+ {f:'NH<sub>4</sub><sup>+</sup>',n:'ammonium ion',c:'N',o:['H','H','H','H'],b:4,l:0,s:'tetrahedral',a:'109.5°',h:'N has 5 valence electrons. The + charge removes one, leaving 4 for four N–H bonds.',t:'The lone pair of NH₃ becomes a coordination bond to H⁺, so no lone pairs remain.'},
+ {f:'NH<sub>3</sub>',n:'ammonia',c:'N',o:['H','H','H'],b:3,l:1,s:'trigonal pyramidal',a:'about 107°',h:'N has 5 valence electrons. Three N–H bonds use 3, leaving 2: one lone pair.',t:'Four domains with one lone pair. The lone pair squeezes the angle from 109.5° to about 107°.'},
+ {f:'H<sub>3</sub>O<sup>+</sup>',n:'oxonium ion',c:'O',o:['H','H','H'],b:3,l:1,s:'trigonal pyramidal',a:'about 107°',h:'O has 6 valence electrons. The + charge removes one; three O–H bonds use 3, leaving one lone pair.',t:'Same electron arrangement as NH₃: four domains, one lone pair.'},
+ {f:'H<sub>2</sub>O',n:'water',c:'O',o:['H','H'],b:2,l:2,s:'bent',a:'about 104.5°',h:'O has 6 valence electrons. Two O–H bonds use 2, leaving 4: two lone pairs.',t:'Four domains with two lone pairs. Two lone pairs squeeze the angle further, to about 104.5°.'},
+ {f:'NH<sub>2</sub><sup>−</sup>',n:'amide ion',c:'N',o:['H','H'],b:2,l:2,s:'bent',a:'about 104.5°',h:'N has 5 valence electrons. The − charge adds one; two N–H bonds use 2, leaving two lone pairs.',t:'Same electron arrangement as H₂O: four domains, two lone pairs.'}];
+const HL=[
+ {f:'PCl<sub>5</sub>',n:'phosphorus pentachloride',c:'P',o:['Cl','Cl','Cl','Cl','Cl'],b:5,l:0,s:'trigonal bipyramidal',a:'90° and 120°',h:'P uses all 5 valence electrons in five P–Cl bonds: an expanded octet.',t:'Five bonding domains: three equatorial at 120° and two axial at 90°.'},
+ {f:'SF<sub>4</sub>',n:'sulfur tetrafluoride',c:'S',o:['F','F','F','F'],b:4,l:1,s:'see-saw',a:'less than 90° and less than 120°',h:'S has 6 valence electrons. Four S–F bonds use 4, leaving one lone pair.',t:'Five domains. The lone pair sits in an equatorial position and squeezes both angles.'},
+ {f:'ClF<sub>3</sub>',n:'chlorine trifluoride',c:'Cl',o:['F','F','F'],b:3,l:2,s:'T-shaped',a:'less than 90°',h:'Cl has 7 valence electrons. Three Cl–F bonds use 3, leaving two lone pairs.',t:'Five domains with two equatorial lone pairs give a T shape, with angles just under 90°.'},
+ {f:'XeF<sub>2</sub>',n:'xenon difluoride',c:'Xe',o:['F','F'],b:2,l:3,s:'linear',a:'180°',h:'Xe has 8 valence electrons. Two Xe–F bonds use 2, leaving three lone pairs.',t:'Five domains. The three lone pairs sit around the equator, so the two F atoms are opposite each other.'},
+ {f:'I<sub>3</sub><sup>−</sup>',n:'triiodide ion',c:'I',o:['I','I'],b:2,l:3,s:'linear',a:'180°',h:'The central I has 7 valence electrons plus 1 from the charge. Two bonds use 2, leaving three lone pairs.',t:'Same arrangement as XeF₂: five domains, three equatorial lone pairs.'},
+ {f:'SF<sub>6</sub>',n:'sulfur hexafluoride',c:'S',o:['F','F','F','F','F','F'],b:6,l:0,s:'octahedral',a:'90°',h:'S uses all 6 valence electrons in six S–F bonds: an expanded octet.',t:'Six bonding domains point to the corners of an octahedron.'},
+ {f:'BrF<sub>5</sub>',n:'bromine pentafluoride',c:'Br',o:['F','F','F','F','F'],b:5,l:1,s:'square pyramidal',a:'less than 90°',h:'Br has 7 valence electrons. Five Br–F bonds use 5, leaving one lone pair.',t:'Six domains with one lone pair. The lone pair pushes the four base F atoms up, so the angles are just under 90°.'},
+ {f:'XeF<sub>4</sub>',n:'xenon tetrafluoride',c:'Xe',o:['F','F','F','F'],b:4,l:2,s:'square planar',a:'90°',h:'Xe has 8 valence electrons. Four Xe–F bonds use 4, leaving two lone pairs.',t:'Six domains. The two lone pairs sit opposite each other, leaving a flat square of F atoms.'}];
+const SHAPES={SL:['linear','trigonal planar','bent','tetrahedral','trigonal pyramidal'],
+  HL:['linear','trigonal planar','bent','tetrahedral','trigonal pyramidal','trigonal bipyramidal','see-saw','T-shaped','octahedral','square pyramidal','square planar']};
+const ANGLES={SL:['180°','120°','about 117°','109.5°','about 107°','about 104.5°'],
+  HL:['180°','120°','about 117°','109.5°','about 107°','about 104.5°','90°','90° and 120°','less than 90°','less than 90° and less than 120°']};
+const GEO={2:'linear',3:'trigonal planar',4:'tetrahedral',5:'trigonal bipyramidal',6:'octahedral'};
+const COL={H:['#ffffff','#1d3b3c'],O:['#e05a47','#fff'],N:['#3f6fd8','#fff'],F:['#7cc56b','#10302f'],Cl:['#3ea55a','#fff'],I:['#8a4fb3','#fff'],Br:['#a23b2a','#fff'],C:['#2e3436','#fff'],S:['#f2cf4a','#10302f']};
+const ROUNDS=8,KEY='game-build-molecule-v1';
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const plain=h=>h.replace(/<[^>]+>/g,'');
+let G={level:'SL'},R;
+
+function newGame(){
+  const qs=G.level==='SL'?shuffle(SL.slice()).slice(0,ROUNDS):shuffle([...shuffle(HL.slice()).slice(0,5),...shuffle(SL.slice()).slice(0,3)]);
+  R={qs,i:0,pts:0,streak:0,parts:0,log:[]};
+  $('win').hidden=true;showBest();startRound();
+  window.claude?.hot?.snapshot?.(()=>({level:G.level}));
+}
+function startRound(){
+  const q=R.qs[R.i];
+  Object.assign(R,{b:0,l:0,shape:null,ang:null,done:false,hint:false,lastAdd:null});
+  $('formula').innerHTML=q.f;$('mname').textContent=q.n;
+  $('lLab').textContent=`Lone pairs on ${q.c}`;
+  $('shapes').innerHTML=SHAPES[G.level].map(s=>`<button aria-pressed="false" data-v="${s}">${s}</button>`).join('');
+  $('angles').innerHTML=ANGLES[G.level].map(s=>`<button aria-pressed="false" data-v="${s}">${s}</button>`).join('');
+  $('hint').hidden=true;$('fb').hidden=true;$('hintBtn').disabled=false;
+  $('check').textContent='Check answer';
+  $('round').textContent=`${R.i+1}/${R.qs.length}`;$('pts').textContent=R.pts;$('streak').textContent=R.streak;
+  $('progBar').style.width=(R.i/R.qs.length*100)+'%';
+  draw(R.b,R.l);update();
+}
+function maxB(){return 6}function maxL(){return 4}
+function update(){
+  $('bOut').value=R.b;$('lOut').value=R.l;$('bOut').textContent=R.b;$('lOut').textContent=R.l;
+  const lock=R.done;
+  $('bMinus').disabled=lock||R.b<=0;$('bPlus').disabled=lock||R.b>=maxB()||R.b+R.l>=6;
+  $('lMinus').disabled=lock||R.l<=0;$('lPlus').disabled=lock||R.l>=maxL()||R.b+R.l>=6;
+  for(const b of $('shapes').children){b.disabled=lock}for(const b of $('angles').children){b.disabled=lock}
+  $('check').disabled=!R.done&&!(R.b>0&&R.shape&&R.ang);
+  const n=(R.vb??R.b)+(R.vl??R.l);
+  $('dom').innerHTML=n?`${n} electron domain${n>1?'s':''}<small>${GEO[n]?'Electron domain geometry: '+GEO[n]:'Add more to reach 2 or more domains'}</small>`:'Add bonded atoms and lone pairs<small>Use the + buttons</small>';
+}
+function draw(b,l,label){
+  R.vb=b;R.vl=l;
+  const q=R.qs[R.i],n=b+l,cx=160,cy=150,L=98,svg=$('svg');
+  const ang=k=>(-90+360*k/Math.max(n,1))*Math.PI/180;
+  let bonds='',atoms='',lps='';
+  for(let k=0;k<b;k++){const t=ang(k),x=cx+L*Math.cos(t),y=cy+L*Math.sin(t),el=q.o[k]||'X',c=COL[el]||['#9aa5a3','#10302f'];
+    const pop=R.lastAdd==='b'&&k===b-1?' class="pop"':'';
+    bonds+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+    atoms+=`<g${pop}><circle cx="${x}" cy="${y}" r="24" fill="${c[0]}" stroke="#1d3b3c" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="${el.length>1?17:19}" fill="${c[1]}">${el}</text></g>`}
+  for(let k=0;k<l;k++){const t=ang(b+k),deg=t*180/Math.PI,x=cx+58*Math.cos(t),y=cy+58*Math.sin(t);
+    const pop=R.lastAdd==='l'&&k===l-1?' class="pop"':'';
+    lps+=`<g${pop}><g transform="translate(${x} ${y}) rotate(${deg})"><ellipse rx="30" ry="19" fill="#f2b541" fill-opacity=".38" stroke="#c9901c" stroke-width="1.5"/><circle cx="4" cy="-6" r="4" fill="#7a5a0e"/><circle cx="4" cy="6" r="4" fill="#7a5a0e"/></g></g>`}
+  const cc=COL[q.c]||['#0a3a40','#fff'];
+  svg.innerHTML=`<g style="color:var(--ink)">${bonds}</g>${lps}${atoms}<circle cx="${cx}" cy="${cy}" r="33" fill="${cc[0]==='#ffffff'?'#0a3a40':cc[0]}" stroke="#f2b541" stroke-width="3"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="${q.c.length>1?22:25}" fill="${cc[0]==='#ffffff'||cc[0]==='#2e3436'?'#fff':cc[1]}">${q.c}</text>`;
+  svg.setAttribute('aria-label',`${q.c} with ${b} bonded atom${b===1?'':'s'} and ${l} lone pair${l===1?'':'s'}`);
+  $('built').textContent=label||'';
+}
+function pick(box,val){if(R.done)return;for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.v===val);return val}
+function check(){
+  if(R.done){R.i++;if(R.i>=R.qs.length)finish();else startRound();return}
+  const q=R.qs[R.i];R.done=true;
+  const okB=R.b===q.b&&R.l===q.l,okS=R.shape===q.s,okA=R.ang===q.a,all=okB&&okS&&okA;
+  const got=(okB?1:0)+(okS?1:0)+(okA?1:0);R.parts+=got;
+  R.streak=all?R.streak+1:0;
+  let gain=got*10+(all&&R.streak>1?5*R.streak:0)-(R.hint?5:0);gain=Math.max(0,gain);R.pts+=gain;
+  R.log.push({q,okB,okS,okA,all});
+  for(const b of $('shapes').children){if(b.dataset.v===q.s)b.classList.add('right');else if(b.dataset.v===R.shape)b.classList.add('wrong')}
+  for(const b of $('angles').children){if(b.dataset.v===q.a)b.classList.add('right');else if(b.dataset.v===R.ang)b.classList.add('wrong')}
+  if(!okB){R.lastAdd=null;draw(q.b,q.l,`Correct build shown: ${q.b} bonded atom${q.b>1?'s':''} and ${q.l} lone pair${q.l===1?'':'s'}`)}
+  const li=(ok,txt)=>`<div class="row"><span class="${ok?'y':'n'}">${ok?'✓':'✗'}</span><span>${txt}</span></div>`;
+  $('fb').className='fb'+(all?' all':'');
+  $('fb').innerHTML=`<p style="font-weight:700">${all?(R.streak>1?`Perfect! Streak of ${R.streak}. +${gain} points`:`Perfect! +${gain} points`):`+${gain} points`}</p>`+
+    li(okB,`${q.b} bonded atom${q.b>1?'s':''} and ${q.l} lone pair${q.l===1?'':'s'} on ${q.c} (${q.b+q.l} electron domains, ${GEO[q.b+q.l]})`)+
+    li(okS,`Shape: ${q.s}`)+li(okA,`Bond angle: ${q.a}`)+`<p class="note">${q.t}</p>`;
+  $('fb').hidden=false;$('hintBtn').disabled=true;
+  $('check').textContent=R.i+1<R.qs.length?'Next molecule':'See results';
+  $('pts').textContent=R.pts;$('streak').textContent=R.streak;
+  $('sr').textContent=`${got} of 3 correct. ${all?'Perfect.':''}`;
+  update();$('check').focus();
+}
+function finish(){
+  $('progBar').style.width='100%';
+  const total=R.qs.length*3,st=R.parts>=total-2?3:R.parts>=Math.round(total*0.66)?2:1;
+  const all=load(),old=all[G.level],isBest=old===undefined||R.pts>old;
+  if(isBest){all[G.level]=R.pts;save(all)}
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');$('stars').setAttribute('aria-label',st+' out of 3 stars');
+  $('winLine').textContent=`${G.level} level · ${R.qs.length} molecules`;
+  $('wPts').textContent=R.pts;$('wParts').textContent=`${R.parts}/${total}`;$('wBest').textContent=Math.max(R.pts,old||0);
+  $('nb').hidden=!(isBest&&old!==undefined);
+  $('rev').innerHTML=R.log.map(x=>`<li><b>${x.q.f}</b><span><span class="${x.all?'ok':'no'}">${x.all?'✓ all correct':'✗ '+[x.okB?'':'build',x.okS?'':'shape',x.okA?'':'angle'].filter(Boolean).join(', ')}</span> · ${x.q.s}, ${x.q.a}</span></li>`).join('');
+  $('swap').textContent=G.level==='SL'?'Try HL level':'Try SL level';
+  $('win').hidden=false;$('again').focus();showBest();
+}
+function showBest(){const b=load()[G.level];$('best').textContent=b===undefined?'–':b}
+function setLevel(l){G.level=l;for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===l);newGame()}
+
+$('bPlus').addEventListener('click',()=>{R.b++;R.lastAdd='b';draw(R.b,R.l);update()});
+$('bMinus').addEventListener('click',()=>{R.b--;R.lastAdd=null;draw(R.b,R.l);update()});
+$('lPlus').addEventListener('click',()=>{R.l++;R.lastAdd='l';draw(R.b,R.l);update()});
+$('lMinus').addEventListener('click',()=>{R.l--;R.lastAdd=null;draw(R.b,R.l);update()});
+$('shapes').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!R.done){R.shape=pick($('shapes'),b.dataset.v);update()}});
+$('angles').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!R.done){R.ang=pick($('angles'),b.dataset.v);update()}});
+$('check').addEventListener('click',check);
+$('hintBtn').addEventListener('click',()=>{if(R.done||R.hint)return;R.hint=true;$('hint').textContent=R.qs[R.i].h;$('hint').hidden=false;$('hintBtn').disabled=true});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.level)});
+$('again').addEventListener('click',newGame);
+$('swap').addEventListener('click',()=>setLevel(G.level==='SL'?'HL':'SL'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('win').hidden)$('win').hidden=true});
+
+const start=d=>{if(d&&(d.level==='SL'||d.level==='HL'))G.level=d.level;for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===G.level);newGame()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
