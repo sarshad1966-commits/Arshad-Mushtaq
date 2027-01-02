@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectra Detective</title>
+<meta name="claude:search" content="A spectroscopy detective game for IB DP Chemistry S 3.2. Students identify a mystery organic compound from its molecular formula, index of hydrogen deficiency, infrared spectrum, mass spectrum and, at HL, proton NMR spectrum, choosing from four candidates and scoring more for using fewer clues. Drawn spectra with a mini data booklet, in teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b);--trace:light-dark(#0a3a40,#8fd3cf);--grid:light-dark(#ebe4d3,#1d4143)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+sub,sup{font-size:.64em;line-height:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · S 3.2 · Game</p>
+  <h1>Spectra Detective</h1>
+  <p>Each case is a mystery compound. Read the evidence, from the formula to the spectra, and name the suspect. Solve it with fewer clues for more points.</p>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 21px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <div class="seg" id="levels" role="group" aria-label="Level">
+      <button data-level="SL" aria-pressed="true">SL · IR and mass spectra</button>
+      <button data-level="HL" aria-pressed="false">HL · adds ¹H NMR</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="caseN">1/8</b><span>Case</span></div>
+      <div class="stat"><b id="pts">0</b><span>Points</span></div>
+      <div class="stat"><b id="best">–</b><span>Your best</span></div>
+    </div>
+  </div>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.file{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.file .stamp{font:700 13px/1 Inter,sans-serif;color:var(--bad);border:2px solid var(--bad);border-radius:6px;padding:5px 8px;transform:rotate(-4deg)}
+.file h2{font-size:clamp(26px,5vw,34px)}
+.file .ihd{margin-left:auto;text-align:right;font-size:14px;color:var(--mute)}
+.file .ihd b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif;color:var(--ink)}
+.clue{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.clue h3{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.clue h3 small{font:600 12.5px/1.2 Inter,sans-serif;color:var(--mute)}
+.clue svg{display:block;width:100%;height:auto}
+.clue svg text{font:600 12px Inter,sans-serif;fill:var(--mute)}
+.clue svg .pk{font:700 13px Inter,sans-serif;fill:var(--ink)}
+.clue svg .ax{stroke:var(--mute);stroke-width:1}
+.clue svg .gr{stroke:var(--grid);stroke-width:1}
+.clue svg .tr{fill:none;stroke:var(--trace);stroke-width:2.2;stroke-linejoin:round}
+.clue svg .bar{fill:var(--trace)}
+.clue svg .mbar{fill:var(--sun)}
+.clue svg .nm{stroke:var(--trace);stroke-width:2.2;stroke-linecap:round}
+.locked{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.locked p{margin:0;color:var(--mute);font-size:15px}
+.open{min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--card));font-weight:700}
+.read{margin:6px 0 0;font-size:14px;color:var(--mute)}
+</style>
+  <section class="layout">
+    <div class="card">
+      <div class="file"><span class="stamp">CASE FILE</span><h2 id="formula"></h2><div class="ihd">Index of hydrogen deficiency<b id="ihd"></b><span id="ihdNote"></span></div></div>
+      <div id="clues"></div>
+    </div>
+
+<style>
+.side h3{font-size:19px;margin-bottom:8px}
+.sus{display:grid;gap:8px}
+.sus button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);text-align:left;padding:8px 14px;display:flex;flex-direction:column;gap:1px}
+.sus button b{font:700 17px/1.2 Fraunces,Georgia,serif}
+.sus button span{font-size:14px;color:var(--mute)}
+.sus button:hover:not(:disabled){border-color:var(--sun)}
+.sus button.out{opacity:.5;text-decoration:line-through;border-style:dashed}
+.sus button.hit{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.sus button:disabled{cursor:default}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.msg[hidden]{display:none}
+.msg.good{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.nextb{min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700;margin-top:12px}
+.nextb[hidden]{display:none}
+.db{margin-top:14px;border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;background:var(--card)}
+.db summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
+.db div{padding:0 14px 12px;font-size:14px}
+.db h4{margin:8px 0 4px;font-size:14px}
+.db table{border-collapse:collapse;width:100%}
+.db td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.db td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+    <div class="card side">
+      <h3>Who is the suspect?</h3>
+      <div class="sus" id="sus"></div>
+      <p class="msg" id="msg" hidden aria-live="polite"></p>
+      <button class="nextb" id="nextBtn" hidden>Next case</button>
+      <details class="db" id="db" open><summary>Mini data booklet</summary><div>
+        <h4>Infrared absorptions (cm<sup>−1</sup>)</h4>
+        <table>
+          <tr><td>O–H in alcohols: broad</td><td>3200–3600</td></tr>
+          <tr><td>O–H in carboxylic acids: very broad</td><td>2500–3000</td></tr>
+          <tr><td>C–H</td><td>2850–3090</td></tr>
+          <tr><td>C=O in aldehydes, ketones, acids, esters</td><td>1700–1750</td></tr>
+          <tr><td>C–O</td><td>1050–1410</td></tr>
+        </table>
+        <h4>Mass spectrum fragments (m/z)</h4>
+        <table>
+          <tr><td>CH<sub>3</sub><sup>+</sup></td><td>15</td></tr>
+          <tr><td>C<sub>2</sub>H<sub>5</sub><sup>+</sup> or CHO<sup>+</sup></td><td>29</td></tr>
+          <tr><td>CH<sub>2</sub>OH<sup>+</sup></td><td>31</td></tr>
+          <tr><td>CH<sub>3</sub>CO<sup>+</sup> or C<sub>3</sub>H<sub>7</sub><sup>+</sup></td><td>43</td></tr>
+          <tr><td>COOH<sup>+</sup> or CH<sub>3</sub>CHOH<sup>+</sup></td><td>45</td></tr>
+          <tr><td>The molecular ion M<sup>+</sup> gives the molar mass</td><td>M</td></tr>
+        </table>
+        <div id="nmrRef" hidden style="padding:0">
+        <h4>¹H NMR chemical shifts (ppm)</h4>
+        <table>
+          <tr><td>R–CH<sub>3</sub></td><td>0.9–1.0</td></tr>
+          <tr><td>R–CH<sub>2</sub>–R</td><td>1.3–1.4</td></tr>
+          <tr><td>CH<sub>3</sub>–C=O or –CH<sub>2</sub>–C=O</td><td>2.0–2.7</td></tr>
+          <tr><td>H–C–O in alcohols and ethers</td><td>3.3–3.7</td></tr>
+          <tr><td>H–C–O–C=O in esters</td><td>3.7–4.8</td></tr>
+          <tr><td>R–O–H in alcohols</td><td>1.0–6.0</td></tr>
+          <tr><td>R–CHO in aldehydes</td><td>9.4–10.0</td></tr>
+          <tr><td>R–COOH in carboxylic acids</td><td>9.0–13.0</td></tr>
+        </table>
+        <p style="margin:6px 0 0">Splitting: n neighbouring H gives n + 1 peaks (singlet, doublet, triplet, quartet …).</p>
+        </div>
+      </div></details>
+    </div>
+  </section>
+
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.how ul{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how li{margin-bottom:4px}
+</style>
+  <details class="how"><summary>How to play and score</summary><ul>
+    <li>Every case starts with the molecular formula, the IHD and the infrared spectrum.</li>
+    <li>Pick a suspect at any time. Open the mass spectrum (and, at HL, the ¹H NMR spectrum) only if you need more evidence.</li>
+    <li>Solved with the IR alone: 3 points. With the mass spectrum as well: 2 points. With the NMR too: 1 point.</li>
+    <li>A wrong guess crosses that suspect out and costs 1 point from the case, but you can keep going until you find the answer.</li>
+    <li>Check the formula first: a suspect with a different molecular formula cannot be the answer.</li>
+    <li>The spectra are simplified drawings of typical spectra, with the key peaks labelled.</li>
+  </ul></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:4px 0 10px}
+.stars .off{color:var(--line)}
+.wbox h2{font-size:30px;margin-bottom:4px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.nb{color:var(--ok);font-weight:700;margin:0 0 8px}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rev b{font-family:Fraunces,Georgia,serif}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ghost{min-height:46px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="wbox">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">All cases closed!</h2>
+    <p id="winLine" style="margin:0;color:var(--mute)"></p>
+    <div class="res">
+      <div class="stat"><b id="wPts">0</b><span>Points</span></div>
+      <div class="stat"><b id="wFirst">0</b><span>Solved first try</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="nb" id="nb" hidden>New personal best!</p>
+    <p style="margin:0 0 6px;font-weight:600">Your case notes</p>
+    <ul class="rev" id="rev"></ul>
+    <div class="wacts">
+      <button class="nextb" id="again" style="margin:0">Play again</button>
+      <button class="ghost" id="swap">Switch level</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const CMP={
+ 'ethanol':'CH<sub>3</sub>CH<sub>2</sub>OH','methoxymethane':'CH<sub>3</sub>OCH<sub>3</sub>','ethanal':'CH<sub>3</sub>CHO','ethanoic acid':'CH<sub>3</sub>COOH',
+ 'propanone':'CH<sub>3</sub>COCH<sub>3</sub>','propanal':'CH<sub>3</sub>CH<sub>2</sub>CHO','propan-1-ol':'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH','propan-2-ol':'CH<sub>3</sub>CH(OH)CH<sub>3</sub>',
+ 'methoxyethane':'CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub>','prop-2-en-1-ol':'CH<sub>2</sub>=CHCH<sub>2</sub>OH','methyl methanoate':'HCOOCH<sub>3</sub>','ethane-1,2-diol':'HOCH<sub>2</sub>CH<sub>2</sub>OH',
+ 'ethyl ethanoate':'CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>','methyl propanoate':'CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>','butanoic acid':'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH',
+ 'butanal':'CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO','butanone':'CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub>','butan-2-ol':'CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub>',
+ 'propanoic acid':'CH<sub>3</sub>CH<sub>2</sub>COOH','methyl ethanoate':'CH<sub>3</sub>COOCH<sub>3</sub>'};
+const MF={'ethanol':'C2H6O','methoxymethane':'C2H6O','ethanal':'C2H4O','ethanoic acid':'C2H4O2','propanone':'C3H6O','propanal':'C3H6O','propan-1-ol':'C3H8O','propan-2-ol':'C3H8O',
+ 'methoxyethane':'C3H8O','prop-2-en-1-ol':'C3H6O','methyl methanoate':'C2H4O2','ethane-1,2-diol':'C2H6O2','ethyl ethanoate':'C4H8O2','methyl propanoate':'C4H8O2',
+ 'butanoic acid':'C4H8O2','butanal':'C4H8O','butanone':'C4H8O','butan-2-ol':'C4H10O','propanoic acid':'C3H6O2','methyl ethanoate':'C3H6O2'};
+// IR peaks: [wavenumber, half-width, depth %, label]; MS: [m/z, relative abundance]; NMR: [shift, number of H, splitting]
+const OH=[3350,150,55,'O–H'],OHa=[2950,320,42,'O–H (acid)'],CH=[2960,35,40,'C–H'],CO=a=>[a,22,72,'C=O'],CO1=a=>[a,35,45,'C–O'];
+const CASES=[
+ {a:'ethanol',ir:[OH,CH,CO1(1050)],ms:[[46,35],[45,50],[31,100],[29,25],[27,20]],nmr:[[3.7,2,'quartet'],[2.6,1,'singlet'],[1.2,3,'triplet']],
+  SL:['ethanol','methoxymethane','ethanal','ethanoic acid'],HL:['ethanol','methoxymethane','ethanal','ethane-1,2-diol'],
+  why:'A broad O–H band at 3200–3600 and no C=O point to an alcohol. The m/z 31 peak is CH₂OH⁺.'},
+ {a:'propanone',ir:[CH,CO(1715)],ms:[[58,30],[43,100],[15,20]],nmr:[[2.2,6,'singlet']],
+  SL:['propanone','propan-1-ol','prop-2-en-1-ol','propanoic acid'],HL:['propanone','propanal','prop-2-en-1-ol','methoxyethane'],
+  why:'C=O at 1715 with no O–H and IHD = 1 fits a carbonyl. The base peak at m/z 43 is CH₃CO⁺, and a single NMR peak means all 6 H are equivalent.'},
+ {a:'propanal',ir:[CH,CO(1730)],ms:[[58,45],[57,30],[29,100],[28,40]],nmr:[[9.8,1,'triplet'],[2.4,2,'multiplet'],[1.1,3,'triplet']],
+  SL:['propanal','propan-1-ol','prop-2-en-1-ol','propanoic acid'],HL:['propanal','propanone','propan-2-ol','methyl ethanoate'],
+  why:'C=O at 1730 and no O–H fit an aldehyde or ketone. The base peak at m/z 29 (CHO⁺ or C₂H₅⁺) and the NMR peak near 9.8 ppm show an aldehyde.'},
+ {a:'ethanoic acid',ir:[OHa,CO(1710),CO1(1250)],ms:[[60,70],[45,90],[43,100],[15,30]],nmr:[[11.5,1,'singlet'],[2.1,3,'singlet']],
+  SL:['ethanoic acid','ethanol','ethanal','methyl methanoate'],HL:['ethanoic acid','methyl methanoate','ethane-1,2-diol','propanoic acid'],
+  why:'A very broad O–H band at 2500–3000 together with C=O at 1710 is the signature of a carboxylic acid. m/z 45 is COOH⁺.'},
+ {a:'propan-1-ol',ir:[OH,CH,CO1(1060)],ms:[[60,10],[59,10],[42,20],[31,100],[29,30]],nmr:[[3.6,2,'triplet'],[2.2,1,'singlet'],[1.6,2,'sextet'],[0.9,3,'triplet']],
+  SL:['propan-1-ol','propanone','methoxyethane','propanoic acid'],HL:['propan-1-ol','propan-2-ol','methoxyethane','propanal'],
+  why:'Broad O–H means an alcohol. The base peak at m/z 31 (CH₂OH⁺) shows the OH is on the end carbon, and the NMR has four H environments.'},
+ {a:'propan-2-ol',ir:[OH,CH,CO1(1130)],ms:[[60,5],[45,100],[43,20],[27,15]],nmr:[[4.0,1,'septet'],[2.0,1,'singlet'],[1.2,6,'doublet']],
+  SL:['propan-2-ol','propanone','methoxyethane','propanal'],HL:['propan-2-ol','propan-1-ol','methoxyethane','propanone'],
+  why:'Broad O–H means an alcohol. The base peak at m/z 45 is CH₃CHOH⁺, and in the NMR the 6H doublet shows two equivalent CH₃ groups next to one H.'},
+ {a:'ethyl ethanoate',ir:[CH,CO(1740),CO1(1240)],ms:[[88,10],[73,5],[61,10],[45,15],[43,100],[29,20]],nmr:[[4.1,2,'quartet'],[2.0,3,'singlet'],[1.3,3,'triplet']],
+  SL:['ethyl ethanoate','butanoic acid','butan-2-ol','butanal'],HL:['ethyl ethanoate','methyl propanoate','butanoic acid','butanone'],
+  why:'C=O at 1740 plus a strong C–O band, with no O–H, is typical of an ester. In the NMR, the quartet at 4.1 ppm is O–CH₂ next to CH₃, and the singlet at 2.0 ppm is CH₃–C=O.'},
+ {a:'butanone',ir:[CH,CO(1715)],ms:[[72,25],[57,10],[43,100],[29,20]],nmr:[[2.4,2,'quartet'],[2.1,3,'singlet'],[1.0,3,'triplet']],
+  SL:['butanone','butan-2-ol','butanoic acid','ethyl ethanoate'],HL:['butanone','butanal','butan-2-ol','ethyl ethanoate'],
+  why:'C=O at 1715, no O–H and formula C₄H₈O fit a ketone or aldehyde. m/z 43 (CH₃CO⁺) and no NMR peak near 9.8 ppm show a ketone.'},
+ {a:'butanoic acid',ir:[OHa,CO(1710),CO1(1230)],ms:[[88,5],[73,20],[60,100],[45,30],[43,25]],nmr:[[11.8,1,'singlet'],[2.3,2,'triplet'],[1.7,2,'sextet'],[1.0,3,'triplet']],
+  SL:['butanoic acid','ethyl ethanoate','butanone','butan-2-ol'],HL:['butanoic acid','ethyl ethanoate','methyl propanoate','propanoic acid'],
+  why:'The very broad acid O–H at 2500–3000 with C=O at 1710 shows a carboxylic acid, and M⁺ = 88 fits C₄H₈O₂. The NMR singlet near 12 ppm is COOH.'},
+ {a:'methyl ethanoate',ir:[CH,CO(1745),CO1(1240)],ms:[[74,20],[59,10],[43,100],[15,15]],nmr:[[3.7,3,'singlet'],[2.0,3,'singlet']],
+  SL:['methyl ethanoate','propanoic acid','propan-1-ol','propanal'],HL:['methyl ethanoate','propanoic acid','propanal','propan-2-ol'],
+  why:'C=O at 1745 with strong C–O and no O–H point to an ester. M⁺ = 74, and the NMR shows two singlets: O–CH₃ at 3.7 ppm and CH₃–C=O at 2.0 ppm.'}];
+const ROUNDS={SL:8,HL:8},KEY='game-spectra-v1';
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const mfH=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const count=f=>{const c={};for(const[,e,n]of f.matchAll(/([A-Z][a-z]?)(\d*)/g))c[e]=(c[e]||0)+(+n||1);return c};
+const ihd=f=>{const c=count(f);return((2*(c.C||0)+2)-(c.H||0))/2};
+let S={level:'SL'},G=null;
+
+/* ----- spectra drawings ----- */
+function placer(top){const boxes=[];return(x,y,txt)=>{const w=txt.length*7.6+6;let yy=y;
+  for(let k=0;k<8;k++){if(!boxes.some(b=>Math.abs(b.x-x)<(b.w+w)/2&&Math.abs(b.y-yy)<17))break;yy-=17}
+  yy=Math.max(top,yy);boxes.push({x,y:yy,w});return yy}}
+function irSVG(peaks,W){
+  const H=210,l=40,r=12,t=14,b=30,x=v=>l+(4000-v)/(3500)*(W-l-r),y=T=>t+(100-T)/100*(H-t-b);
+  let d='';for(let v=4000;v>=500;v-=5){let T=96;for(const[c,w,dep]of peaks)T-=dep*Math.exp(-(((v-c)/w)**2));d+=(d?'L':'M')+x(v).toFixed(1)+' '+y(T).toFixed(1)}
+  let g='';for(const v of(W<460?[4000,3000,2000,1000,500]:[4000,3500,3000,2500,2000,1500,1000,500]))g+=`<line class="gr" x1="${x(v)}" y1="${t}" x2="${x(v)}" y2="${H-b}"/><text x="${x(v)}" y="${H-b+14}" text-anchor="middle">${v}</text>`;
+  const pl=placer(t+10);
+  const lab=peaks.slice().sort((p,q)=>q[2]-p[2]).map(([c,w,dep,n])=>{const txt=String(c===OHa[0]&&n.includes('acid')?'2500–3000':c===OH[0]?'3200–3600':c);
+    const yy=pl(x(c),Math.min(H-b-4,y(96-dep)+14),txt);return`<text class="pk" x="${x(c)}" y="${yy}" text-anchor="middle">${txt}</text>`}).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Infrared spectrum with absorptions at ${peaks.map(p=>p[0]).join(', ')} per centimetre">${g}<line class="ax" x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}"/><line class="ax" x1="${l}" y1="${t}" x2="${l}" y2="${H-b}"/><path class="tr" d="${d}"/>${lab}<text x="${(W+l)/2}" y="${H-2}" text-anchor="middle">Wavenumber / cm⁻¹</text><text x="12" y="${(H-b+t)/2}" transform="rotate(-90 12 ${(H-b+t)/2})" text-anchor="middle">Transmittance</text></svg>`;
+}
+function msSVG(ms,W){
+  const M=Math.max(...ms.map(p=>p[0])),H=214,l=36,r=12,t=40,b=30,hi=Math.ceil((M+8)/10)*10,x=m=>l+(m-10)/(hi-10)*(W-l-r),y=a=>t+(100-a)/100*(H-t-b);
+  let g='';for(let m=10;m<=hi;m+=(W<460&&hi>60?20:10))g+=`<line class="gr" x1="${x(m)}" y1="${t}" x2="${x(m)}" y2="${H-b}"/><text x="${x(m)}" y="${H-b+14}" text-anchor="middle">${m}</text>`;
+  const pl=placer(12);
+  const bars=ms.slice().sort((p,q)=>q[1]-p[1]).map(([m,a])=>{const lx=x(m),txt=m+(m===M?' (M⁺)':''),ly=pl(lx,y(a)-5,txt);
+    return `<rect class="${m===M?'mbar':'bar'}" x="${lx-3}" y="${y(a)}" width="6" height="${H-b-y(a)}" rx="1"/><text class="pk" x="${lx}" y="${ly}" text-anchor="middle">${m}${m===M?' (M⁺)':''}</text>`}).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mass spectrum with peaks at m/z ${ms.map(p=>p[0]).join(', ')}, molecular ion ${M}">${g}<line class="ax" x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}"/><line class="ax" x1="${l}" y1="${t}" x2="${l}" y2="${H-b}"/>${bars}<text x="${(W+l)/2}" y="${H-2}" text-anchor="middle">m/z</text><text x="12" y="${(H-b+t)/2}" transform="rotate(-90 12 ${(H-b+t)/2})" text-anchor="middle">Abundance</text></svg>`;
+}
+const MULT={singlet:[1],doublet:[1,1],triplet:[1,2,1],quartet:[1,3,3,1],quintet:[1,4,6,4,1],sextet:[1,5,10,10,5,1],septet:[1,6,15,20,15,6,1],multiplet:[1,3,5,5,3,1]};
+function nmrSVG(nmr,W){
+  const H=200,l=14,r=14,t=26,b=30,x=d=>l+(13-d)/13*(W-l-r),base=H-b,maxH=Math.max(...nmr.map(p=>p[1]));
+  let g='';for(let d=12;d>=0;d-=2)g+=`<line class="gr" x1="${x(d)}" y1="${t}" x2="${x(d)}" y2="${base}"/><text x="${x(d)}" y="${base+14}" text-anchor="middle">${d}</text>`;
+  const pl=placer(12);
+  const pk=nmr.map(([d,n,m])=>{const pat=MULT[m],mx=Math.max(...pat),hgt=(base-t-14)*(0.35+0.65*n/maxH),sp=4.2,w0=x(d)-(pat.length-1)*sp/2;
+    return pat.map((v,i)=>`<line class="nm" x1="${(w0+i*sp).toFixed(1)}" y1="${base}" x2="${(w0+i*sp).toFixed(1)}" y2="${(base-hgt*v/mx).toFixed(1)}"/>`).join('')+`<text class="pk" x="${x(d)}" y="${pl(x(d),base-hgt-6,n+'H')}" text-anchor="middle">${n}H</text>`}).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Proton NMR spectrum: ${nmr.map(p=>p[1]+' H '+p[2]+' at '+p[0]+' ppm').join('; ')}">${g}<line class="ax" x1="${l}" y1="${base}" x2="${W-r}" y2="${base}"/>${pk}<text x="${W/2}" y="${H-2}" text-anchor="middle">Chemical shift, δ / ppm</text></svg>`;
+}
+
+/* ----- game ----- */
+function newGame(){
+  const qs=shuffle(CASES.slice()).slice(0,ROUNDS[S.level]);
+  G={qs,i:-1,pts:0,first:0,log:[]};$('win').hidden=true;$('nmrRef').hidden=S.level!=='HL';showBest();next();
+  window.claude?.hot?.snapshot?.(()=>({level:S.level}));
+}
+function next(){
+  G.i++;if(G.i>=G.qs.length)return finish();
+  const c=G.qs[G.i];G.c=c;G.opened=1;G.wrong=0;G.done=false;
+  const f=MF[c.a],k=ihd(f);
+  $('formula').innerHTML=mfH(f);$('ihd').textContent=k;$('ihdNote').textContent=k===0?'No rings or π bonds':k===1?'One ring or one π bond (C=C or C=O)':`${k} rings or π bonds`;
+  $('caseN').textContent=`${G.i+1}/${G.qs.length}`;$('pts').textContent=G.pts;
+  $('sus').innerHTML=shuffle(c[S.level].slice()).map(n=>`<button data-n="${n}"><b>${n}</b><span>${CMP[n]} · ${mfH(MF[n])}</span></button>`).join('');
+  $('msg').hidden=true;$('nextBtn').hidden=true;renderClues();
+  if(G.i>0&&innerWidth<820)$('formula').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function cw(){return Math.max(300,Math.round(($('clues').clientWidth||600)-26))}
+function clueList(){return S.level==='HL'?['ir','ms','nmr']:['ir','ms']}
+function renderClues(){
+  const c=G.c,list=clueList(),T={ir:'Infrared spectrum',ms:'Mass spectrum',nmr:'¹H NMR spectrum'},P={ir:'3 points if you solve it now',ms:'Opening it: 2 points',nmr:'Opening it: 1 point'};
+  const READ={ir:'Look for O–H (broad, above 2500) and C=O (sharp, about 1700–1750).',ms:'The molecular ion (gold) gives the molar mass; other peaks are fragments.',nmr:'Each peak is one H environment: the label gives the number of H, and the splitting shows the neighbours.'};
+  $('clues').innerHTML=list.map((k,i)=>{
+    if(i<G.opened)return`<div class="clue"><h3>${T[k]}<small>Clue ${i+1}</small></h3>${k==='ir'?irSVG(c.ir,cw()):k==='ms'?msSVG(c.ms,cw()):nmrSVG(c.nmr,cw())}<p class="read">${READ[k]}${k==='nmr'?' Peaks: '+c.nmr.map(p=>`${p[0].toFixed(1)} ppm, ${p[1]}H ${p[2]}`).join('; ')+'.':''}</p></div>`;
+    return`<div class="clue locked"><p><b>${T[k]}</b> · ${P[k]}</p>${i===G.opened&&!G.done?`<button class="open" data-open="${k}">Open clue</button>`:''}</div>`}).join('');
+}
+function guess(n,btn){
+  if(G.done||btn.classList.contains('out'))return;
+  const c=G.c;
+  if(n===c.a){
+    G.done=true;const base=4-G.opened,got=Math.max(0,base-G.wrong);G.pts+=got;if(!G.wrong)G.first++;
+    btn.classList.add('hit');for(const b of $('sus').children)b.disabled=true;
+    $('msg').innerHTML=`<b>Case closed: it's ${c.a}!</b> +${got} point${got===1?'':'s'}. ${c.why}`;$('msg').className='msg good';$('msg').hidden=false;
+    G.log.push({c,got,clues:G.opened,wrong:G.wrong});
+    if(G.opened<clueList().length){G.opened=clueList().length;renderClues()}
+    $('pts').textContent=G.pts;$('nextBtn').textContent=G.i+1<G.qs.length?'Next case':'See results';$('nextBtn').hidden=false;$('nextBtn').focus({preventScroll:true});
+  }else{
+    G.wrong++;btn.classList.add('out');btn.disabled=true;
+    const mf=MF[n]!==MF[c.a];
+    $('msg').innerHTML=mf?`Not ${n}: its formula is ${mfH(MF[n])}, but the suspect is ${mfH(MF[c.a])}.`:`Not ${n}. Look at the evidence again${G.opened<clueList().length?', or open another clue':''}.`;
+    $('msg').className='msg';$('msg').hidden=false;
+  }
+}
+function finish(){
+  const max=G.qs.length*3,frac=G.pts/max,st=frac>=.85?3:frac>=.55?2:frac>0?1:0;
+  const d=load(),old=d[S.level],isBest=old===undefined||G.pts>old;if(isBest){d[S.level]=G.pts;store(d)}
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');$('stars').setAttribute('aria-label',st+' out of 3 stars');
+  $('winLine').textContent=`${S.level} level · ${G.qs.length} cases`;
+  $('wPts').textContent=`${G.pts}/${max}`;$('wFirst').textContent=`${G.first}/${G.qs.length}`;$('wBest').textContent=Math.max(G.pts,old||0);
+  $('nb').hidden=!(isBest&&old!==undefined);
+  $('rev').innerHTML=G.log.map(x=>`<li><b>${x.c.a}</b> (${mfH(MF[x.c.a])}) · ${x.got} point${x.got===1?'':'s'}, ${x.clues} clue${x.clues===1?'':'s'}${x.wrong?`, ${x.wrong} wrong guess${x.wrong>1?'es':''}`:''}</li>`).join('');
+  $('swap').textContent=S.level==='SL'?'Try HL level':'Try SL level';
+  $('win').hidden=false;$('again').focus();showBest();
+}
+function showBest(){const b=load()[S.level];$('best').textContent=b===undefined?'–':b}
+function setLevel(l){S.level=l;for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===l);newGame()}
+
+$('clues').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b||G.done)return;G.opened++;renderClues()});
+$('sus').addEventListener('click',e=>{const b=e.target.closest('button');if(b)guess(b.dataset.n,b)});
+$('nextBtn').addEventListener('click',next);
+$('again').addEventListener('click',newGame);
+$('swap').addEventListener('click',()=>setLevel(S.level==='SL'?'HL':'SL'));
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(b.dataset.level)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('win').hidden)$('win').hidden=true});
+let lastW=0;const ro=new ResizeObserver(()=>{const w=cw();if(G&&Math.abs(w-lastW)>8){lastW=w;renderClues()}});ro.observe($('clues'));
+window.__sd={CASES,MF,CMP,ihd,G:()=>G};
+
+const boot=d=>{if(d&&(d.level==='SL'||d.level==='HL'))S.level=d.level;for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.level===S.level);newGame()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
