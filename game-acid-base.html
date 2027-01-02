@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acid–Base Sorter</title>
+<meta name="claude:search" content="A falling-blocks sorting game for IB DP Chemistry R 3.1. Species fall down the screen and students sort them into Brønsted–Lowry acid, base, conjugate acid or conjugate base using an equation, or into strong and weak acids and bases, with lives, streak multipliers and saved best scores. Teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b);--acid:#d9534f;--base:#3f6fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+sub,sup{font-size:.62em;line-height:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · R 3.1 · Game</p>
+  <h1>Acid–Base Sorter</h1>
+  <p>Species fall towards the bottom. Sort each one into the right box before it lands. You have three lives, and a streak of correct answers multiplies your points.</p>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:18px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.go{min-height:46px;padding:9px 24px;border-radius:999px;border:0;background:var(--sun);color:#1d1a10;font-weight:700;margin-left:auto}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.mult b{color:var(--sun)}
+.hearts b{color:var(--bad);letter-spacing:2px}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <div class="seg" id="modes" role="group" aria-label="Mode">
+      <button data-mode="pairs" aria-pressed="true">Conjugate pairs</button>
+      <button data-mode="strength" aria-pressed="false">Strong or weak</button>
+    </div>
+    <button class="go" id="startBtn">Start</button>
+  </div>
+  <div class="hud">
+    <div class="stat"><b id="score">0</b><span>Points</span></div>
+    <div class="stat"><b id="streak">0</b><span>Streak</span></div>
+    <div class="stat mult"><b id="mult">×1</b><span>Multiplier</span></div>
+    <div class="stat hearts"><b id="lives">♥♥♥</b><span>Lives</span></div>
+    <div class="stat"><b id="prog">0/24</b><span>Sorted</span></div>
+    <div class="stat"><b id="best">–</b><span>Your best</span></div>
+  </div>
+
+<style>
+.eqbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:600 clamp(18px,3.2vw,24px)/1.4 Fraunces,Georgia,serif}
+.eqbox[hidden]{display:none}
+.eqbox .sp{padding:2px 8px;border-radius:9px;transition:background .2s}
+.eqbox .sp.now{background:var(--sun);color:#1d1a10;box-shadow:0 0 0 2px var(--sun)}
+.eqbox .sp.done{color:var(--mute)}
+.eqbox .op{color:var(--mute);font-family:Inter,sans-serif;font-weight:700}
+.field{position:relative;height:min(46vh,380px);min-height:250px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 10%,var(--card)),var(--card));border:1px solid var(--line)}
+.field .ground{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--acid) 0 25%,var(--sun) 25% 50%,var(--base) 50% 75%,var(--sun) 75% 100%);opacity:.6}
+.tok{position:absolute;left:50%;top:0;transform:translate(-50%,0);padding:12px 20px;border-radius:16px;background:var(--deep);color:#fff;font:700 clamp(24px,4.5vw,32px)/1.1 Fraunces,Georgia,serif;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(0,0,0,.55);border:3px solid var(--sun);will-change:transform}
+.tok.ok{background:var(--ok);border-color:var(--ok);transition:opacity .35s,transform .35s}
+.tok.no{background:var(--bad);border-color:var(--bad)}
+.tbar{position:absolute;left:0;top:0;height:6px;background:var(--sun);width:100%}
+.ready[hidden]{display:none}
+.ready{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mute)}
+.ready b{font:700 26px/1.2 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.pop{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:15px;max-width:92%;text-align:center}
+.pop.good{border-color:var(--ok);color:var(--ok)}.pop.bad{border-color:var(--bad);color:var(--ink)}
+</style>
+  <div class="eqbox" id="eqbox" hidden aria-live="polite"></div>
+  <div class="field" id="field">
+    <div class="ready" id="ready"><b>Ready?</b><span id="readyText">Press Start. Sort each falling species using the equation shown above the field. Tap a box, or press the keys 1 to 4.</span></div>
+    <div class="ground"></div>
+  </div>
+
+<style>
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+@media (max-width:560px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bin{min-height:64px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;line-height:1.2;padding:8px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.bin kbd{font:700 12px/1 Inter,sans-serif;width:22px;height:22px;border-radius:6px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mute)}
+.bin.a{border-color:color-mix(in srgb,var(--acid) 60%,var(--line))}
+.bin.b{border-color:color-mix(in srgb,var(--base) 60%,var(--line))}
+.bin:hover:not(:disabled){background:var(--soft)}
+.bin.right{background:color-mix(in srgb,var(--ok) 20%,var(--card));border-color:var(--ok)}
+.bin.wrong{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.bin:disabled{cursor:default}
+</style>
+  <div class="bins" id="bins"></div>
+
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.how ul{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how li{margin-bottom:4px}
+</style>
+  <details class="how"><summary>Brønsted–Lowry reminders and scoring</summary><ul>
+    <li>A Brønsted–Lowry acid donates a proton (H<sup>+</sup>). A base accepts a proton.</li>
+    <li>When an acid loses H<sup>+</sup>, what is left is its conjugate base. When a base gains H<sup>+</sup>, it becomes its conjugate acid. A conjugate pair differs by one H<sup>+</sup>.</li>
+    <li>The same species can play different roles: water is a base with HCl but an acid with NH<sub>3</sub>.</li>
+    <li>Strong acids and bases ionize (or dissociate) completely in water; weak ones only partly, so their equations use ⇌.</li>
+    <li>Each correct sort scores 10 points × your multiplier: ×2 after 4 in a row, ×3 after 8 in a row. A wrong sort, or a species that lands, costs a life.</li>
+  </ul></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:4px 0 10px}
+.stars .off{color:var(--line)}
+.wbox h2{font-size:30px;margin-bottom:4px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.nb{color:var(--ok);font-weight:700;margin:0 0 8px}
+.miss{list-style:none;padding:0;margin:0}
+.miss li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.miss b{font-family:Fraunces,Georgia,serif;font-size:17px}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:46px;padding:9px 22px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.ghost{min-height:46px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="wbox">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">Game over</h2>
+    <p id="winLine" style="margin:0;color:var(--mute)"></p>
+    <div class="res">
+      <div class="stat"><b id="wScore">0</b><span>Points</span></div>
+      <div class="stat"><b id="wRight">0</b><span>Sorted correctly</span></div>
+      <div class="stat"><b id="wStreak">0</b><span>Best streak</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="nb" id="nb" hidden>New personal best!</p>
+    <p id="missHead" style="margin:6px 0;font-weight:600">Learn from your misses</p>
+    <ul class="miss" id="miss"></ul>
+    <div class="wacts">
+      <button class="btn" id="again">Play again</button>
+      <button class="ghost" id="swap">Switch mode</button>
+      <button class="ghost" id="closeWin">Close</button>
+    </div>
+  </div>
+</div>
+<div id="sr" aria-live="assertive" style="position:absolute;left:-9999px"></div>
+
+<script>
+{
+// Brønsted–Lowry equations: [left species, right species], arrow, and the role of each species (A acid, B base, CA conjugate acid, CB conjugate base)
+const EQ=[
+ [['HCl','H<sub>2</sub>O'],['H<sub>3</sub>O<sup>+</sup>','Cl<sup>−</sup>'],'→',['A','B','CA','CB']],
+ [['NH<sub>3</sub>','H<sub>2</sub>O'],['NH<sub>4</sub><sup>+</sup>','OH<sup>−</sup>'],'⇌',['B','A','CA','CB']],
+ [['CH<sub>3</sub>COOH','H<sub>2</sub>O'],['CH<sub>3</sub>COO<sup>−</sup>','H<sub>3</sub>O<sup>+</sup>'],'⇌',['A','B','CB','CA']],
+ [['HNO<sub>3</sub>','NH<sub>3</sub>'],['NO<sub>3</sub><sup>−</sup>','NH<sub>4</sub><sup>+</sup>'],'→',['A','B','CB','CA']],
+ [['HCO<sub>3</sub><sup>−</sup>','OH<sup>−</sup>'],['CO<sub>3</sub><sup>2−</sup>','H<sub>2</sub>O'],'⇌',['A','B','CB','CA']],
+ [['HCO<sub>3</sub><sup>−</sup>','H<sub>3</sub>O<sup>+</sup>'],['H<sub>2</sub>CO<sub>3</sub>','H<sub>2</sub>O'],'⇌',['B','A','CA','CB']],
+ [['H<sub>2</sub>SO<sub>4</sub>','H<sub>2</sub>O'],['HSO<sub>4</sub><sup>−</sup>','H<sub>3</sub>O<sup>+</sup>'],'→',['A','B','CB','CA']],
+ [['CO<sub>3</sub><sup>2−</sup>','H<sub>2</sub>O'],['HCO<sub>3</sub><sup>−</sup>','OH<sup>−</sup>'],'⇌',['B','A','CA','CB']],
+ [['CH<sub>3</sub>NH<sub>2</sub>','H<sub>2</sub>O'],['CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>','OH<sup>−</sup>'],'⇌',['B','A','CA','CB']],
+ [['HF','H<sub>2</sub>O'],['F<sup>−</sup>','H<sub>3</sub>O<sup>+</sup>'],'⇌',['A','B','CB','CA']],
+ [['NH<sub>4</sub><sup>+</sup>','OH<sup>−</sup>'],['NH<sub>3</sub>','H<sub>2</sub>O'],'⇌',['A','B','CB','CA']],
+ [['H<sub>2</sub>PO<sub>4</sub><sup>−</sup>','H<sub>2</sub>O'],['HPO<sub>4</sub><sup>2−</sup>','H<sub>3</sub>O<sup>+</sup>'],'⇌',['A','B','CB','CA']],
+ [['HCl','NH<sub>3</sub>'],['NH<sub>4</sub><sup>+</sup>','Cl<sup>−</sup>'],'→',['A','B','CA','CB']],
+ [['CH<sub>3</sub>COO<sup>−</sup>','H<sub>2</sub>O'],['CH<sub>3</sub>COOH','OH<sup>−</sup>'],'⇌',['B','A','CA','CB']]];
+// strength mode: [formula, class, reason]
+const ST=[
+ ['HCl','SA','ionizes completely in water.'],['HBr','SA','ionizes completely in water.'],['HI','SA','ionizes completely in water.'],
+ ['HNO<sub>3</sub>','SA','ionizes completely in water.'],['H<sub>2</sub>SO<sub>4</sub>','SA','is a strong acid: its first proton ionizes completely.'],
+ ['CH<sub>3</sub>COOH','WA','only partly ionizes, so its solution contains mostly molecules.'],['HCOOH','WA','is a weak carboxylic acid that only partly ionizes.'],
+ ['HF','WA','is a weak acid: the strong H–F bond means it only partly ionizes.'],['H<sub>2</sub>CO<sub>3</sub>','WA','only partly ionizes in water.'],
+ ['HCN','WA','only partly ionizes in water.'],['NH<sub>4</sub><sup>+</sup>','WA','is the conjugate acid of a weak base and only partly donates H⁺ to water.'],
+ ['NaOH','SB','dissociates completely, releasing OH⁻ ions.'],['KOH','SB','dissociates completely, releasing OH⁻ ions.'],
+ ['LiOH','SB','is a Group 1 hydroxide and dissociates completely.'],['Ba(OH)<sub>2</sub>','SB','dissociates completely, releasing two OH⁻ per formula unit.'],
+ ['NH<sub>3</sub>','WB','only partly reacts with water to form OH⁻.'],['CH<sub>3</sub>NH<sub>2</sub>','WB','is an amine that only partly accepts H⁺ from water.'],
+ ['C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>','WB','is an amine that only partly accepts H⁺ from water.'],['CH<sub>3</sub>COO<sup>−</sup>','WB','is the conjugate base of a weak acid, so it is a weak base.']];
+const BINS={pairs:[['A','Acid','a'],['B','Base','b'],['CA','Conjugate acid','a'],['CB','Conjugate base','b']],
+  strength:[['SA','Strong acid','a'],['WA','Weak acid','a'],['SB','Strong base','b'],['WB','Weak base','b']]};
+const NAME={A:'the acid',B:'the base',CA:'the conjugate acid',CB:'the conjugate base',SA:'a strong acid',WA:'a weak acid',SB:'a strong base',WB:'a weak base'};
+const KEY='game-acid-base-v1',PAIRS_EQ=6,STR_N=16,LIVES=3;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const plain=h=>h.replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'$1').replace(/<[^>]+>/g,'');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S={mode:'pairs'},G=null;
+
+function why(it){
+  if(S.mode==='strength')return `${it.f} ${it.why}`;
+  const e=it.eq,all=[...e[0],...e[1]],r=e[3],f=k=>all[r.indexOf(k)];
+  return {A:`${f('A')} donates H⁺ and becomes ${f('CB')}, so it is the acid.`,
+          B:`${f('B')} accepts H⁺ and becomes ${f('CA')}, so it is the base.`,
+          CA:`${f('CA')} forms when ${f('B')} gains H⁺, so it is the conjugate acid.`,
+          CB:`${f('CB')} is left when ${f('A')} loses H⁺, so it is the conjugate base.`}[it.role];
+}
+function queue(){
+  if(S.mode==='strength')return shuffle(ST.slice()).slice(0,STR_N).map((x,i)=>({f:x[0],role:x[1],why:x[2],i}));
+  const q=[];shuffle(EQ.slice()).slice(0,PAIRS_EQ).forEach((eq,n)=>{const all=[...eq[0],...eq[1]];
+    shuffle([0,1,2,3]).forEach(k=>q.push({f:all[k],role:eq[3][k],eq,pos:k,n}))});return q;
+}
+function fallTime(){
+  if(S.mode==='strength')return Math.max(2.3,5.2-G.k*0.15);
+  return Math.max(3.4,7-(G.q[G.k].n)*0.7);
+}
+function mult(s){return s>=8?3:s>=4?2:1}
+function bins(){$('bins').innerHTML=BINS[S.mode].map(([k,l,c],i)=>`<button class="bin ${c}" data-k="${k}" aria-keyshortcuts="${i+1}"><kbd>${i+1}</kbd>${l}</button>`).join('')}
+function hud(){
+  $('score').textContent=G?G.score:0;$('streak').textContent=G?G.streak:0;$('mult').textContent='×'+(G?mult(G.streak):1);
+  $('lives').textContent=G?'♥'.repeat(G.lives)+'♡'.repeat(LIVES-G.lives):'♥♥♥';
+  $('prog').textContent=G?`${G.done}/${G.q.length}`:(S.mode==='pairs'?`0/${PAIRS_EQ*4}`:`0/${STR_N}`);
+  const b=load()[S.mode];$('best').textContent=b===undefined?'–':b;
+}
+function start(){
+  if(G)stop();
+  G={q:queue(),k:-1,score:0,streak:0,best:0,right:0,done:0,lives:LIVES,miss:[],over:false};
+  $('win').hidden=true;$('ready').hidden=true;$('startBtn').textContent='Restart';
+  $('eqbox').hidden=S.mode!=='pairs';
+  if(innerWidth<760){const y=($('eqbox').hidden?$('field'):$('eqbox')).getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  hud();spawn();
+}
+function eqHTML(it){const e=it.eq,all=[...e[0],...e[1]];let h='';
+  all.forEach((f,i)=>{if(i===e[0].length)h+=`<span class="op">${e[2]}</span>`;else if(i>0)h+='<span class="op">+</span>';
+    const doneHere=G.q.some((x,j)=>j<G.k&&x.eq===e&&x.pos===i);
+    h+=`<span class="sp${i===it.pos?' now':''}${doneHere?' done':''}">${f}</span>`});return h}
+function spawn(){
+  if(G.over)return;G.k++;
+  if(G.k>=G.q.length)return end();
+  const it=G.q[G.k];G.cur=it;G.lock=false;
+  if(S.mode==='pairs')$('eqbox').innerHTML=eqHTML(it);
+  const f=$('field');f.querySelectorAll('.tok,.pop,.tbar').forEach(x=>x.remove());
+  const t=document.createElement('div');t.className='tok';t.innerHTML=it.f;f.appendChild(t);G.tok=t;
+  if(reduce){t.style.top='38%';const bar=document.createElement('div');bar.className='tbar';f.appendChild(bar);G.bar=bar}
+  for(const b of $('bins').children){b.disabled=false;b.classList.remove('right','wrong')}
+  G.t0=performance.now();G.T=fallTime()*1000;
+  $('sr').textContent=`Sort ${plain(it.f)}`+(S.mode==='pairs'?' in the equation shown.':'.');
+  cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(step);
+}
+function step(now){
+  if(!G||G.over||G.lock)return;
+  const p=Math.min(1,(now-G.t0)/G.T),f=$('field'),h=f.clientHeight-G.tok.offsetHeight-8;
+  if(reduce)G.bar.style.width=(100-p*100)+'%';else G.tok.style.transform=`translate(-50%,${(p*h).toFixed(1)}px)`;
+  if(p>=1){resolve(null);return}
+  G.raf=requestAnimationFrame(step);
+}
+function resolve(k){
+  if(!G||G.over||G.lock)return;G.lock=true;cancelAnimationFrame(G.raf);
+  const it=G.cur,ok=k===it.role;G.done++;
+  for(const b of $('bins').children){b.disabled=true;if(b.dataset.k===it.role)b.classList.add('right');else if(b.dataset.k===k)b.classList.add('wrong')}
+  const pop=document.createElement('div');
+  if(ok){G.streak++;G.best=Math.max(G.best,G.streak);G.right++;const pts=10*mult(G.streak);G.score+=pts;G.tok.classList.add('ok');G.tok.style.opacity='0';
+    pop.className='pop good';pop.textContent=`+${pts}${mult(G.streak)>1?' (×'+mult(G.streak)+')':''}`;}
+  else{G.streak=0;G.lives--;G.tok.classList.add('no');G.miss.push(it);
+    pop.className='pop bad';pop.textContent=(k===null?'Too slow! ':'')+`It is ${NAME[it.role]}. `+why(it).replace(/<[^>]+>/g,m=>'');
+    pop.innerHTML=(k===null?'Too slow! ':'')+`It is ${NAME[it.role]}. `+why(it);}
+  $('field').appendChild(pop);$('sr').textContent=plain(pop.innerHTML);hud();
+  G.wait=setTimeout(()=>{if(G.lives<=0)end();else spawn()},ok?520:2300);
+}
+function stop(){if(!G)return;G.over=true;cancelAnimationFrame(G.raf);clearTimeout(G.wait)}
+function end(){
+  if(!G||G.over&&G.ended)return;stop();G.ended=true;
+  const d=load(),old=d[S.mode],isBest=old===undefined||G.score>old;if(isBest){d[S.mode]=G.score;store(d)}
+  const frac=G.right/G.q.length,st=frac>=.95?3:frac>=.7?2:frac>0?1:0;
+  $('winT').textContent=G.lives<=0?'Out of lives!':'All sorted!';
+  $('winLine').textContent=(S.mode==='pairs'?'Conjugate pairs':'Strong or weak')+` · ${G.done} of ${G.q.length} species sorted`;
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');$('stars').setAttribute('aria-label',st+' out of 3 stars');
+  $('wScore').textContent=G.score;$('wRight').textContent=`${G.right}/${G.done}`;$('wStreak').textContent=G.best;$('wBest').textContent=Math.max(G.score,old||0);
+  $('nb').hidden=!(isBest&&old!==undefined);
+  $('missHead').hidden=!G.miss.length;
+  $('miss').innerHTML=G.miss.map(it=>`<li><b>${it.f}</b>${it.eq?` in ${[...it.eq[0]].join(' + ')} ${it.eq[2]} ${[...it.eq[1]].join(' + ')}`:''}: ${why(it)}</li>`).join('');
+  $('swap').textContent=S.mode==='pairs'?'Try Strong or weak':'Try Conjugate pairs';
+  $('win').hidden=false;$('again').focus();hud();
+}
+function setMode(m){if(G)stop();G=null;S.mode=m;for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===m);
+  bins();$('field').querySelectorAll('.tok,.pop,.tbar').forEach(x=>x.remove());$('ready').hidden=false;$('eqbox').hidden=true;$('startBtn').textContent='Start';
+  $('readyText').textContent=m==='pairs'?'Press Start. Sort each falling species using the equation shown above the field. Tap a box, or press the keys 1 to 4.':'Press Start. Sort each falling species as a strong or weak acid or base. Tap a box, or press the keys 1 to 4.';
+  hud();window.claude?.hot?.snapshot?.(()=>({mode:S.mode}))}
+
+$('bins').addEventListener('click',e=>{const b=e.target.closest('.bin');if(b&&G&&!G.lock&&!G.over)resolve(b.dataset.k)});
+$('startBtn').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('swap').addEventListener('click',()=>{$('win').hidden=true;setMode(S.mode==='pairs'?'strength':'pairs')});
+$('closeWin').addEventListener('click',()=>{$('win').hidden=true;$('ready').hidden=false});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.mode)});
+document.addEventListener('keydown',e=>{
+  if(!$('win').hidden){if(e.key==='Escape'){$('win').hidden=true;$('ready').hidden=false}return}
+  if(/^[1-4]$/.test(e.key)&&G&&!G.lock&&!G.over){const b=$('bins').children[+e.key-1];if(b)resolve(b.dataset.k)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.over&&!G.lock){G.pausedAt=performance.now()}else if(G&&G.pausedAt){G.t0+=performance.now()-G.pausedAt;G.pausedAt=0}});
+window.__ab={EQ,ST,G:()=>G};
+
+const boot=d=>{if(d&&(d.mode==='pairs'||d.mode==='strength'))S.mode=d.mode;setMode(S.mode)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
