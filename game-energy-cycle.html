@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy Cycle Puzzle</title>
+<meta name="claude:search" content="A Hess's law puzzle game for IB DP Chemistry R 1.2. Students drag arrow directions and enthalpy values onto an energy cycle for a reaction, using enthalpies of formation or combustion, then calculate the enthalpy change. Three levels, a clock, points and saved best scores, in teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+sub{font-size:.66em;line-height:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · R 1.2 · Game</p>
+  <h1>Energy Cycle Puzzle</h1>
+  <p>Complete each Hess's law cycle: drag the arrows and the enthalpy values onto the two sides of the triangle, then work out ΔH for the reaction along the top.</p>
+</div></header>
+
+<style>
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+@media (max-width:720px){.levels{grid-template-columns:1fr}}
+.lv{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:126px}
+.lv:hover:not(:disabled){border-color:var(--sun)}
+.lv[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
+.lv:disabled{opacity:.55;cursor:not-allowed}
+.lv small{color:var(--mute);font-weight:600;font-size:13px}
+.lv b{font:700 20px/1.15 Fraunces,Georgia,serif}
+.lv span{font-size:14px;color:var(--mute)}
+.lv .best{margin-top:auto;font-weight:600;color:var(--ink)}
+.go{min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--sun);color:#1d1a10;font-weight:700;font-size:17px;margin-bottom:16px}
+</style>
+<main class="wrap">
+  <section id="menu">
+    <div class="levels" id="levels"></div>
+    <button class="go" id="startBtn">Start level 1</button>
+  </section>
+
+<style>
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.stat b.low{color:var(--bad)}
+.quit{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.clock{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.clock i{display:block;height:100%;background:var(--sun);width:100%;transition:width .25s linear}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.phead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;font-weight:600}
+.rxn{font:600 clamp(18px,3vw,23px)/1.35 Fraunces,Georgia,serif;margin:6px 0 2px}
+.hintline{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+</style>
+  <section id="game" hidden>
+    <div class="hud">
+      <div class="stat"><b id="time">4:00</b><span>Time left</span></div>
+      <div class="stat"><b id="pn">1/4</b><span>Cycle</span></div>
+      <div class="stat"><b id="pts">0</b><span>Points</span></div>
+      <div class="stat"><b id="lvN">1</b><span>Level</span></div>
+      <button class="quit" id="quitBtn">Quit level</button>
+    </div>
+    <div class="clock" aria-hidden="true"><i id="clockBar"></i></div>
+    <div class="card">
+      <div class="phead"><span id="pLab"></span><span id="pType"></span></div>
+      <p class="rxn" id="rxn"></p>
+      <p class="hintline" id="hintline"></p>
+
+<style>
+.cyc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px 8px;align-items:center;margin:8px 0 4px}
+.cyc svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cyc svg.bg line{stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.box{position:relative;z-index:1;background:var(--bg);border:2px solid var(--deep);border-radius:14px;padding:10px;text-align:center;font:600 clamp(14px,2.2vw,18px)/1.3 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.box small{display:block;font:600 12px/1.2 Inter,sans-serif;color:var(--mute);margin-bottom:3px}
+.topar{position:relative;z-index:1;text-align:center;font-weight:700}
+.topar .ar{font-size:30px;line-height:1;color:var(--deep)}
+:root[data-theme=dark] .topar .ar{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .topar .ar{color:var(--sun)}}
+.topar .q{display:inline-block;margin-top:2px;padding:3px 10px;border-radius:999px;background:var(--sun);color:#1d1a10;font-size:14.5px}
+.leg{position:relative;z-index:1;display:flex;gap:6px;align-items:stretch;justify-content:center}
+.leg.l{grid-column:1;grid-row:2}.leg.r{grid-column:3;grid-row:2}
+.bot{grid-column:1/4;grid-row:3;justify-self:center;width:min(100%,430px)}
+.slot{border:2.5px dashed var(--sun);border-radius:12px;background:color-mix(in srgb,var(--sun) 8%,var(--card));display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;color:var(--mute);font-size:13px;padding:6px;min-height:64px;transition:background .15s}
+.slot.arrow{width:62px;flex:none}
+.slot.val{flex:1;min-width:0}
+.slot.hot{background:color-mix(in srgb,var(--sun) 30%,var(--card))}
+.slot.filled{border-style:solid;border-color:var(--deep);color:var(--ink);background:var(--card);padding:4px}
+.slot.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.slot.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.slot .tile{box-shadow:none;border:0;background:transparent;cursor:pointer;width:100%;padding:2px}
+@media (max-width:600px){.cyc{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:8px 6px}.leg{flex-direction:column}.leg.r{flex-direction:column-reverse}.slot.arrow{width:100%;min-height:50px}.slot.val{min-height:70px}.slot .tile .e{font-size:13px}.box{padding:8px 6px}.topar .q{font-size:12.5px;padding:3px 7px}}
+</style>
+      <div class="cyc" id="cyc">
+        <svg class="bg" id="bgLines" aria-hidden="true"></svg>
+        <div class="box" id="boxL" style="grid-column:1;grid-row:1"></div>
+        <div class="topar" style="grid-column:2;grid-row:1"><div class="ar">⟶</div><span class="q" id="topQ">ΔH = ?</span></div>
+        <div class="box" id="boxR" style="grid-column:3;grid-row:1"></div>
+        <div class="leg l"><div class="slot arrow" data-slot="aL" role="button" tabindex="0" aria-label="Arrow slot, left side">arrow</div><div class="slot val" data-slot="vL" role="button" tabindex="0" aria-label="Enthalpy slot, left side">ΔH</div></div>
+        <div class="leg r"><div class="slot val" data-slot="vR" role="button" tabindex="0" aria-label="Enthalpy slot, right side">ΔH</div><div class="slot arrow" data-slot="aR" role="button" tabindex="0" aria-label="Arrow slot, right side">arrow</div></div>
+        <div class="box bot" id="boxB"></div>
+      </div>
+
+<style>
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:12px;border-radius:14px;background:var(--soft);min-height:72px}
+.tray p{margin:0;width:100%;font-size:13px;font-weight:600;color:var(--mute)}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;font-weight:600;min-height:48px;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;box-shadow:0 4px 10px -8px rgba(10,58,64,.6)}
+.tile.ar{font-size:28px;width:56px}
+.tile .e{font-size:14.5px}
+.tile .s{font-size:12.5px;color:var(--mute)}
+.tile.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.tile.ghost{position:fixed;z-index:20;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) scale(1.05)}
+.tile.used{display:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.acts[hidden]{display:none}
+.btn{min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.ghostb{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.calc{margin-top:16px;padding:14px;border-radius:14px;border:2px solid var(--sun);background:color-mix(in srgb,var(--sun) 8%,var(--card))}
+.calc[hidden]{display:none}
+.calc h3{font-size:19px;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opts button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 18px/1 Fraunces,Georgia,serif}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15.5px}
+.msg[hidden]{display:none}
+.msg.good{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+</style>
+      <div class="tray" id="tray" aria-label="Tiles to place"></div>
+      <div class="acts">
+        <button class="btn" id="checkBtn" disabled>Check cycle</button>
+        <button class="ghostb" id="clearBtn">Clear</button>
+      </div>
+      <div class="calc" id="calc" hidden>
+        <h3>Now calculate ΔH for the reaction</h3>
+        <div class="opts" id="opts"></div>
+      </div>
+      <p class="msg" id="msg" hidden aria-live="polite"></p>
+      <div class="acts" id="nextRow" hidden><button class="btn" id="nextBtn">Next cycle</button></div>
+    </div>
+  </section>
+
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.how ul{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how li{margin-bottom:4px}
+</style>
+  <details class="how"><summary>How to play, and Hess's law reminders</summary><ul>
+    <li>Drag a tile onto a dashed slot, or tap a tile and then tap the slot. Tap a placed tile to send it back.</li>
+    <li>Formation cycles: the elements sit at the bottom, and both arrows point up from the elements. ΔH<sub>r</sub> = ΣΔH<sub>f</sub>(products) − ΣΔH<sub>f</sub>(reactants).</li>
+    <li>Combustion cycles: the combustion products sit at the bottom, and both arrows point down to them. ΔH<sub>r</sub> = ΣΔH<sub>c</sub>(reactants) − ΣΔH<sub>c</sub>(products).</li>
+    <li>Multiply each value by its coefficient. ΔH<sub>f</sub> of an element in its standard state is zero.</li>
+    <li>Scoring: 1 point for each correct slot and 2 points for the correct ΔH, so 6 points per cycle. When a level ends, you get 1 bonus point for every 10 seconds left. Score 70% to unlock the next level.</li>
+    <li>Values are typical data-table values in kJ mol<sup>−1</sup>, at 298 K.</li>
+  </ul></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.win[hidden]{display:none}
+.wbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:4px 0 10px}
+.stars .off{color:var(--line)}
+.wbox h2{font-size:30px;margin-bottom:4px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.unl{font-weight:700;color:var(--ok);margin:0 0 8px}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rev b{font-family:Fraunces,Georgia,serif}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="wbox">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">Level complete</h2>
+    <p id="winLine" style="margin:0;color:var(--mute)"></p>
+    <div class="res">
+      <div class="stat"><b id="wPts">0</b><span>Points</span></div>
+      <div class="stat"><b id="wOk">0</b><span>Correct</span></div>
+      <div class="stat"><b id="wBonus">0</b><span>Time bonus</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="unl" id="unl" hidden></p>
+    <p style="margin:0 0 6px;font-weight:600">Your cycles</p>
+    <ul class="rev" id="rev"></ul>
+    <div class="wacts">
+      <button class="btn" id="nextLv">Next level</button>
+      <button class="ghostb" id="again">Play again</button>
+      <button class="ghostb" id="toMenu">All levels</button>
+    </div>
+  </div>
+</div>
+<div id="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+<script>
+{
+// species: [coefficient, formula HTML, enthalpy value or null if not part of the sum]
+const s=(c,f,v)=>[c,f,v];
+const F=[ // enthalpy of formation cycles: bottom = elements, arrows up
+ {L:[s(1,'CH<sub>4</sub>(g)',-74.8),s(2,'O<sub>2</sub>(g)',0)],R:[s(1,'CO<sub>2</sub>(g)',-393.5),s(2,'H<sub>2</sub>O(l)',-285.8)],B:'C(s) + 2H<sub>2</sub>(g) + 2O<sub>2</sub>(g)'},
+ {L:[s(1,'C<sub>2</sub>H<sub>4</sub>(g)',52.3),s(1,'H<sub>2</sub>(g)',0)],R:[s(1,'C<sub>2</sub>H<sub>6</sub>(g)',-84.0)],B:'2C(s) + 3H<sub>2</sub>(g)'},
+ {L:[s(1,'CaCO<sub>3</sub>(s)',-1206.9)],R:[s(1,'CaO(s)',-635.1),s(1,'CO<sub>2</sub>(g)',-393.5)],B:'Ca(s) + C(s) + <sup>3</sup>⁄<sub>2</sub>O<sub>2</sub>(g)'},
+ {L:[s(4,'NH<sub>3</sub>(g)',-46.1),s(5,'O<sub>2</sub>(g)',0)],R:[s(4,'NO(g)',90.3),s(6,'H<sub>2</sub>O(g)',-241.8)],B:'2N<sub>2</sub>(g) + 6H<sub>2</sub>(g) + 5O<sub>2</sub>(g)'},
+ {L:[s(2,'SO<sub>2</sub>(g)',-296.8),s(1,'O<sub>2</sub>(g)',0)],R:[s(2,'SO<sub>3</sub>(g)',-395.7)],B:'2S(s) + 3O<sub>2</sub>(g)'},
+ {L:[s(1,'Fe<sub>2</sub>O<sub>3</sub>(s)',-824.2),s(2,'Al(s)',0)],R:[s(1,'Al<sub>2</sub>O<sub>3</sub>(s)',-1675.7),s(2,'Fe(s)',0)],B:'2Al(s) + 2Fe(s) + <sup>3</sup>⁄<sub>2</sub>O<sub>2</sub>(g)'},
+ {L:[s(1,'C<sub>2</sub>H<sub>5</sub>OH(l)',-277.0),s(3,'O<sub>2</sub>(g)',0)],R:[s(2,'CO<sub>2</sub>(g)',-393.5),s(3,'H<sub>2</sub>O(l)',-285.8)],B:'2C(s) + 3H<sub>2</sub>(g) + <sup>7</sup>⁄<sub>2</sub>O<sub>2</sub>(g)'}].map(p=>({...p,t:'f'}));
+const Cb=[ // enthalpy of combustion cycles: bottom = combustion products, arrows down
+ {L:[s(1,'C<sub>2</sub>H<sub>4</sub>(g)',-1411.0),s(1,'H<sub>2</sub>(g)',-285.8)],R:[s(1,'C<sub>2</sub>H<sub>6</sub>(g)',-1560.0)],B:'2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l)'},
+ {L:[s(1,'C(s)',-393.5),s(2,'H<sub>2</sub>(g)',-285.8)],R:[s(1,'CH<sub>4</sub>(g)',-890.3)],B:'CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)'},
+ {L:[s(2,'C(s)',-393.5),s(3,'H<sub>2</sub>(g)',-285.8),s(.5,'O<sub>2</sub>(g)',null)],R:[s(1,'C<sub>2</sub>H<sub>5</sub>OH(l)',-1367.0)],B:'2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l)'},
+ {L:[s(1,'C(s)',-393.5),s(.5,'O<sub>2</sub>(g)',null)],R:[s(1,'CO(g)',-283.0)],B:'CO<sub>2</sub>(g)'},
+ {L:[s(3,'C(s)',-393.5),s(4,'H<sub>2</sub>(g)',-285.8)],R:[s(1,'C<sub>3</sub>H<sub>8</sub>(g)',-2219.0)],B:'3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(l)'},
+ {L:[s(1,'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s)',-2803.0)],R:[s(2,'C<sub>2</sub>H<sub>5</sub>OH(l)',-1367.0),s(2,'CO<sub>2</sub>(g)',null)],B:'6CO<sub>2</sub>(g) + 6H<sub>2</sub>O(l)'}].map(p=>({...p,t:'c'}));
+const LV=[
+ {name:'Formation cycles',about:'Enthalpies of formation, with hints',pool:()=>F,n:4,secs:240,hint:true,sums:true},
+ {name:'Combustion cycles',about:'Enthalpies of combustion, with hints',pool:()=>Cb,n:4,secs:240,hint:true,sums:true},
+ {name:'Mixed cycles',about:'Both kinds, no hints, no sums on the tiles',pool:()=>[...F,...Cb],n:5,secs:300,hint:false,sums:false}];
+const KEY='game-energy-cycle-v1',PASS=.7;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const fmtT=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const r1=x=>Math.round(x*10)/10;
+const sg=v=>v===0?'0':(v>0?'+':'−')+Math.abs(v).toFixed(1);
+const cf=c=>c===1?'':c===.5?'½':String(c);
+const side=list=>list.map(([c,f])=>cf(c)+f).join(' + ');
+const terms=(list,drop=-1)=>{const ls=list.filter(x=>x[2]!==null),many=ls.length>1;return ls.map(([c,,v],i)=>{const one=c===1||i===drop;return one?(many&&v<0?'('+sg(v)+')':sg(v)):c+'('+sg(v)+')'})};
+const sum=(list,drop=-1)=>r1(list.filter(x=>x[2]!==null).reduce((a,[c,,v],i)=>a+(i===drop?1:c)*v,0));
+
+function answerOf(p){const L=sum(p.L),R=sum(p.R);return p.t==='f'?r1(R-L):r1(L-R)}
+function build(p,lv){
+  const L=sum(p.L),R=sum(p.R),show=LV[lv].sums;
+  const tile=(id,list,drop,neg)=>{const t=terms(list,drop),v=neg?-sum(list,drop):sum(list,drop);
+    const e=neg?'−['+t.join(' + ')+']':t.join(' + ');return{id,k:'v',e,v:r1(v),html:`<span class="e">${e}</span>${show?`<span class="s">= ${sg(r1(v))} kJ</span>`:''}`}};
+  const tiles=[tile('L',p.L),tile('R',p.R)];
+  const multi=(list)=>list.findIndex(x=>x[2]!==null&&x[0]>1&&x[2]!==0);
+  const dl=multi(p.L),dr=multi(p.R);
+  if(dl>=0)tiles.push(tile('xL',p.L,dl));
+  if(dr>=0)tiles.push(tile('xR',p.R,dr));
+  tiles.push(tile('nL',p.L,-1,true));tiles.push(tile('nR',p.R,-1,true));
+  const seen=new Set(),uniq=[];for(const t of tiles){if(!seen.has(t.e)&&!(t.v===0&&t.id!=='L'&&t.id!=='R')){seen.add(t.e);uniq.push(t)}}
+  const keep=uniq.filter(t=>t.id==='L'||t.id==='R');
+  const extra=shuffle(uniq.filter(t=>t.id!=='L'&&t.id!=='R')).slice(0,3);
+  const ans=answerOf(p);
+  const wrong=[r1(-ans),r1(L+R)];  // sign reversed; added instead of subtracted
+  if(dl>=0)wrong.push(p.t==='f'?r1(R-sum(p.L,dl)):r1(sum(p.L,dl)-R));
+  if(dr>=0)wrong.push(p.t==='f'?r1(sum(p.R,dr)-L):r1(L-sum(p.R,dr)));
+  wrong.push(r1(ans*2),r1(ans+100));
+  const opts=[ans];for(const w of wrong){if(opts.length>=4)break;if(!opts.includes(w)&&w!==0)opts.push(w)}
+  return{tiles:shuffle([...keep,...extra,{id:'up1',k:'a',d:'up',html:'↑'},{id:'up2',k:'a',d:'up',html:'↑'},{id:'dn1',k:'a',d:'down',html:'↓'},{id:'dn2',k:'a',d:'down',html:'↓'}]),opts:shuffle(opts),ans};
+}
+
+let sel=0,G=null,picked=null;
+function menu(){
+  const d=load(),un=d.unlocked||1;
+  $('levels').innerHTML=LV.map((l,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===sel}" ${i+1>un?'disabled':''}><small>Level ${i+1}${i+1>un?' · locked':''}</small><b>${l.name}</b><span>${l.about} · ${l.n} cycles · ${fmtT(l.secs)}</span><span class="best">${d['best'+i]!==undefined?'Best: '+d['best'+i]+' points':(i+1>un?'Score 70% on level '+i+' to unlock':'Not played yet')}</span></button>`).join('');
+  $('startBtn').textContent=`Start level ${sel+1}`;
+}
+function start(i){
+  sel=i;const l=LV[i];
+  G={lv:i,ps:shuffle(l.pool().slice()).slice(0,l.n),k:-1,pts:0,ok:0,total:0,left:l.secs,log:[],over:false,paused:false};
+  $('menu').hidden=true;$('game').hidden=false;$('win').hidden=true;$('lvN').textContent=i+1;
+  let last=Date.now();clearInterval(G.tick);
+  G.tick=setInterval(()=>{if(G.paused||G.over){last=Date.now();return}const n=Date.now();G.left-=(n-last)/1000;last=n;showTime();if(G.left<=0)end(true)},200);
+  next();window.claude?.hot?.snapshot?.(()=>({sel}));
+  if(innerWidth<760)$('game').scrollIntoView({block:'start'});
+}
+function showTime(){const x=Math.max(0,Math.ceil(G.left));$('time').textContent=fmtT(x);$('time').classList.toggle('low',x<=20);$('clockBar').style.width=Math.max(0,G.left/LV[G.lv].secs*100)+'%'}
+function next(){
+  G.k++;if(G.k>=G.ps.length)return end(false);
+  const p=G.ps[G.k];G.p=p;G.b=build(p,G.lv);G.place={aL:null,vL:null,aR:null,vR:null};G.stage=0;G.paused=false;picked=null;
+  $('pn').textContent=`${G.k+1}/${G.ps.length}`;$('pLab').textContent=`Cycle ${G.k+1} of ${G.ps.length}`;
+  $('pType').textContent=LV[G.lv].hint?(p.t==='f'?'Using enthalpies of formation':'Using enthalpies of combustion'):'';
+  $('rxn').innerHTML=side(p.L)+' → '+side(p.R);
+  const hint=p.t==='f'?'ΔH<sub>f</sub> values, kJ mol<sup>−1</sup>: ':'ΔH<sub>c</sub> values, kJ mol<sup>−1</sup>: ';
+  const data=[...p.L,...p.R].filter(x=>x[2]!==null&&!(p.t==='f'&&x[2]===0)).map(([,f,v])=>`${f.replace(/\((s|l|g|aq)\)$/,'')} ${sg(v)}`);
+  $('hintline').innerHTML=hint+data.join(' · ')+(p.t==='f'?' · elements 0':'')+(LV[G.lv].hint?'':' <br>Decide which kind of cycle this is from the bottom box.');
+  $('boxL').innerHTML='<small>Reactants</small>'+side(p.L);$('boxR').innerHTML='<small>Products</small>'+side(p.R);
+  $('boxB').innerHTML=`<small>${LV[G.lv].hint?(p.t==='f'?'Elements in their standard states':'Combustion products (O<sub>2</sub> added to both routes)'):'Bottom of the cycle'}</small>`+p.B;
+  $('topQ').textContent='ΔH = ?';
+  $('calc').hidden=true;$('msg').hidden=true;$('nextRow').hidden=true;$('checkBtn').hidden=false;$('clearBtn').hidden=false;
+  draw();showTime();$('pts').textContent=G.pts;requestAnimationFrame(lines);
+}
+function tileById(id){return G.b.tiles.find(t=>t.id===id)}
+function draw(){
+  const used=new Set(Object.values(G.place).filter(Boolean));
+  $('tray').innerHTML='<p>Tiles: drag onto a dashed slot, or tap a tile then a slot</p>'+G.b.tiles.map(t=>`<button class="tile${t.k==='a'?' ar':''}${used.has(t.id)?' used':''}${picked===t.id?' sel':''}" data-t="${t.id}" aria-label="${t.k==='a'?'Arrow '+t.d:'Value '+t.e}">${t.html}</button>`).join('');
+  for(const el of document.querySelectorAll('.slot')){const k=el.dataset.slot,id=G.place[k];
+    el.classList.toggle('filled',!!id);el.classList.remove('right','wrong','hot');
+    el.innerHTML=id?`<button class="tile${k[0]==='a'?' ar':''}" data-back="${k}" aria-label="Remove this tile">${tileById(id).html}</button>`:(k[0]==='a'?'arrow':'ΔH');}
+  $('checkBtn').disabled=!Object.values(G.place).every(Boolean)||G.stage>0;
+  if(G.stage>0)markSlots();
+}
+function put(slot,id){
+  if(G.stage>0)return;const t=tileById(id);if(!t)return;
+  if((slot[0]==='a')!==(t.k==='a')){say(slot[0]==='a'?'That slot needs an arrow tile: ↑ or ↓.':'That slot needs an enthalpy value tile.',false);return}
+  for(const k in G.place)if(G.place[k]===id)G.place[k]=null;
+  G.place[slot]=id;picked=null;$('msg').hidden=true;draw();
+}
+function lines(){
+  const c=$('cyc').getBoundingClientRect(),m=el=>{const r=el.getBoundingClientRect();return[r.left-c.left+r.width/2,r.top-c.top+r.height/2]};
+  const L=m($('boxL')),R=m($('boxR')),B=m($('boxB'));
+  $('bgLines').setAttribute('viewBox',`0 0 ${c.width} ${c.height}`);
+  $('bgLines').innerHTML=`<line x1="${L[0]}" y1="${L[1]}" x2="${B[0]}" y2="${B[1]}"/><line x1="${R[0]}" y1="${R[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
+}
+function correct(){const d=G.p.t==='f'?'up':'down';return{aL:d,aR:d,vL:'L',vR:'R'}}
+function markSlots(){const c=correct();for(const el of document.querySelectorAll('.slot')){const k=el.dataset.slot,t=tileById(G.place[k]);const ok=k[0]==='a'?t&&t.d===c[k]:G.place[k]===c[k];el.classList.add(ok?'right':'wrong')}}
+function check(){
+  if(G.stage>0)return;const c=correct();let ok=0;
+  for(const k in c){const t=tileById(G.place[k]);if(k[0]==='a'?t&&t.d===c[k]:G.place[k]===c[k])ok++}
+  G.stage=1;G.slotOk=ok;G.pts+=ok;G.ok+=ok;G.total+=4;$('pts').textContent=G.pts;draw();
+  const fix=ok===4?'':(' '+(G.p.t==='f'?'In a formation cycle both arrows point up, from the elements to each side.':'In a combustion cycle both arrows point down, from each side to the combustion products.')+' The correct values are '+tileById('L').e+' on the reactant side and '+tileById('R').e+' on the product side.');
+  say(ok===4?'<b>Cycle complete!</b> +4 points.':`${ok} of 4 slots correct (+${ok}).${fix}`,ok===4);
+  $('checkBtn').hidden=true;$('clearBtn').hidden=true;
+  $('opts').innerHTML=G.b.opts.map(v=>`<button data-v="${v}">${sg(v)} kJ</button>`).join('');$('calc').hidden=false;
+  $('opts').querySelector('button').focus({preventScroll:true});
+}
+function pickAns(v){
+  if(G.stage!==1)return;G.stage=2;G.paused=true;const ok=v===G.b.ans;if(ok){G.pts+=2;G.ok+=2}G.total+=2;$('pts').textContent=G.pts;
+  for(const b of $('opts').children){const x=+b.dataset.v;b.disabled=true;if(x===G.b.ans)b.classList.add('right');else if(x===v)b.classList.add('wrong')}
+  const p=G.p,L=sum(p.L),R=sum(p.R);
+  const work=p.t==='f'?`ΔH = ΣΔH<sub>f</sub>(products) − ΣΔH<sub>f</sub>(reactants) = (${sg(R)}) − (${sg(L)}) = <b>${sg(G.b.ans)} kJ</b>`:`ΔH = ΣΔH<sub>c</sub>(reactants) − ΣΔH<sub>c</sub>(products) = (${sg(L)}) − (${sg(R)}) = <b>${sg(G.b.ans)} kJ</b>`;
+  $('msg').innerHTML=(ok?'<b>Correct! +2 points.</b> ':'Not quite. ')+work;$('msg').className='msg'+(ok?' good':'');$('msg').hidden=false;
+  $('topQ').innerHTML='ΔH = '+sg(G.b.ans)+' kJ';
+  G.log.push({p,ok:G.slotOk+(ok?2:0),ans:G.b.ans});
+  $('nextBtn').textContent=G.k+1<G.ps.length?'Next cycle':'See results';$('nextRow').hidden=false;$('nextBtn').focus({preventScroll:true});
+}
+function say(h,good){$('msg').innerHTML=h;$('msg').className='msg'+(good?' good':'');$('msg').hidden=false}
+function end(timeout){
+  if(G.over)return;G.over=true;clearInterval(G.tick);
+  if(G.stage===1){G.total+=2;G.log.push({p:G.p,ok:G.slotOk,ans:G.b.ans})}
+  for(let k=G.stage===0?G.k:G.k+1;k<G.ps.length;k++){G.total+=6;G.log.push({p:G.ps[k],ok:0,ans:answerOf(G.ps[k]),skip:true})}
+  const bonus=timeout?0:Math.floor(Math.max(0,G.left)/10);G.pts+=bonus;
+  const frac=G.total?G.ok/G.total:0,st=frac>=.95?3:frac>=PASS?2:frac>0?1:0;
+  const d=load(),bk='best'+G.lv;if(d[bk]===undefined||G.pts>d[bk])d[bk]=G.pts;
+  let newly=false;if(frac>=PASS&&G.lv+1<LV.length&&(d.unlocked||1)<G.lv+2){d.unlocked=G.lv+2;newly=true}
+  store(d);
+  $('winT').textContent=timeout?"Time's up!":'Level complete';$('winLine').textContent=`Level ${G.lv+1}: ${LV[G.lv].name}`;
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');$('stars').setAttribute('aria-label',st+' out of 3 stars');
+  $('wPts').textContent=G.pts;$('wOk').textContent=`${G.ok}/${G.total}`;$('wBonus').textContent='+'+bonus;$('wBest').textContent=d[bk];
+  const need=G.lv+1<LV.length&&(d.unlocked||1)<G.lv+2;
+  $('unl').hidden=!(newly||need);$('unl').style.color=newly?'':'var(--mute)';
+  $('unl').textContent=newly?`Level ${G.lv+2} unlocked: ${LV[G.lv+1].name}!`:need?`Score 70% (${Math.ceil(G.total*PASS)} of ${G.total}) to unlock level ${G.lv+2}.`:'';
+  $('rev').innerHTML=G.log.map(x=>`<li><b>${side(x.p.L)} → ${side(x.p.R)}</b><br>ΔH = ${sg(x.ans)} kJ · ${x.skip?'not reached':x.ok+' of 6 points'}</li>`).join('');
+  const canNext=G.lv+1<LV.length&&(d.unlocked||1)>=G.lv+2;$('nextLv').hidden=!canNext;if(canNext)$('nextLv').textContent=`Level ${G.lv+2}: ${LV[G.lv+1].name}`;
+  $('win').hidden=false;(canNext?$('nextLv'):$('again')).focus();
+}
+function toMenu(){if(G){clearInterval(G.tick);G.over=true}$('win').hidden=true;$('game').hidden=true;$('menu').hidden=false;menu()}
+
+/* drag and tap */
+let drag=null;
+function slotAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('.slot')}
+$('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('.tile');if(!b||!G||G.stage>0)return;
+  drag={id:b.dataset.t,x:e.clientX,y:e.clientY,moved:false,src:b};b.setPointerCapture?.(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)>8){drag.moved=true;const g=drag.src.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.appendChild(g);drag.g=g}
+  if(drag.moved){e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+    document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));const s=slotAt(e.clientX,e.clientY);if(s)s.classList.add('hot')}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+  if(d.moved){d.g.remove();document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));const s=slotAt(e.clientX,e.clientY);if(s)put(s.dataset.slot,d.id)}
+  else{picked=picked===d.id?null:d.id;draw();if(picked)$('sr').textContent='Tile selected. Now tap a slot.'}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+$('cyc').addEventListener('click',e=>{if(!G||G.stage>0)return;const back=e.target.closest('[data-back]');
+  if(back){G.place[back.dataset.back]=null;draw();return}
+  const s=e.target.closest('.slot');if(s&&picked)put(s.dataset.slot,picked)});
+$('cyc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('slot')&&picked){e.preventDefault();put(e.target.dataset.slot,picked)}});
+$('tray').addEventListener('keydown',e=>{const b=e.target.closest('.tile');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();picked=picked===b.dataset.t?null:b.dataset.t;draw();const nb=$('tray').querySelector(`[data-t="${b.dataset.t}"]`);nb&&nb.focus()}});
+$('checkBtn').addEventListener('click',check);
+$('clearBtn').addEventListener('click',()=>{if(!G||G.stage>0)return;for(const k in G.place)G.place[k]=null;picked=null;$('msg').hidden=true;draw()});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickAns(+b.dataset.v)});
+$('nextBtn').addEventListener('click',next);
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;sel=+b.dataset.i;menu()});
+$('startBtn').addEventListener('click',()=>start(sel));
+$('quitBtn').addEventListener('click',toMenu);
+$('again').addEventListener('click',()=>start(G.lv));
+$('nextLv').addEventListener('click',()=>start(G.lv+1));
+$('toMenu').addEventListener('click',toMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('win').hidden)toMenu()});
+const ro=new ResizeObserver(()=>{if(G&&!$('game').hidden)lines()});ro.observe($('cyc'));
+window.__ec={F,Cb,answerOf,build,G:()=>G};
+
+const boot=d=>{const un=load().unlocked||1;if(d&&Number.isInteger(d.sel)&&d.sel>=0&&d.sel<un)sel=d.sel;menu()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
