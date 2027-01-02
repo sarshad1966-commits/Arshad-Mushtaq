@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balance It</title>
+<meta name="claude:search" content="An equation balancing game for IB DP Chemistry S 1.4 and R 2.1. Students set the coefficients of chemical equations against the clock, with a live atom counter, one point per correct coefficient and four levels that unlock as they improve, from simple syntheses to combustion and redox equations. Teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0c1f22);--card:light-dark(#fffdf7,#13302f);--ink:light-dark(#10302f,#eef3ef);--mute:light-dark(#5d6b68,#a9bab6);--deep:#0a3a40;--sun:#f2b541;--ok:light-dark(#1f7a4d,#5cd39a);--bad:light-dark(#b23a2e,#ff8a7a);--line:light-dark(#e3dccb,#24474a);--soft:light-dark(#efe9da,#183a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+sub{font-size:.62em;line-height:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:26px 0 22px;background-image:radial-gradient(circle at 90% 20%,rgba(242,181,65,.25),transparent 40%)}
+.top .sub{margin:0 0 6px;color:#f7d890;font-size:14px;font-weight:600}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{margin:8px 0 0;max-width:64ch;color:#d9ebe8}
+</style>
+<header class="top"><div class="wrap">
+  <p class="sub">IB DP Chemistry · S 1.4 and R 2.1 · Game</p>
+  <h1>Balance It</h1>
+  <p>Set the coefficients so that every element has the same number of atoms on both sides. Beat the clock, score a point for every correct coefficient and unlock harder levels.</p>
+</div></header>
+
+<style>
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+@media (max-width:820px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.levels{grid-template-columns:1fr}}
+.lv{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.lv:hover:not(:disabled){border-color:var(--sun)}
+.lv[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
+.lv:disabled{opacity:.55;cursor:not-allowed}
+.lv small{color:var(--mute);font-weight:600;font-size:13px}
+.lv b{font:700 20px/1.15 Fraunces,Georgia,serif}
+.lv span{font-size:14px;color:var(--mute)}
+.lv .best{margin-top:auto;font-weight:600;color:var(--ink)}
+.startrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.go{min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--sun);color:#1d1a10;font-weight:700;font-size:17px}
+.tog{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--deep)}
+.tog small{color:var(--mute);font-weight:500}
+</style>
+<main class="wrap">
+  <section id="menu">
+    <div class="levels" id="levels"></div>
+    <div class="startrow">
+      <button class="go" id="startBtn">Start level 1</button>
+      <label class="tog"><input type="checkbox" id="counterOn" checked> Show the atom counter <small>(turn it off for +1 bonus point per perfect equation)</small></label>
+    </div>
+  </section>
+
+<style>
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:84px}
+.stat b{display:block;font:700 22px/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.stat b.low{color:var(--bad)}
+.quit{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.clock{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.clock i{display:block;height:100%;background:var(--sun);width:100%;transition:width .25s linear}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.eqhead{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;padding:10px 0 6px}
+.sp{display:flex;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:4px 8px 4px 4px}
+.sp.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.sp.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.co{display:flex;flex-direction:column;align-items:center}
+.co button{width:40px;height:30px;border:0;background:var(--soft);font-weight:700;font-size:18px;line-height:1;border-radius:9px}
+.co button:disabled{opacity:.35;cursor:default}
+.co output{font:700 24px/1.25 Fraunces,Georgia,serif;min-width:2ch;text-align:center;color:var(--deep)}
+:root[data-theme=dark] .co output{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .co output{color:var(--sun)}}
+.fm{font:600 clamp(20px,3.4vw,26px)/1 Fraunces,Georgia,serif;white-space:nowrap}
+.op{font:700 22px/1 Inter,sans-serif;color:var(--mute);padding:0 2px}
+.fix{font-size:13px;color:var(--mute);font-weight:600;display:block;text-align:center;margin-top:2px;min-height:1.2em}
+</style>
+  <section id="game" hidden>
+    <div class="hud">
+      <div class="stat"><b id="time">1:30</b><span>Time left</span></div>
+      <div class="stat"><b id="qn">1/5</b><span>Equation</span></div>
+      <div class="stat"><b id="pts">0</b><span>Points</span></div>
+      <div class="stat"><b id="lvName">1</b><span>Level</span></div>
+      <button class="quit" id="quitBtn">Quit level</button>
+    </div>
+    <div class="clock" aria-hidden="true"><i id="clockBar"></i></div>
+    <div class="card">
+      <div class="eqhead"><span id="eqLab"></span><span id="eqType"></span></div>
+      <div class="eq" id="eq"></div>
+
+<style>
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:14px 0 4px}
+.tally[hidden],.tcap[hidden]{display:none}
+.tcap{margin:14px 0 -6px;font-size:13px;font-weight:600;color:var(--mute)}
+.el{border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600}
+.el b{font-family:Fraunces,Georgia,serif;font-size:19px}
+.el.eq0{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.el.ne{border-color:var(--sun)}
+.el span{font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--deep);color:#fff;font-weight:700}
+.ghost{min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15.5px}
+.msg[hidden]{display:none}
+.msg.good{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.msg b{font-family:Fraunces,Georgia,serif}
+</style>
+      <p class="tcap" id="tcap">Atom counter: reactants | products</p>
+      <div class="tally" id="tally" aria-label="Atom counter: reactants and products"></div>
+      <div class="acts">
+        <button class="btn" id="checkBtn">Check</button>
+        <button class="ghost" id="resetBtn">Reset to 1</button>
+      </div>
+      <p class="msg" id="msg" hidden aria-live="polite"></p>
+    </div>
+  </section>
+
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;margin:0 0 40px}
+.how summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
+.how ul{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how li{margin-bottom:4px}
+</style>
+  <details class="how"><summary>How to play and score</summary><ul>
+    <li>Use + and − above each formula to set its coefficient. Never change a formula itself, only the number in front of it.</li>
+    <li>Give the lowest whole-number ratio. A coefficient of 1 is left at 1.</li>
+    <li>Each correct coefficient scores 1 point. When a level ends, you get 1 bonus point for every 10 seconds left on the clock.</li>
+    <li>With the atom counter off, every perfect equation earns 1 extra point.</li>
+    <li>Score 70% of the coefficients correct to unlock the next level.</li>
+    <li>Tip: balance elements that appear only once on each side first. Leave H and O until last, and O<sub>2</sub> very last in combustion.</li>
+  </ul></details>
+</main>
+
+<style>
+.win{position:fixed;inset:0;background:rgba(6,24,27,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.win[hidden]{display:none}
+.box{background:var(--card);color:var(--ink);border-radius:18px;max-width:600px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.stars{font-size:40px;letter-spacing:6px;color:var(--sun);line-height:1;margin:4px 0 10px}
+.stars .off{color:var(--line)}
+.box h2{font-size:30px;margin-bottom:4px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.res .stat{flex:1}
+.unl{font-weight:700;color:var(--ok);margin:0 0 8px}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px;display:flex;gap:10px;align-items:baseline}
+.rev .t{font-weight:700;flex:none;width:3.2em}
+.rev .t.ok{color:var(--ok)}.rev .t.no{color:var(--bad)}
+.rev .f{font-family:Fraunces,Georgia,serif}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="box">
+    <div class="stars" id="stars"></div>
+    <h2 id="winT">Level complete</h2>
+    <p id="winLine" style="margin:0;color:var(--mute)"></p>
+    <div class="res">
+      <div class="stat"><b id="wPts">0</b><span>Points</span></div>
+      <div class="stat"><b id="wCo">0</b><span>Coefficients correct</span></div>
+      <div class="stat"><b id="wBonus">0</b><span>Time bonus</span></div>
+      <div class="stat"><b id="wBest">–</b><span>Your best</span></div>
+    </div>
+    <p class="unl" id="unl" hidden></p>
+    <p style="margin:0 0 6px;font-weight:600">The balanced equations</p>
+    <ul class="rev" id="rev"></ul>
+    <div class="wacts">
+      <button class="btn" id="nextLv">Next level</button>
+      <button class="ghost" id="again">Play again</button>
+      <button class="ghost" id="toMenu">All levels</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+// each equation: [reactants, products, lowest whole-number coefficients (reactants then products), type]
+const LV=[
+ {name:'Warm-up',about:'Simple syntheses and displacements',secs:90,eqs:[
+  [['H2','O2'],['H2O'],[2,1,2],'Synthesis'],[['N2','H2'],['NH3'],[1,3,2],'Synthesis'],[['Mg','O2'],['MgO'],[2,1,2],'Synthesis'],
+  [['Na','Cl2'],['NaCl'],[2,1,2],'Synthesis'],[['H2','Cl2'],['HCl'],[1,1,2],'Synthesis'],[['K','H2O'],['KOH','H2'],[2,2,2,1],'Metal and water'],
+  [['CaCO3'],['CaO','CO2'],[1,1,1],'Decomposition'],[['Zn','HCl'],['ZnCl2','H2'],[1,2,1,1],'Metal and acid'],
+  [['Na','H2O'],['NaOH','H2'],[2,2,2,1],'Metal and water'],[['Fe','S'],['FeS'],[1,1,1],'Synthesis']]},
+ {name:'Combustion and acids',about:'Hydrocarbons burning, neutralization',secs:120,eqs:[
+  [['CH4','O2'],['CO2','H2O'],[1,2,1,2],'Combustion'],[['C3H8','O2'],['CO2','H2O'],[1,5,3,4],'Combustion'],
+  [['C2H5OH','O2'],['CO2','H2O'],[1,3,2,3],'Combustion'],[['C2H4','O2'],['CO2','H2O'],[1,3,2,2],'Combustion'],
+  [['NaOH','H2SO4'],['Na2SO4','H2O'],[2,1,1,2],'Neutralization'],[['CaCO3','HCl'],['CaCl2','H2O','CO2'],[1,2,1,1,1],'Carbonate and acid'],
+  [['Mg','HCl'],['MgCl2','H2'],[1,2,1,1],'Metal and acid'],[['Al','O2'],['Al2O3'],[4,3,2],'Synthesis'],
+  [['CuO','HNO3'],['Cu(NO3)2','H2O'],[1,2,1,1],'Metal oxide and acid'],[['Ca(OH)2','HCl'],['CaCl2','H2O'],[1,2,1,2],'Neutralization']]},
+ {name:'Tricky ratios',about:'Odd numbers and bigger coefficients',secs:150,eqs:[
+  [['C2H6','O2'],['CO2','H2O'],[2,7,4,6],'Combustion'],[['C4H10','O2'],['CO2','H2O'],[2,13,8,10],'Combustion'],
+  [['Fe2O3','CO'],['Fe','CO2'],[1,3,2,3],'Redox'],[['Al','HCl'],['AlCl3','H2'],[2,6,2,3],'Metal and acid'],
+  [['Fe','Cl2'],['FeCl3'],[2,3,2],'Synthesis'],[['NH3','O2'],['NO','H2O'],[4,5,4,6],'Redox'],
+  [['Al','CuSO4'],['Al2(SO4)3','Cu'],[2,3,1,3],'Displacement'],[['C6H14','O2'],['CO2','H2O'],[2,19,12,14],'Combustion'],
+  [['Pb(NO3)2'],['PbO','NO2','O2'],[2,2,4,1],'Decomposition'],[['Fe3O4','H2'],['Fe','H2O'],[1,4,3,4],'Redox']]},
+ {name:'Challenge',about:'Polyatomic ions and redox',secs:180,eqs:[
+  [['Ca3(PO4)2','H2SO4'],['CaSO4','H3PO4'],[1,3,3,2],'Acid and salt'],[['(NH4)2SO4','NaOH'],['Na2SO4','NH3','H2O'],[1,2,1,2,2],'Ammonium salt and alkali'],
+  [['C6H12O6','O2'],['CO2','H2O'],[1,6,6,6],'Respiration'],[['Al2(SO4)3','Ca(OH)2'],['Al(OH)3','CaSO4'],[1,3,2,3],'Precipitation'],
+  [['Cu','HNO3'],['Cu(NO3)2','NO','H2O'],[3,8,3,2,4],'Redox'],[['FeS2','O2'],['Fe2O3','SO2'],[4,11,2,8],'Roasting'],
+  [['C8H18','O2'],['CO2','H2O'],[2,25,16,18],'Combustion'],[['KClO3'],['KCl','O2'],[2,2,3],'Decomposition'],
+  [['NaHCO3'],['Na2CO3','CO2','H2O'],[2,1,1,1],'Thermal decomposition'],[['Mg3N2','H2O'],['Mg(OH)2','NH3'],[1,6,3,2],'Hydrolysis'],
+  [['P4','O2'],['P4O10'],[1,5,1],'Synthesis']]}];
+const PER=5,PASS=.7,KEY='game-balance-it-v1',MAXC=30;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const store=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const fh=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+function atoms(f){
+  const st=[{}],re=/([A-Z][a-z]?|\(|\)|\d+)/g;let m,last=null;
+  while((m=re.exec(f))){const t=m[1];
+    if(t==='('){st.push({});last=null}
+    else if(t===')'){last=st.pop();const top=st[st.length-1];last._g=1;for(const k in last)if(k!=='_g')top[k]=(top[k]||0)+last[k]}
+    else if(/^\d+$/.test(t)){const n=+t,top=st[st.length-1];if(last&&last._g){for(const k in last)if(k!=='_g')top[k]+=last[k]*(n-1)}else if(last)top[last]+=n-1;last=null}
+    else{const top=st[st.length-1];top[t]=(top[t]||0)+1;last=t}}
+  return st[0];
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function sideCount(list,co){const out={};list.forEach((f,i)=>{const a=atoms(f);for(const k in a)out[k]=(out[k]||0)+a[k]*co[i]});return out}
+function balanced(eq,co){const L=sideCount(eq[0],co.slice(0,eq[0].length)),R=sideCount(eq[1],co.slice(eq[0].length));const ks=new Set([...Object.keys(L),...Object.keys(R)]);for(const k of ks)if((L[k]||0)!==(R[k]||0))return false;return true}
+window.__bal={LV,balanced,atoms};
+
+let sel=0,G=null;
+function menu(){
+  const d=load(),un=d.unlocked||1;
+  $('levels').innerHTML=LV.map((l,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===sel}" ${i+1>un?'disabled':''}><small>Level ${i+1}${i+1>un?' · locked':''}</small><b>${l.name}</b><span>${l.about} · ${PER} equations · ${fmtT(l.secs)}</span><span class="best">${d['best'+i]!==undefined?'Best: '+d['best'+i]+' points':(i+1>un?'Score 70% on level '+i+' to unlock':'Not played yet')}</span></button>`).join('');
+  $('startBtn').textContent=`Start level ${sel+1}`;
+}
+function start(i){
+  sel=i;const l=LV[i];
+  G={lv:i,eqs:shuffle(l.eqs.slice()).slice(0,PER),k:-1,pts:0,right:0,total:0,left:l.secs,log:[],counter:$('counterOn').checked,paused:false,over:false};
+  $('menu').hidden=true;$('game').hidden=false;$('win').hidden=true;$('lvName').textContent=i+1;
+  $('tally').hidden=!G.counter;$('tcap').hidden=!G.counter;
+  clearInterval(G.tick);let last=Date.now();
+  G.tick=setInterval(()=>{if(G.paused||G.over){last=Date.now();return}const now=Date.now();G.left-=(now-last)/1000;last=now;showTime();if(G.left<=0)end(true)},200);
+  next();
+  window.claude?.hot?.snapshot?.(()=>({sel,counter:$('counterOn').checked}));
+  if(innerWidth<760)$('game').scrollIntoView({block:'start'});
+}
+function showTime(){const s=Math.max(0,Math.ceil(G.left));$('time').textContent=fmtT(s);$('time').classList.toggle('low',s<=15);$('clockBar').style.width=Math.max(0,G.left/LV[G.lv].secs*100)+'%'}
+function next(){
+  G.k++;if(G.k>=G.eqs.length)return end(false);
+  const e=G.eqs[G.k];G.co=new Array(e[2].length).fill(1);G.checked=false;G.warned=false;G.paused=false;
+  $('qn').textContent=`${G.k+1}/${G.eqs.length}`;$('eqLab').textContent=`Equation ${G.k+1} of ${G.eqs.length}`;$('eqType').textContent=e[3];
+  $('msg').hidden=true;$('checkBtn').textContent='Check';$('resetBtn').disabled=false;
+  render();showTime();$('pts').textContent=G.pts;
+}
+function render(){
+  const e=G.eqs[G.k],all=[...e[0],...e[1]];let h='';
+  all.forEach((f,i)=>{
+    if(i===e[0].length)h+='<span class="op" aria-label="gives">→</span>';else if(i>0)h+='<span class="op">+</span>';
+    const st=G.checked?(G.co[i]===e[2][i]?' right':' wrong'):'';
+    h+=`<div class="sp${st}" data-i="${i}"><div class="co"><button data-d="1" aria-label="Increase coefficient of ${f}" ${G.checked||G.co[i]>=MAXC?'disabled':''}>+</button><output aria-label="Coefficient of ${f}">${G.co[i]}</output><button data-d="-1" aria-label="Decrease coefficient of ${f}" ${G.checked||G.co[i]<=1?'disabled':''}>−</button></div><span class="fm">${fh(f)}</span></div>`});
+  $('eq').innerHTML=h;
+  if(G.counter){
+    const L=sideCount(e[0],G.co.slice(0,e[0].length)),R=sideCount(e[1],G.co.slice(e[0].length));
+    const order=[];for(const f of all)for(const k in atoms(f))if(!order.includes(k))order.push(k);
+    $('tally').innerHTML=order.map(k=>`<div class="el ${(L[k]||0)===(R[k]||0)?'eq0':'ne'}"><b>${k}</b><span>${L[k]||0} | ${R[k]||0}</span></div>`).join('');
+  }
+}
+function check(){
+  if(G.checked){next();return}
+  const e=G.eqs[G.k];
+  if(balanced(e,G.co)){const g=G.co.reduce(gcd);if(g>1&&!G.warned){G.warned=true;say(`It balances, but it isn't the lowest whole-number ratio. Divide every coefficient by ${g} and check again.`,false);return}}
+  G.checked=true;G.paused=true;
+  let ok=0;e[2].forEach((c,i)=>{if(G.co[i]===c)ok++});
+  const perfect=ok===e[2].length,bonus=perfect&&!G.counter?1:0;
+  G.pts+=ok+bonus;G.right+=ok;G.total+=e[2].length;G.log.push({e,ok,n:e[2].length});
+  $('pts').textContent=G.pts;render();
+  say(perfect?`<b>Balanced!</b> +${ok+bonus} point${ok+bonus>1?'s':''}${bonus?' (including the no-counter bonus)':''}.`:`${ok} of ${e[2].length} coefficients correct. The balanced equation is <b>${eqHTML(e)}</b>.`,perfect);
+  $('checkBtn').textContent=G.k+1<G.eqs.length?'Next equation':'See results';$('resetBtn').disabled=true;$('checkBtn').focus();
+}
+function eqHTML(e){const c=e[2];return e[0].map((f,i)=>(c[i]>1?c[i]+' ':'')+fh(f)).join(' + ')+' → '+e[1].map((f,i)=>{const v=c[e[0].length+i];return(v>1?v+' ':'')+fh(f)}).join(' + ')}
+function say(h,good){$('msg').innerHTML=h;$('msg').className='msg'+(good?' good':'');$('msg').hidden=false}
+function end(timeout){
+  if(G.over)return;G.over=true;clearInterval(G.tick);
+  for(let k=G.k;k<G.eqs.length;k++){if(k===G.k&&G.checked)continue;G.total+=G.eqs[k][2].length;G.log.push({e:G.eqs[k],ok:0,n:G.eqs[k][2].length,skip:true})}
+  const bonus=timeout?0:Math.floor(Math.max(0,G.left)/10);G.pts+=bonus;
+  const frac=G.total?G.right/G.total:0,st=frac>=.95?3:frac>=PASS?2:frac>0?1:0;
+  const d=load(),bk='best'+G.lv,isBest=d[bk]===undefined||G.pts>d[bk];if(isBest)d[bk]=G.pts;
+  let newly=false;if(frac>=PASS&&G.lv+2>(d.unlocked||1)&&G.lv+1<LV.length){d.unlocked=G.lv+2;newly=true}
+  store(d);
+  $('winT').textContent=timeout?"Time's up!":'Level complete';
+  $('winLine').textContent=`Level ${G.lv+1}: ${LV[G.lv].name}`+(G.counter?'':' · atom counter off');
+  $('stars').innerHTML=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');$('stars').setAttribute('aria-label',st+' out of 3 stars');
+  $('wPts').textContent=G.pts;$('wCo').textContent=`${G.right}/${G.total}`;$('wBonus').textContent='+'+bonus;$('wBest').textContent=d[bk];
+  $('unl').hidden=!newly&&!(isBest&&d[bk]!==undefined&&G.pts>0&&false);
+  $('unl').textContent=newly?`Level ${G.lv+2} unlocked: ${LV[G.lv+1].name}!`:'';
+  if(!newly&&frac<PASS&&G.lv+1<LV.length&&(d.unlocked||1)<G.lv+2){$('unl').hidden=false;$('unl').style.color='var(--mute)';$('unl').textContent=`Score 70% of the coefficients (${Math.ceil(G.total*PASS)} of ${G.total}) to unlock level ${G.lv+2}.`}else $('unl').style.color='';
+  $('rev').innerHTML=G.log.map(x=>`<li><span class="t ${x.ok===x.n?'ok':'no'}">${x.skip?'–':x.ok+'/'+x.n}</span><span class="f">${eqHTML(x.e)}</span></li>`).join('');
+  const canNext=G.lv+1<LV.length&&(d.unlocked||1)>=G.lv+2;
+  $('nextLv').hidden=!canNext;if(canNext)$('nextLv').textContent=`Level ${G.lv+2}: ${LV[G.lv+1].name}`;
+  $('win').hidden=false;(canNext?$('nextLv'):$('again')).focus();
+}
+function toMenu(){if(G){clearInterval(G.tick);G.over=true}$('win').hidden=true;$('game').hidden=true;$('menu').hidden=false;menu()}
+
+$('eq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G||G.checked)return;const i=+b.closest('.sp').dataset.i;
+  G.co[i]=Math.min(MAXC,Math.max(1,G.co[i]+(+b.dataset.d)));G.warned=false;$('msg').hidden=true;
+  const keep=b.dataset.d;render();$('eq').querySelector(`.sp[data-i="${i}"] button[data-d="${keep}"]`)?.focus()});
+$('checkBtn').addEventListener('click',check);
+$('resetBtn').addEventListener('click',()=>{if(!G||G.checked)return;G.co.fill(1);$('msg').hidden=true;render()});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;sel=+b.dataset.i;menu()});
+$('startBtn').addEventListener('click',()=>start(sel));
+$('quitBtn').addEventListener('click',toMenu);
+$('again').addEventListener('click',()=>start(G.lv));
+$('nextLv').addEventListener('click',()=>start(G.lv+1));
+$('toMenu').addEventListener('click',toMenu);
+$('counterOn').addEventListener('change',()=>window.claude?.hot?.snapshot?.(()=>({sel,counter:$('counterOn').checked})));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&G&&!G.over&&!$('game').hidden&&e.target.tagName!=='BUTTON'){e.preventDefault();check()}if(e.key==='Escape'&&!$('win').hidden)toMenu()});
+
+const boot=d=>{const un=load().unlocked||1;if(d&&Number.isInteger(d.sel)&&d.sel>=0&&d.sel<un)sel=d.sel;if(d&&typeof d.counter==='boolean')$('counterOn').checked=d.counter;menu()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
